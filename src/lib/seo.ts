@@ -68,7 +68,7 @@ export function getLocalBusinessJsonLd() {
     description:
       "Professional terrace, roof, bathroom, wall seepage, water tank, balcony, basement waterproofing and chemical grouting solutions in Miyapur and Hyderabad since 2012.",
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/images/logo.webp"),
     image: absoluteUrl("/images/hero-terrace.webp"),
     foundingDate: String(businessConfig.establishedYear),
     hasMap: getMapsSearchUrl(),
