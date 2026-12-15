@@ -24,8 +24,8 @@ export default function OurWorksPage() {
       <JsonLd data={breadcrumbSchema} />
       <PageBanner
         eyebrow="Our Works"
-        title="Before & After Transformations and Work Showcase"
-        description="Explore representative visuals of our plumbing, bathroom renovation, water meter, and tile grouting work across residential and commercial settings."
+        title="Actual Site Works & Before-and-After Showcase"
+        description="Browse completed plumbing, bathroom renovation, water meter manifold, and tile grouting work alongside interactive before-and-after comparisons."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Works" }]}
       />
 

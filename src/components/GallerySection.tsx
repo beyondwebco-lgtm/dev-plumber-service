@@ -78,9 +78,10 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
               Plumbing, Renovation &amp; Grouting Work Gallery
             </h2>
             <p className="mt-3 text-base text-[#4B5563]">
-              Explore interactive before-and-after comparisons and category
-              showcases. Representative visuals are displayed during development
-              and clearly labelled separately from completed client site photos.
+              Browse actual on-site project photos across plumbing, bathroom
+              renovation, water meter installations, and tile grouting, plus
+              interactive before-and-after comparisons. Click any photo to
+              enlarge and zoom.
             </p>
           </div>
         )}
@@ -153,8 +154,8 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                 <Image
                   src={item.image}
                   alt={item.alt}
-                  width={960}
-                  height={720}
+                  width={item.width}
+                  height={item.height}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
@@ -176,11 +177,15 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                     {item.description}
                   </p>
                 </div>
-                {item.isRepresentative && (
-                  <p className="mt-3 text-[11px] font-medium text-slate-500">
-                    Representative Visual
-                  </p>
-                )}
+                <p
+                  className={`mt-3 text-[11px] font-semibold ${
+                    item.isRepresentative ? "text-slate-500" : "text-[#1463DF]"
+                  }`}
+                >
+                  {item.isRepresentative
+                    ? "Representative Visual"
+                    : "Actual Site Work"}
+                </p>
               </figcaption>
             </figure>
           ))}
@@ -209,7 +214,7 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                   {activeLightboxItem.category}
                   {activeLightboxItem.isRepresentative
                     ? " • Representative Visual"
-                    : ""}
+                    : " • Actual Site Work"}
                 </p>
                 <h3 className="text-base font-bold text-[#0B1F3A]">
                   {activeLightboxItem.title}
@@ -244,8 +249,8 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
               <Image
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.alt}
-                width={960}
-                height={720}
+                width={activeLightboxItem.width}
+                height={activeLightboxItem.height}
                 sizes="90vw"
                 onClick={() => setZoomed((z) => !z)}
                 className={`max-h-[70vh] w-auto object-contain transition-transform duration-300 cursor-zoom-in ${

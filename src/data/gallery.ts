@@ -23,6 +23,8 @@ export interface GalleryItem {
   title: string;
   category: Exclude<GalleryCategory, "All Works">;
   image: string;
+  width: number;
+  height: number;
   alt: string;
   description: string;
   isRepresentative: boolean;
@@ -41,9 +43,9 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     id: "ba-bathroom-renovation",
     title: "Complete Residential Bathroom Renovation",
     category: "Bathroom Renovation",
-    locationLabel: "Representative Visual — Bathroom Transformation",
+    locationLabel: "Representative Comparison — Bathroom Transformation",
     summary:
-      "Full upgrade replacing weathered beige tiles and corroded taps with large-format matte porcelain tiles, concealed diverter fittings, wall-hung basin, and anti-skid flooring.",
+      "Illustrative comparison showing replacement of dated tiles and corroded taps with large-format porcelain tiles, concealed diverter fittings, wall-hung basin, and anti-skid flooring.",
     beforeImage: "/images/before-bathroom.webp",
     beforeAlt:
       "Dated residential bathroom before renovation showing faded beige wall tiles, worn washbasin, and corroded chrome taps",
@@ -56,9 +58,9 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     id: "ba-tile-grouting",
     title: "Bathroom Floor Epoxy Regrouting & Joint Sealing",
     category: "Grouting",
-    locationLabel: "Representative Visual — Tile Joint Restoration",
+    locationLabel: "Representative Comparison — Tile Joint Restoration",
     summary:
-      "Raking out damp, discoloured grout joints and refilling every joint cleanly with waterproof light-grey epoxy grout without disturbing intact floor tiles.",
+      "Illustrative comparison showing raking out damp, discoloured grout joints and refilling every joint cleanly with waterproof light-grey epoxy grout.",
     beforeImage: "/images/before-grouting.webp",
     beforeAlt:
       "Bathroom floor tiles with cracked, darkened, and damp open grout joints before regrouting",
@@ -71,83 +73,123 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
 
 export const galleryItems: GalleryItem[] = [
   {
-    id: "gal-bathroom-modern",
-    title: "Modern Bathroom Tile & Sanitary Fit-Off",
+    id: "site-bathroom-complete",
+    title: "Completed Bathroom Tiling & Sanitary Fit-Off",
     category: "Bathroom Renovation",
-    image: "/images/service-bathroom-renovation.webp",
-    alt: "Modern renovated bathroom with matte grey and white ceramic wall tiles, glass shower partition, and wall-hung basin",
+    image: "/images/projects/project-bathroom-complete.webp",
+    width: 768,
+    height: 1024,
+    alt: "Completed bathroom renovation with glossy stone-pattern wall and floor tiles, one-piece western commode, health faucet, and floor trap",
     description:
-      "Wall-to-floor ceramic tiling paired with concealed chrome shower fittings and backlit vanity setup.",
-    isRepresentative: true,
+      "Full bathroom wall and floor tiling finished with one-piece western commode, health faucet, taps, and stainless floor drain.",
+    isRepresentative: false,
   },
   {
-    id: "gal-plumbing-piping",
-    title: "CPVC & UPVC Supply Pipeline Assembly",
-    category: "Plumbing",
-    image: "/images/service-plumbing.webp",
-    alt: "Clean CPVC and UPVC water supply pipes with brass ball valves and pressure gauge mounted on tiled utility wall",
-    description:
-      "Neat utility wall pipe layout featuring brass isolation valves, unions, and pressure gauge monitoring.",
-    isRepresentative: true,
-  },
-  {
-    id: "gal-water-meter",
-    title: "Inline Domestic Water Meter Installation",
+    id: "site-water-meter-manifold",
+    title: "5-Unit CPVC Water Meter Manifold Installation",
     category: "Water Meter Work",
-    image: "/images/service-water-meter.webp",
-    alt: "Brass domestic water meter fitted inline with shut-off ball valves and CPVC supply piping on apartment exterior wall",
+    image: "/images/projects/project-water-meter-manifold.webp",
+    width: 1024,
+    height: 768,
+    alt: "Five inline domestic water meters with red shut-off ball valves connected via neat CPVC supply lines",
     description:
-      "Brass domestic water meter with dedicated inlet and outlet shut-off valves clamped cleanly on supply piping.",
-    isRepresentative: true,
+      "Parallel five-meter CPVC supply header with individual isolation ball valves for multi-unit water usage monitoring.",
+    isRepresentative: false,
   },
   {
-    id: "gal-epoxy-grouting",
-    title: "Precision Waterproof Epoxy Tile Grouting",
+    id: "site-water-meter-box",
+    title: "Enclosed Water Meter Chamber & Valve Assembly",
+    category: "Water Meter Work",
+    image: "/images/projects/project-water-meter-box.webp",
+    width: 768,
+    height: 1024,
+    alt: "Five blue water meters and red isolation valves fitted neatly inside a hinged metal protective chamber box",
+    description:
+      "Protected five-line water meter manifold installed inside a hinged access chamber with individual shut-off valves.",
+    isRepresentative: false,
+  },
+  {
+    id: "site-grouting-grey",
+    title: "Matte Grey Bathroom Tile & White Joint Grouting",
     category: "Grouting",
-    image: "/images/service-grouting.webp",
-    alt: "Craftsman using a rubber grout float to apply grey epoxy grout between porcelain floor tiles",
+    image: "/images/projects/project-grouting-grey.webp",
+    width: 768,
+    height: 1024,
+    alt: "Matte grey bathroom floor and wall tiles finished with crisp uniform white grout lines around western commode",
     description:
-      "Smooth application of non-porous epoxy grout between porcelain bathroom floor tiles using a rubber float.",
-    isRepresentative: true,
+      "Precision floor and wall tile alignment sealed with clean, uniform white grout lines and sanitary base finishing.",
+    isRepresentative: false,
   },
   {
-    id: "gal-mixer-fitting",
-    title: "Chrome Mixer & Wall Fitting Installation",
+    id: "site-grouting-beige",
+    title: "Floor Tile Joint Grouting & Drain Trap Finish",
+    category: "Grouting",
+    image: "/images/projects/project-grouting-beige.webp",
+    width: 768,
+    height: 1024,
+    alt: "Matte stone-tone bathroom floor tiles with crisp white perimeter and cross-joint grouting leading to stainless floor drain",
+    description:
+      "Cleanly sloped floor tiles with sealed perimeter joints and neat grouting around the stainless-steel floor trap.",
+    isRepresentative: false,
+  },
+  {
+    id: "site-drainage-piping",
+    title: "Exterior SWR & CPVC Drainage Pipeline Work",
     category: "Plumbing",
-    image: "/images/hero-plumber.webp",
-    alt: "Plumbing technician fitting a chrome wall-mounted bathroom mixer in a freshly tiled bathroom",
+    image: "/images/projects/project-drainage-piping.webp",
+    width: 1024,
+    height: 461,
+    alt: "Exterior building drainage pipeline with orange SWR horizontal line, grey Y-branch cleanout tee, and wall-mounted brackets",
     description:
-      "Careful alignment and tightening of chrome bathroom mixer fittings without marking surrounding porcelain tiles.",
-    isRepresentative: true,
+      "Wall-bracketed exterior drainage header with cleanout tees, vertical stack connection, and parallel CPVC line routing.",
+    isRepresentative: false,
   },
   {
-    id: "gal-tile-levelling",
-    title: "Precision Wall Tile Alignment & Levelling",
-    category: "Bathroom Renovation",
-    image: "/images/about-craftsmanship.webp",
-    alt: "Technician checking wall tile alignment with a spirit level inside a bright bathroom under renovation",
-    description:
-      "Checking vertical and horizontal tile alignment with spirit levels and uniform spacers during bathroom refurbishment.",
-    isRepresentative: true,
-  },
-  {
-    id: "gal-before-after-bath",
-    title: "Renovated Bathroom Finish View",
-    category: "Bathroom Renovation",
-    image: "/images/after-bathroom.webp",
-    alt: "Completed modern bathroom renovation with light grey wall tiles, frosted window, and wall-hung ceramic basin",
-    description:
-      "Clean, practical layout featuring anti-skid floor tiles, concealed plumbing, and easy-to-clean wall surfaces.",
-    isRepresentative: true,
-  },
-  {
-    id: "gal-tools-kit",
-    title: "Professional Plumbing & Tiling Equipment",
+    id: "site-concealed-piping",
+    title: "Concealed CPVC Piping & Sunken Slab Prep",
     category: "Plumbing",
-    image: "/images/plumbing-tools.webp",
-    alt: "Organized plumbing and tiling tools including pipe wrench, CPVC cutter, brass valves, spirit level, grout float, and trowel",
+    image: "/images/projects/project-concealed-piping.webp",
+    width: 768,
+    height: 1024,
+    alt: "Bathroom renovation stage showing concealed CPVC water supply piping, concealed mixer body, and waterproofed sunken slab screed",
     description:
-      "Dedicated pipe cutters, brass fittings, spirit levels, notched trowels, and rubber grout floats for accurate work.",
-    isRepresentative: true,
+      "Concealed hot and cold CPVC plumbing layout, mixer valve body, and waterproofed screed bed prepared prior to tiling.",
+    isRepresentative: false,
+  },
+  {
+    id: "site-wall-tiling",
+    title: "On-Site Bathroom Wall Tile Installation",
+    category: "Bathroom Renovation",
+    image: "/images/projects/project-wall-tiling.webp",
+    width: 457,
+    height: 1024,
+    alt: "Craftsman installing decorative ceramic wall tiles with mortar during a residential bathroom renovation",
+    description:
+      "Hand-aligned wall tile laying with decorative border band and concealed plumbing point cut-outs.",
+    isRepresentative: false,
+  },
+  {
+    id: "site-floor-tiling",
+    title: "Terrace & Utility Floor Tile Laying",
+    category: "Bathroom Renovation",
+    image: "/images/projects/project-floor-tiling.webp",
+    width: 457,
+    height: 1024,
+    alt: "Large-format grey outdoor floor tiles laid on terrace using spirit level and rubber mallet",
+    description:
+      "Large-format grey floor tile installation checked with a spirit level for uniform surface slope and flatness.",
+    isRepresentative: false,
+  },
+  {
+    id: "site-tile-prep",
+    title: "Wall Plaster Prep & First-Course Tiling",
+    category: "Bathroom Renovation",
+    image: "/images/projects/project-tile-prep.webp",
+    width: 457,
+    height: 1024,
+    alt: "Bathroom wall rendered in cement plaster with initial course of grey tiles installed around concealed pipe outlets",
+    description:
+      "Cement plaster surface preparation and first-course wall tile alignment fitted cleanly around plumbing points.",
+    isRepresentative: false,
   },
 ];
