@@ -56,9 +56,10 @@ export function BeforeAfterSlider({
         <Image
           src={afterImage}
           alt={afterAlt}
-          width={960}
-          height={720}
-          sizes="(max-width: 1024px) 100vw, 50vw"
+          width={800}
+          height={600}
+          unoptimized
+          loading="lazy"
           className="h-full w-full object-cover"
           draggable={false}
         />
@@ -71,9 +72,10 @@ export function BeforeAfterSlider({
           <Image
             src={beforeImage}
             alt={beforeAlt}
-            width={960}
-            height={720}
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            width={800}
+            height={600}
+            unoptimized
+            loading="lazy"
             className="h-full w-full object-cover"
             draggable={false}
           />

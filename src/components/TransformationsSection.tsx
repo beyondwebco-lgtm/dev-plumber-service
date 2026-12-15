@@ -1,31 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { Maximize2, X } from "lucide-react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import { Maximize2 } from "lucide-react";
 import { beforeAfterPairs, type BeforeAfterPair } from "@/data/gallery";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
+
+const TransformationPreviewModal = dynamic(
+  () =>
+    import("./TransformationPreviewModal").then(
+      (mod) => mod.TransformationPreviewModal
+    ),
+  { ssr: false }
+);
 
 export function TransformationsSection() {
   const [previewPair, setPreviewPair] = useState<BeforeAfterPair | null>(null);
 
-  useEffect(() => {
-    if (!previewPair) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPreviewPair(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [previewPair]);
-
   return (
     <section
       id="before-after"
-      className="py-16 sm:py-20 bg-[#F4F7FA] border-y border-slate-200/80"
+      className="cv-auto py-16 sm:py-20 bg-[#F4F7FA] border-y border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
@@ -69,76 +64,11 @@ export function TransformationsSection() {
         </div>
       </div>
 
-      {/* Fullscreen Before/After Preview Modal */}
       {previewPair && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewPair.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071C35]/95 p-4 backdrop-blur-xs"
-          onClick={() => setPreviewPair(null)}
-        >
-          <div
-            className="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <div>
-                <p className="text-xs font-semibold text-[#145DE0]">
-                  {previewPair.locationLabel}
-                </p>
-                <h3 className="text-base sm:text-lg font-bold text-[#071C35]">
-                  {previewPair.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewPair(null)}
-                aria-label="Close fullscreen preview"
-                className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#071C35] cursor-pointer"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-950 p-4 max-h-[75vh] overflow-y-auto">
-              <figure className="space-y-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-900">
-                  <Image
-                    src={previewPair.beforeImage}
-                    alt={previewPair.beforeAlt}
-                    width={960}
-                    height={720}
-                    sizes="50vw"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute top-3 left-3 rounded-md bg-[#071C35]/90 px-2.5 py-1 text-xs font-semibold text-white">
-                    Before
-                  </span>
-                </div>
-              </figure>
-              <figure className="space-y-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-900">
-                  <Image
-                    src={previewPair.afterImage}
-                    alt={previewPair.afterAlt}
-                    width={960}
-                    height={720}
-                    sizes="50vw"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute top-3 left-3 rounded-md bg-[#145DE0]/95 px-2.5 py-1 text-xs font-semibold text-white">
-                    After
-                  </span>
-                </div>
-              </figure>
-            </div>
-
-            <div className="border-t border-slate-200 px-5 py-3 text-sm text-[#4B5563]">
-              {previewPair.summary}
-            </div>
-          </div>
-        </div>
+        <TransformationPreviewModal
+          pair={previewPair}
+          onClose={() => setPreviewPair(null)}
+        />
       )}
     </section>
   );

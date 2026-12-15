@@ -10,10 +10,10 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
+  locationNames,
   propertyTypeOptions,
   quickEnquiryServiceOptions,
-} from "@/data/services";
-import { locationNames } from "@/data/locations";
+} from "@/data/constants";
 import {
   formatWhatsAppEnquiryMessage,
   getWhatsAppHref,

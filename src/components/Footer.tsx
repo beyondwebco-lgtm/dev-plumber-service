@@ -63,9 +63,6 @@ export function Footer() {
                 {businessConfig.yearsOfExperience} Years Experience
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              Official Business Name: {businessConfig.legalName}
-            </p>
           </div>
 
           {/* Column 2: Waterproofing Services */}
@@ -73,12 +70,13 @@ export function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#00B8D9]">
               Waterproofing Services
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {footerServices.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-slate-300 transition hover:text-white"
+                    prefetch={false}
+                    className="inline-block py-1 text-slate-300 transition hover:text-white"
                   >
                     {service.label}
                   </Link>
@@ -92,12 +90,13 @@ export function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#00B8D9]">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {quickLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-300 transition hover:text-white"
+                    prefetch={false}
+                    className="inline-block py-1 text-slate-300 transition hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -186,13 +185,15 @@ export function Footer() {
             <div className="flex items-center gap-4">
               <Link
                 href="/privacy-policy"
-                className="hover:text-white transition"
+                prefetch={false}
+                className="inline-block py-1 hover:text-white transition"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms-and-conditions"
-                className="hover:text-white transition"
+                prefetch={false}
+                className="inline-block py-1 hover:text-white transition"
               >
                 Terms and Conditions
               </Link>

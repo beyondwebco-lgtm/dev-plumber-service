@@ -27,7 +27,7 @@ export function WhyChooseUsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[#145DE0]">
-            Why Choose DEV Waterproofing?
+            Why Choose ARYAN Waterproofing?
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#071C35]">
             Focused Waterproofing Expertise You Can Rely On

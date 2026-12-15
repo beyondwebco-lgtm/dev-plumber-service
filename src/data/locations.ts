@@ -33,7 +33,7 @@ export const locationsData: LocationItem[] = [
     propertyMix:
       "Independent houses, multi-storey gated apartments, and commercial complexes along NH-65",
     overview:
-      "From our base in Kalapuram Basti, Miyapur, DEV Waterproofing Solutions protects residential colonies, apartment towers, and commercial buildings across Miyapur X Roads, Bollaram Road, Madinaguda border, and Bachupally Road against terrace leakage, wall dampness, and bathroom seepage.",
+      "From our base in Kalapuram Basti, Miyapur, ARYAN Waterproofing Solutions protects residential colonies, apartment towers, and commercial buildings across Miyapur X Roads, Bollaram Road, Madinaguda border, and Bachupally Road against terrace leakage, wall dampness, and bathroom seepage.",
     localConsiderations: [
       "Intense summer heat followed by heavy monsoon rain frequently creates hairline cracks on flat concrete terraces across Miyapur.",
       "Older independent houses around Kalapuram Basti and Miyapur colonies benefit from protective terrace coatings, overhead tank lining, and damp wall remediation.",
@@ -63,7 +63,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["nizampet", "bachupally", "chanda-nagar", "kphb"],
     seoTitle:
-      "Waterproofing Services in Miyapur, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in Miyapur, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Trusted waterproofing specialists based in Kalapuram Basti, Miyapur (500049). Terrace waterproofing, roof leakage treatment, wall seepage control, and chemical grouting.",
     localFaq: {
@@ -108,7 +108,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["miyapur", "pragathi-nagar", "kphb", "kukatpally"],
     seoTitle:
-      "Waterproofing Services in Nizampet, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in Nizampet, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Terrace, roof, bathroom waterproofing, chemical grouting, and wall seepage treatment in Nizampet, Hyderabad for apartments and homes.",
     localFaq: {
@@ -153,7 +153,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["nizampet", "bachupally", "kukatpally", "miyapur"],
     seoTitle:
-      "Terrace & Wall Waterproofing in Pragathi Nagar | DEV Waterproofing Solutions",
+      "Terrace & Wall Waterproofing in Pragathi Nagar | ARYAN Waterproofing Solutions",
     seoDescription:
       "Professional terrace waterproofing, water tank sealing, damp wall treatment, and epoxy grouting in Pragathi Nagar, Hyderabad.",
     localFaq: {
@@ -198,7 +198,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["miyapur", "pragathi-nagar", "nizampet", "bhel"],
     seoTitle:
-      "Waterproofing Services in Bachupally, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in Bachupally, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Villa terrace waterproofing, balcony sealing, bathroom seepage control, and crack sealing in Bachupally, Hyderabad.",
     localFaq: {
@@ -243,7 +243,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["kphb", "nizampet", "miyapur", "madhapur"],
     seoTitle:
-      "Waterproofing Contractors in Kukatpally, Hyderabad | DEV Waterproofing",
+      "Waterproofing Contractors in Kukatpally, Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Roof waterproofing, terrace leakage treatment, damp wall protection, and chemical grouting in Kukatpally, Hyderabad.",
     localFaq: {
@@ -288,7 +288,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["miyapur", "bhel", "ramachandrapuram", "nallagandla"],
     seoTitle:
-      "Waterproofing Services in Chanda Nagar, Hyderabad | DEV Waterproofing",
+      "Waterproofing Services in Chanda Nagar, Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Terrace waterproofing, ceiling leakage treatment, wall seepage solutions, and tank waterproofing in Chanda Nagar, Hyderabad.",
     localFaq: {
@@ -333,7 +333,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["bhel", "chanda-nagar", "miyapur", "nallagandla"],
     seoTitle:
-      "Waterproofing Services in Ramachandrapuram | DEV Waterproofing Solutions",
+      "Waterproofing Services in Ramachandrapuram | ARYAN Waterproofing Solutions",
     seoDescription:
       "Roof waterproofing, terrace leakage control, crack sealing, and sump waterproofing in Ramachandrapuram, Hyderabad.",
     localFaq: {
@@ -378,7 +378,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["gachibowli", "kondapur", "hitech-city", "madhapur"],
     seoTitle:
-      "Bathroom & Terrace Waterproofing in Manikonda | DEV Waterproofing",
+      "Bathroom & Terrace Waterproofing in Manikonda | ARYAN Waterproofing",
     seoDescription:
       "Bathroom waterproofing, chemical grouting, epoxy tile joint sealing, and basement waterproofing in Manikonda, Hyderabad.",
     localFaq: {
@@ -423,7 +423,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["miyapur", "madhapur", "hitech-city", "gachibowli"],
     seoTitle:
-      "Waterproofing Services in Kondapur, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in Kondapur, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Terrace, roof, bathroom waterproofing, wall seepage treatment, and epoxy grouting in Kondapur, Hyderabad.",
     localFaq: {
@@ -468,7 +468,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["kondapur", "nallagandla", "hitech-city", "manikonda"],
     seoTitle:
-      "Waterproofing Contractors in Gachibowli | DEV Waterproofing Solutions",
+      "Waterproofing Contractors in Gachibowli | ARYAN Waterproofing Solutions",
     seoDescription:
       "Commercial and residential roof waterproofing, basement waterproofing, chemical grouting, and bathroom sealing in Gachibowli, Hyderabad.",
     localFaq: {
@@ -513,7 +513,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["madhapur", "kondapur", "gachibowli", "manikonda"],
     seoTitle:
-      "Commercial & Residential Waterproofing in HITECH City | DEV Waterproofing",
+      "Commercial & Residential Waterproofing in HITECH City | ARYAN Waterproofing",
     seoDescription:
       "Roof waterproofing, basement seepage treatment, chemical grouting, and epoxy grouting in HITECH City, Hyderabad.",
     localFaq: {
@@ -558,7 +558,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["chanda-nagar", "ramachandrapuram", "nallagandla", "miyapur"],
     seoTitle:
-      "Waterproofing Services in BHEL, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in BHEL, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Terrace waterproofing, concrete crack sealing, damp wall treatment, and tank waterproofing in BHEL, Hyderabad.",
     localFaq: {
@@ -603,7 +603,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["gachibowli", "bhel", "chanda-nagar", "ramachandrapuram"],
     seoTitle:
-      "Waterproofing & Epoxy Grouting in Nallagandla | DEV Waterproofing",
+      "Waterproofing & Epoxy Grouting in Nallagandla | ARYAN Waterproofing",
     seoDescription:
       "Villa terrace waterproofing, balcony sealing, epoxy tile joint waterproofing, and bathroom seepage control in Nallagandla, Hyderabad.",
     localFaq: {
@@ -648,7 +648,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["kukatpally", "nizampet", "miyapur", "madhapur"],
     seoTitle:
-      "Waterproofing Services in KPHB, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in KPHB, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Terrace waterproofing, chemical grouting, bathroom seepage control, and damp wall treatment in KPHB Colony, Hyderabad.",
     localFaq: {
@@ -693,7 +693,7 @@ export const locationsData: LocationItem[] = [
     ],
     nearbySlugs: ["hitech-city", "kondapur", "kphb", "kukatpally"],
     seoTitle:
-      "Waterproofing Services in Madhapur, Hyderabad | DEV Waterproofing Solutions",
+      "Waterproofing Services in Madhapur, Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Roof waterproofing, bathroom seepage treatment, wall dampness control, and epoxy grouting in Madhapur, Hyderabad.",
     localFaq: {

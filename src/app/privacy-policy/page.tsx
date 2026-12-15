@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/PageBanner";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy | DEV Waterproofing Solutions",
+  title: "Privacy Policy | ARYAN Waterproofing Solutions",
   description:
-    "Privacy Policy for DEV Waterproofing Solutions (Dev Plumbing and Tiles Work) regarding customer waterproofing enquiry details.",
+    "Privacy Policy for ARYAN Waterproofing Solutions regarding customer waterproofing enquiry details.",
   path: "/privacy-policy",
 });
 
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
       <PageBanner
         eyebrow="Legal"
         title="Privacy Policy"
-        description={`Information practices for ${businessConfig.companyName} (Official entity: ${businessConfig.legalName}).`}
+        description={`Information practices for ${businessConfig.companyName}, Miyapur, Hyderabad.`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },
@@ -37,10 +37,9 @@ export default function PrivacyPolicyPage() {
               1. Static Website Architecture &amp; Data Handling
             </h2>
             <p className="mt-2">
-              This website for {businessConfig.companyName} (official business
-              name: {businessConfig.legalName}) is a static informational
-              website and does not store your form submissions in a backend
-              database. When you submit a waterproofing enquiry form, the
+              This website for {businessConfig.companyName} is a static
+              informational website and does not store your form submissions in
+              a backend database. When you submit a waterproofing enquiry form, the
               details you provide (full name, mobile number, property location,
               property type, service selection, and leakage description) are
               formatted on your device so you can send your enquiry via
@@ -77,9 +76,8 @@ export default function PrivacyPolicyPage() {
               4. Contact Information
             </h2>
             <p className="mt-2">
-              For privacy questions, contact {businessConfig.companyName} (
-              {businessConfig.legalName}) at {businessConfig.address.full} or{" "}
-              {businessConfig.phoneDisplay}.
+              For privacy questions, contact {businessConfig.companyName} at{" "}
+              {businessConfig.address.full} or {businessConfig.phoneDisplay}.
             </p>
           </div>
         </div>

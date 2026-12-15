@@ -30,9 +30,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
+  title: "ARYAN Waterproofing Solutions | Waterproofing Services in Hyderabad",
   description:
-    "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact DEV for a waterproofing inspection.",
+    "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact ARYAN for a waterproofing inspection.",
   path: "/",
 });
 
@@ -64,9 +64,10 @@ export default function HomePage() {
           <Image
             src="/images/hero-terrace.webp"
             alt="Waterproofing specialists applying white elastomeric waterproof coating on a modern residential terrace in Hyderabad"
-            width={1440}
-            height={810}
+            width={1280}
+            height={720}
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="h-full w-full object-cover object-center"
           />
@@ -108,6 +109,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-[#071C35]"
               >
                 <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
@@ -196,7 +198,7 @@ export default function HomePage() {
       {/* 14. Our Waterproofing Process (5 Steps) */}
       <HowItWorksSection />
 
-      {/* 15. Why Choose DEV Waterproofing? */}
+      {/* 15. Why Choose ARYAN Waterproofing? */}
       <WhyChooseUsSection />
 
       {/* 16. Properties We Serve */}
@@ -214,7 +216,7 @@ export default function HomePage() {
       {/* 20. Frequently Asked Questions (14 FAQs) */}
       <section
         id="faq"
-        className="py-16 sm:py-20 bg-[#F4F7FA] border-t border-slate-200/80"
+        className="cv-auto py-16 sm:py-20 bg-[#F4F7FA] border-t border-slate-200/80"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">

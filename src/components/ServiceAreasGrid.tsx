@@ -8,7 +8,7 @@ export function ServiceAreasGrid({
   showViewAllLink?: boolean;
 }) {
   return (
-    <section id="service-areas" className="py-16 sm:py-20 bg-white">
+    <section id="service-areas" className="cv-auto py-16 sm:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="max-w-2xl">
@@ -26,6 +26,7 @@ export function ServiceAreasGrid({
           {showViewAllLink && (
             <Link
               href="/service-areas"
+              prefetch={false}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#145DE0] hover:text-[#071C35] transition shrink-0"
             >
               <span>All 15 service locations</span>
@@ -39,6 +40,7 @@ export function ServiceAreasGrid({
             <Link
               key={loc.slug}
               href={`/service-areas/${loc.slug}`}
+              prefetch={false}
               className="group flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] px-4 py-3.5 text-sm font-semibold text-[#071C35] transition hover:-translate-y-0.5 hover:border-[#145DE0] hover:bg-white hover:text-[#145DE0] hover:shadow-sm"
             >
               <MapPin

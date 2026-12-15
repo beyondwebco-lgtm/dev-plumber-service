@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Our Waterproofing Process | 5-Step Leakage Treatment – DEV Waterproofing Solutions",
+    "Our Waterproofing Process | 5-Step Leakage Treatment – ARYAN Waterproofing Solutions",
   description:
-    "See how DEV Waterproofing Solutions inspects water leakage, assesses seepage sources, prepares surfaces, and applies durable waterproofing treatments in Hyderabad.",
+    "See how ARYAN Waterproofing Solutions inspects water leakage, assesses seepage sources, prepares surfaces, and applies durable waterproofing treatments in Hyderabad.",
   path: "/our-process",
 });
 

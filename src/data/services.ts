@@ -63,12 +63,12 @@ const rawServices: WaterproofingServiceItem[] = [
     shortDescription:
       "Protect terraces from rainwater penetration and moisture-related deterioration.",
     longDescription:
-      "Exposed building terraces face continuous heat expansion and heavy monsoon rain. DEV Waterproofing Solutions inspects slab slope, hairline fissures, parapet junctions, and expansion joints to recommend and apply suitable protective terrace waterproofing coatings and barrier treatments.",
+      "Exposed building terraces face continuous heat expansion and heavy monsoon rain. ARYAN Waterproofing Solutions inspects slab slope, hairline fissures, parapet junctions, and expansion joints to recommend and apply suitable protective terrace waterproofing coatings and barrier treatments.",
     image: "/images/projects/project-terrace-coating-team.webp",
     imageAlt:
       "Waterproofing specialists applying seamless protective waterproof coating on a residential terrace",
     seoTitle:
-      "Terrace Waterproofing in Miyapur & Hyderabad | DEV Waterproofing Solutions",
+      "Terrace Waterproofing in Miyapur & Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Professional terrace waterproofing, terrace leakage treatment, crack sealing, and protective coatings in Miyapur and across Hyderabad.",
     highlights: [
@@ -155,7 +155,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Waterproofing technicians installing protective membrane sheet across a flat concrete roof slab",
     seoTitle:
-      "Roof Waterproofing Services in Hyderabad | DEV Waterproofing Solutions",
+      "Roof Waterproofing Services in Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Concrete roof waterproofing, roof leakage treatment, crack sealing, and protective roof coatings in Miyapur and across Hyderabad.",
     highlights: [
@@ -242,7 +242,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Technicians applying grey cementitious waterproofing membrane across a sunken bathroom floor and wall corners",
     seoTitle:
-      "Bathroom Waterproofing & Seepage Control Hyderabad | DEV Waterproofing Solutions",
+      "Bathroom Waterproofing & Seepage Control Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Stop bathroom seepage and leakage into lower floors and adjacent walls. Sunken slab waterproofing, shower waterproofing, and tile joint sealing in Hyderabad.",
     highlights: [
@@ -329,7 +329,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Technician applying white waterproof cementitious barrier coat over scraped damp interior wall plaster",
     seoTitle:
-      "Wall Seepage & Damp Wall Treatment in Hyderabad | DEV Waterproofing Solutions",
+      "Wall Seepage & Damp Wall Treatment in Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Effective damp wall treatment, exterior wall waterproofing, wall crack sealing, and peeling paint moisture solutions in Miyapur & Hyderabad.",
     highlights: [
@@ -416,7 +416,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Clean light-blue food-grade cementitious waterproof lining inside a concrete water storage tank",
     seoTitle:
-      "Water Tank Waterproofing (Overhead & Sump) Hyderabad | DEV Waterproofing",
+      "Water Tank Waterproofing (Overhead & Sump) Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Underground sump and overhead concrete water tank waterproofing, crack sealing, and protective waterproof lining in Miyapur and Hyderabad.",
     highlights: [
@@ -503,7 +503,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Balcony concrete floor and perimeter coving finished with waterproof screed treatment",
     seoTitle:
-      "Balcony Waterproofing Services in Hyderabad | DEV Waterproofing Solutions",
+      "Balcony Waterproofing Services in Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Balcony floor waterproofing, balcony leakage treatment, surface crack sealing, and tile joint sealing across Miyapur and Hyderabad.",
     highlights: [
@@ -590,7 +590,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Technician brushing dark grey cementitious waterproofing slurry along a residential basement wall-to-floor joint",
     seoTitle:
-      "Basement Waterproofing & Seepage Control Hyderabad | DEV Waterproofing",
+      "Basement Waterproofing & Seepage Control Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Basement wall waterproofing, basement floor waterproofing, and underground seepage treatment in Miyapur and Hyderabad.",
     highlights: [
@@ -677,7 +677,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Technician injecting chemical polyurethane grout through mechanical packers along a leaking concrete wall crack",
     seoTitle:
-      "Chemical Injection Grouting in Hyderabad | DEV Waterproofing Solutions",
+      "Chemical Injection Grouting in Hyderabad | ARYAN Waterproofing Solutions",
     seoDescription:
       "Professional chemical injection grouting, leakage control grouting, crack injection treatment, and concrete joint sealing in Hyderabad.",
     highlights: [
@@ -758,7 +758,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Craftsman applying waterproof epoxy grout cleanly between porcelain floor tile joints",
     seoTitle:
-      "Tile Joint Waterproofing & Epoxy Grouting Hyderabad | DEV Waterproofing",
+      "Tile Joint Waterproofing & Epoxy Grouting Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Epoxy grouting, bathroom tile joint sealing, terrace tile joint sealing, and damaged grout replacement in Miyapur & Hyderabad.",
     highlights: [
@@ -845,7 +845,7 @@ const rawServices: WaterproofingServiceItem[] = [
     imageAlt:
       "Technician cutting a clean V-groove along a concrete terrace crack for waterproof sealing",
     seoTitle:
-      "Crack Sealing & Water Leakage Treatment Hyderabad | DEV Waterproofing",
+      "Crack Sealing & Water Leakage Treatment Hyderabad | ARYAN Waterproofing",
     seoDescription:
       "Roof crack sealing, wall crack treatment, ceiling leakage assessment, and concrete joint sealing across Miyapur and Hyderabad.",
     highlights: [

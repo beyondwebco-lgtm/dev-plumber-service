@@ -5,7 +5,7 @@ import { leakageProblems } from "@/data/waterproofingExtra";
 
 export function LeakageProblemsSection() {
   return (
-    <section className="py-16 sm:py-20 bg-white">
+    <section className="cv-auto py-16 sm:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="max-w-2xl">
@@ -40,9 +40,10 @@ export function LeakageProblemsSection() {
                 <Image
                   src={item.image}
                   alt={item.alt}
-                  width={800}
-                  height={600}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  width={640}
+                  height={480}
+                  unoptimized
+                  loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#071C35]/85 text-[#00B8D9]">
@@ -62,6 +63,7 @@ export function LeakageProblemsSection() {
 
                 <Link
                   href={`/waterproofing/${item.relatedServiceSlug}`}
+                  prefetch={false}
                   className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#145DE0] hover:text-[#071C35]"
                 >
                   <span>View matching treatment</span>

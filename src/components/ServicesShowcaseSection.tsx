@@ -60,6 +60,7 @@ export function ServicesShowcaseSection({
           {showViewAllLink && (
             <Link
               href="/waterproofing-services"
+              prefetch={false}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#145DE0] hover:text-[#071C35] transition shrink-0"
             >
               <span>View all waterproofing pages</span>
@@ -84,9 +85,10 @@ export function ServicesShowcaseSection({
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
-                    width={960}
-                    height={720}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    width={800}
+                    height={600}
+                    unoptimized
+                    loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg bg-[#071C35]/90 px-2.5 py-1 text-xs font-bold tracking-wider text-[#00B8D9] backdrop-blur-xs">
@@ -102,6 +104,7 @@ export function ServicesShowcaseSection({
                     <h3 className="text-lg font-bold text-[#071C35]">
                       <Link
                         href={`/waterproofing/${service.slug}`}
+                        prefetch={false}
                         className="hover:text-[#145DE0] transition"
                       >
                         {service.title}
@@ -128,9 +131,13 @@ export function ServicesShowcaseSection({
                   <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
                     <Link
                       href={`/waterproofing/${service.slug}`}
+                      prefetch={false}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#071C35] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#145DE0]"
                     >
-                      <span>Learn More</span>
+                      <span>
+                        Learn More
+                        <span className="sr-only"> about {service.title}</span>
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
 
@@ -146,6 +153,7 @@ export function ServicesShowcaseSection({
                     ) : (
                       <Link
                         href="/#quick-enquiry"
+                        prefetch={false}
                         className="inline-flex items-center justify-center rounded-lg border border-[#145DE0]/30 bg-[#F4F7FA] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#145DE0] transition hover:bg-[#145DE0] hover:text-white"
                       >
                         Request Quote

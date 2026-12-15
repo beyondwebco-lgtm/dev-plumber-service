@@ -63,8 +63,8 @@ export interface BusinessConfig {
 }
 
 export const businessConfig: BusinessConfig = {
-  companyName: "DEV Waterproofing Solutions",
-  legalName: "Dev Plumbing and Tiles Work",
+  companyName: "ARYAN Waterproofing Solutions",
+  legalName: "ARYAN Waterproofing Solutions",
   brandSubtitle: "Professional Waterproofing Specialists",
   tagline: "Stop Leakage. Protect Your Property.",
   establishedYear: 2012,
@@ -97,7 +97,7 @@ export const businessConfig: BusinessConfig = {
     googleBusinessProfile: "",
   },
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://devwaterproofingsolutions.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://aryanwaterproofingsolutions.vercel.app",
   disabledServices: [],
   disabledProperties: [],
   reviews: [],

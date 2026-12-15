@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/PageBanner";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms and Conditions | DEV Waterproofing Solutions",
+  title: "Terms and Conditions | ARYAN Waterproofing Solutions",
   description:
-    "Terms and Conditions governing waterproofing site inspections, quotations, and services provided by DEV Waterproofing Solutions.",
+    "Terms and Conditions governing waterproofing site inspections, quotations, and services provided by ARYAN Waterproofing Solutions.",
   path: "/terms-and-conditions",
 });
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
       <PageBanner
         eyebrow="Legal"
         title="Terms and Conditions"
-        description={`Inspection and service terms for ${businessConfig.companyName} (Official entity: ${businessConfig.legalName}).`}
+        description={`Inspection and service terms for ${businessConfig.companyName}.`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Terms and Conditions" },
@@ -74,9 +74,8 @@ export default function TermsPage() {
               4. Official Business Identification
             </h2>
             <p className="mt-2">
-              {businessConfig.companyName} operates under the official business
-              entity {businessConfig.legalName} at {businessConfig.address.full}
-              .
+              {businessConfig.companyName} operates at{" "}
+              {businessConfig.address.full}.
             </p>
           </div>
         </div>

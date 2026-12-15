@@ -76,9 +76,6 @@ export function ContactSection({
                     {businessConfig.establishedYear} ({businessConfig.yearsOfExperience}{" "}
                     Years)
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
-                    Official Business Entity: {businessConfig.legalName}
-                  </p>
                 </div>
               </div>
 

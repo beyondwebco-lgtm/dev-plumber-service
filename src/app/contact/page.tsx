@@ -5,9 +5,9 @@ import { ContactSection } from "@/components/ContactSection";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us | DEV Waterproofing Solutions – Miyapur, Hyderabad",
+  title: "Contact Us | ARYAN Waterproofing Solutions – Miyapur, Hyderabad",
   description:
-    "Contact DEV Waterproofing Solutions at Miyapur, Kalapuram Basti, Hyderabad – 500049 for terrace, roof, bathroom, wall seepage, tank, and chemical grouting site inspections.",
+    "Contact ARYAN Waterproofing Solutions at Miyapur, Kalapuram Basti, Hyderabad – 500049 for terrace, roof, bathroom, wall seepage, tank, and chemical grouting site inspections.",
   path: "/contact",
 });
 

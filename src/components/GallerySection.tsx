@@ -1,14 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ZoomIn, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { ZoomIn } from "lucide-react";
 import {
   galleryCategories,
   galleryItems,
   type GalleryCategory,
   type GalleryItem,
 } from "@/data/gallery";
+
+const GalleryLightboxModal = dynamic(
+  () =>
+    import("./GalleryLightboxModal").then((mod) => mod.GalleryLightboxModal),
+  { ssr: false }
+);
 
 interface GallerySectionProps {
   showAllHeading?: boolean;
@@ -18,49 +25,16 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
   const [activeCategory, setActiveCategory] =
     useState<GalleryCategory>("All Projects");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [zoomed, setZoomed] = useState(false);
-  const touchStartX = useRef<number | null>(null);
 
   const filteredItems: GalleryItem[] =
     activeCategory === "All Projects"
       ? galleryItems
       : galleryItems.filter((item) => item.category === activeCategory);
 
-  const activeLightboxItem =
-    lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightboxIndex(null);
-        setZoomed(false);
-      } else if (e.key === "ArrowRight") {
-        setZoomed(false);
-        setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % filteredItems.length
-        );
-      } else if (e.key === "ArrowLeft") {
-        setZoomed(false);
-        setLightboxIndex((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + filteredItems.length) % filteredItems.length
-        );
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxIndex, filteredItems.length]);
-
   return (
     <section
       id="our-projects"
-      className="py-16 sm:py-20 bg-white border-t border-slate-200/70"
+      className="cv-auto py-16 sm:py-20 bg-white border-t border-slate-200/70"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showAllHeading && (
@@ -118,11 +92,7 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
             >
               <button
                 type="button"
-                onClick={() => {
-                  setZoomed(false);
-                  setLightboxIndex(idx);
-                }}
-                aria-label={`Open fullscreen view of ${item.title}`}
+                onClick={() => setLightboxIndex(idx)}
                 className="relative w-full overflow-hidden bg-slate-200 text-left cursor-zoom-in block"
               >
                 <Image
@@ -130,16 +100,24 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  unoptimized
+                  loading="lazy"
                   className="w-full h-auto object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 rounded-md bg-[#071C35]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3 left-3 rounded-md bg-[#071C35]/85 px-2.5 py-1 text-[11px] font-semibold text-white"
+                >
                   {item.category}
                 </span>
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#071C35] shadow-xs opacity-90 group-hover:opacity-100">
-                  <ZoomIn className="h-3.5 w-3.5 text-[#145DE0]" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#071C35] shadow-xs opacity-90 group-hover:opacity-100"
+                >
+                  <ZoomIn className="h-3.5 w-3.5 text-[#145DE0]" />
                   <span>Preview</span>
                 </span>
+                <span className="sr-only">Open fullscreen preview of {item.title}</span>
               </button>
 
               <figcaption className="p-4 bg-white">
@@ -164,133 +142,13 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
         </div>
       </div>
 
-      {/* Fullscreen Lightbox with Mobile Swipe & Zoom */}
-      {activeLightboxItem && lightboxIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071C35]/95 p-3 sm:p-5 backdrop-blur-xs"
-          onClick={() => {
-            setLightboxIndex(null);
-            setZoomed(false);
-          }}
-        >
-          <div
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={(e) => {
-              touchStartX.current = e.touches[0]?.clientX ?? null;
-            }}
-            onTouchEnd={(e) => {
-              if (touchStartX.current === null || filteredItems.length <= 1) return;
-              const endX = e.changedTouches[0]?.clientX;
-              if (endX === undefined) return;
-              const diff = endX - touchStartX.current;
-              touchStartX.current = null;
-              if (Math.abs(diff) < 40) return;
-              setZoomed(false);
-              if (diff < 0) {
-                setLightboxIndex((lightboxIndex + 1) % filteredItems.length);
-              } else {
-                setLightboxIndex(
-                  (lightboxIndex - 1 + filteredItems.length) %
-                    filteredItems.length
-                );
-              }
-            }}
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-              <div>
-                <p className="text-xs font-semibold text-[#145DE0]">
-                  {activeLightboxItem.category}
-                  {activeLightboxItem.isRepresentative
-                    ? " • Illustrative Visual"
-                    : " • Actual Site Work"}
-                </p>
-                <h3 className="text-base font-bold text-[#071C35]">
-                  {activeLightboxItem.title}
-                </h3>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setZoomed((z) => !z)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#071C35] hover:bg-slate-100 cursor-pointer"
-                  aria-pressed={zoomed}
-                >
-                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{zoomed ? "Reset Zoom" : "Fullscreen Zoom"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLightboxIndex(null);
-                    setZoomed(false);
-                  }}
-                  className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#071C35] cursor-pointer"
-                  aria-label="Close lightbox"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative flex max-h-[72vh] items-center justify-center overflow-auto bg-slate-950">
-              <Image
-                src={activeLightboxItem.image}
-                alt={activeLightboxItem.alt}
-                width={activeLightboxItem.width}
-                height={activeLightboxItem.height}
-                sizes="95vw"
-                onClick={() => setZoomed((z) => !z)}
-                className={`max-h-[72vh] w-auto object-contain transition-transform duration-300 cursor-zoom-in ${
-                  zoomed ? "scale-150 cursor-zoom-out" : "scale-100"
-                }`}
-              />
-
-              {filteredItems.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setZoomed(false);
-                      setLightboxIndex(
-                        (lightboxIndex - 1 + filteredItems.length) %
-                          filteredItems.length
-                      );
-                    }}
-                    aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#071C35] shadow-md hover:bg-white cursor-pointer"
-                  >
-                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setZoomed(false);
-                      setLightboxIndex(
-                        (lightboxIndex + 1) % filteredItems.length
-                      );
-                    }}
-                    aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#071C35] shadow-md hover:bg-white cursor-pointer"
-                  >
-                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div className="border-t border-slate-200 px-4 py-3 text-sm text-[#4B5563] flex flex-wrap items-center justify-between gap-2">
-              <span>{activeLightboxItem.description}</span>
-              <span className="text-xs text-slate-400">
-                {lightboxIndex + 1} / {filteredItems.length}
-              </span>
-            </div>
-          </div>
-        </div>
+      {lightboxIndex !== null && (
+        <GalleryLightboxModal
+          items={filteredItems}
+          activeIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onChangeIndex={(next) => setLightboxIndex(next)}
+        />
       )}
     </section>
   );

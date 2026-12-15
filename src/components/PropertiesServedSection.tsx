@@ -4,7 +4,7 @@ import { propertiesWeServe } from "@/data/waterproofingExtra";
 
 export function PropertiesServedSection() {
   return (
-    <section className="py-16 sm:py-20 bg-[#F4F7FA] border-y border-slate-200/80">
+    <section className="cv-auto py-16 sm:py-20 bg-[#F4F7FA] border-y border-slate-200/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[#145DE0]">
@@ -29,9 +29,10 @@ export function PropertiesServedSection() {
                 <Image
                   src={prop.image}
                   alt={prop.alt}
-                  width={960}
-                  height={720}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  width={800}
+                  height={600}
+                  unoptimized
+                  loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 <span className="absolute bottom-3 left-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#071C35]/90 text-[#00B8D9] backdrop-blur-xs">

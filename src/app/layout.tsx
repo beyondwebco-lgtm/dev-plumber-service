@@ -25,18 +25,18 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(businessConfig.siteUrl),
   title: {
-    default: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
+    default: "ARYAN Waterproofing Solutions | Waterproofing Services in Hyderabad",
     template: "%s",
   },
   description:
-    "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact DEV for a waterproofing inspection.",
+    "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact ARYAN for a waterproofing inspection.",
   alternates: {
     canonical: absoluteUrl("/"),
   },
   openGraph: {
-    title: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
+    title: "ARYAN Waterproofing Solutions | Waterproofing Services in Hyderabad",
     description:
-      "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact DEV for a waterproofing inspection.",
+      "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact ARYAN for a waterproofing inspection.",
     url: absoluteUrl("/"),
     siteName: businessConfig.companyName,
     locale: "en_IN",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
+    title: "ARYAN Waterproofing Solutions | Waterproofing Services in Hyderabad",
     description:
       "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012.",
     images: [absoluteUrl("/images/hero-terrace.webp")],

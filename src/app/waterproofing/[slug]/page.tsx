@@ -143,10 +143,10 @@ export default async function WaterproofingServiceDetailPage({
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
-                  width={960}
-                  height={720}
+                  width={800}
+                  height={600}
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  unoptimized
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>

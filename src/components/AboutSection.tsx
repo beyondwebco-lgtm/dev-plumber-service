@@ -32,10 +32,11 @@ export function AboutSection({ showPageLink = true }: { showPageLink?: boolean }
             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7FA] shadow-md">
               <Image
                 src="/images/projects/project-terrace-coating-team.webp"
-                alt="DEV Waterproofing Solutions specialists applying protective terrace waterproof coating"
-                width={1024}
-                height={768}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                alt="ARYAN Waterproofing Solutions specialists applying protective terrace waterproof coating"
+                width={900}
+                height={675}
+                unoptimized
+                loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="border-t border-slate-200 bg-[#071C35] px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">

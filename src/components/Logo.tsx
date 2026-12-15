@@ -16,11 +16,11 @@ export function Logo({ variant = "dark", compact = false }: LogoProps) {
     >
       <Image
         src="/images/logo.webp"
-        alt="DEV Waterproofing Solutions — Stop Leakage. Protect Your Property."
-        width={704}
-        height={321}
+        alt="ARYAN Waterproofing Solutions — Stop Leakage. Protect Your Property."
+        width={420}
+        height={170}
         priority
-        sizes="(max-width: 640px) 140px, 180px"
+        unoptimized
         className={
           compact
             ? "h-11 w-auto object-contain"

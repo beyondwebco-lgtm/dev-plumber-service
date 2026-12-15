@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Waterproofing Service Areas in Hyderabad (15 Locations) | DEV Waterproofing Solutions",
+    "Waterproofing Service Areas in Hyderabad (15 Locations) | ARYAN Waterproofing Solutions",
   description:
     "Serving Miyapur, Nizampet, Pragathi Nagar, Bachupally, Kukatpally, Chanda Nagar, Ramachandrapuram, Manikonda, Kondapur, Gachibowli, HITECH City, BHEL, Nallagandla, KPHB, and Madhapur.",
   path: "/service-areas",
@@ -27,7 +27,7 @@ export default function ServiceAreasPage() {
       <PageBanner
         eyebrow="Service Locations"
         title="Waterproofing Services Across 15 Hyderabad Locations"
-        description="From our base in Kalapuram Basti, Miyapur (500049), DEV Waterproofing Solutions serves residential and commercial properties across West and Northwest Hyderabad."
+        description="From our base in Kalapuram Basti, Miyapur (500049), ARYAN Waterproofing Solutions serves residential and commercial properties across West and Northwest Hyderabad."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service Areas" }]}
       />
 

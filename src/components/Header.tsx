@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, ClipboardCheck, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { waterproofingServices } from "@/data/services";
+import { serviceNavItems } from "@/data/constants";
 import {
   businessConfig,
   getTelHref,
@@ -65,8 +65,8 @@ export function Header() {
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
+            prefetch={false}
             className="rounded-lg focus-visible:outline-2 focus-visible:outline-[#145DE0]"
-            aria-label={`${businessConfig.companyName} Home`}
           >
             <Logo variant="dark" />
           </Link>
@@ -90,6 +90,7 @@ export function Header() {
                     <div className="inline-flex items-center gap-1">
                       <Link
                         href={link.href}
+                        prefetch={false}
                         className={`whitespace-nowrap text-[13px] xl:text-sm font-medium transition-colors py-2 border-b-2 ${
                           active
                             ? "text-[#145DE0] border-[#145DE0]"
@@ -129,6 +130,7 @@ export function Header() {
                           </span>
                           <Link
                             href="/waterproofing-services"
+                            prefetch={false}
                             onClick={() => setDropdownOpen(false)}
                             className="text-xs font-semibold text-[#071C35] hover:text-[#145DE0]"
                           >
@@ -136,10 +138,11 @@ export function Header() {
                           </Link>
                         </div>
                         <div className="grid grid-cols-1 max-h-[65vh] overflow-y-auto">
-                          {waterproofingServices.map((svc) => (
+                          {serviceNavItems.map((svc) => (
                             <Link
                               key={svc.slug}
                               href={`/waterproofing/${svc.slug}`}
+                              prefetch={false}
                               onClick={() => setDropdownOpen(false)}
                               className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#111827] hover:bg-[#F4F7FA] hover:text-[#145DE0] transition"
                             >
@@ -160,6 +163,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   className={`whitespace-nowrap text-[13px] xl:text-sm font-medium transition-colors py-2 border-b-2 ${
                     active
                       ? "text-[#145DE0] border-[#145DE0]"
@@ -242,6 +246,7 @@ export function Header() {
                     <div className="flex items-center justify-between rounded-lg">
                       <Link
                         href={link.href}
+                        prefetch={false}
                         onClick={() => setDrawerPathname(null)}
                         className={`flex-1 rounded-lg px-4 py-3 text-base font-medium ${
                           active
@@ -269,10 +274,11 @@ export function Header() {
 
                     {mobileServicesOpen && (
                       <div className="ml-4 pl-3 border-l-2 border-[#00B8D9]/40 space-y-0.5 py-1">
-                        {waterproofingServices.map((svc) => (
+                        {serviceNavItems.map((svc) => (
                           <Link
                             key={svc.slug}
                             href={`/waterproofing/${svc.slug}`}
+                            prefetch={false}
                             onClick={() => setDrawerPathname(null)}
                             className="block rounded-md px-3 py-2 text-sm text-[#4B5563] hover:bg-[#F4F7FA] hover:text-[#145DE0]"
                           >
@@ -289,6 +295,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   onClick={() => setDrawerPathname(null)}
                   className={`flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition ${
                     active

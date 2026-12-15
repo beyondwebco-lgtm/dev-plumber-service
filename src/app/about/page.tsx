@@ -12,9 +12,9 @@ import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us | DEV Waterproofing Solutions – Miyapur, Hyderabad",
+  title: "About Us | ARYAN Waterproofing Solutions – Miyapur, Hyderabad",
   description:
-    "Established in 2012 in Miyapur, Hyderabad, DEV Waterproofing Solutions brings 16 years of experience in terrace, roof, bathroom, wall seepage, tank, and chemical grouting waterproofing.",
+    "Established in 2012 in Miyapur, Hyderabad, ARYAN Waterproofing Solutions brings 16 years of experience in terrace, roof, bathroom, wall seepage, tank, and chemical grouting waterproofing.",
   path: "/about",
 });
 
@@ -55,8 +55,7 @@ export default function AboutPage() {
             <p className="text-base leading-relaxed text-[#4B5563]">
               Rather than masking damp patches with temporary surface paint, we
               trace where rainwater, groundwater, or bathroom moisture enters
-              and recommend treatments matched to the structure. Official
-              registered business entity: {businessConfig.legalName}.
+              and recommend treatments matched to the structure.
             </p>
 
             <ul className="space-y-2.5 pt-2">

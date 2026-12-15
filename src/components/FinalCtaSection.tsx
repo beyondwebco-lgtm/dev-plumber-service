@@ -10,15 +10,16 @@ export function FinalCtaSection() {
   );
 
   return (
-    <section className="relative overflow-hidden bg-[#071C35] py-16 sm:py-20 text-white">
+    <section className="cv-auto relative overflow-hidden bg-[#071C35] py-16 sm:py-20 text-white">
       {/* Background Waterproofing Image with Deep Navy Overlay */}
       <div aria-hidden="true" className="absolute inset-0">
         <Image
-          src="/images/hero-terrace.webp"
+          src="/images/final-cta-bg.webp"
           alt=""
-          width={1440}
-          height={810}
-          sizes="100vw"
+          width={960}
+          height={540}
+          unoptimized
+          loading="lazy"
           className="h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-[#071C35]/80" />
@@ -39,6 +40,7 @@ export function FinalCtaSection() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             href="/#quick-enquiry"
+            prefetch={false}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#145DE0] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md transition hover:bg-[#0F4BB8]"
           >
             <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
@@ -47,6 +49,7 @@ export function FinalCtaSection() {
 
           <Link
             href="/contact"
+            prefetch={false}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-[#071C35] shadow-md transition hover:bg-[#F4F7FA]"
           >
             <span>Get a Waterproofing Quote</span>

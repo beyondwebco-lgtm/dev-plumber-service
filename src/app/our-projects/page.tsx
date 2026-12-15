@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Our Waterproofing Projects & Before-After Showcase | DEV Waterproofing Solutions",
+    "Our Waterproofing Projects & Before-After Showcase | ARYAN Waterproofing Solutions",
   description:
     "Browse real terrace waterproofing, roof coating, balcony screed, concrete crack sealing, and bathroom tile joint sealing projects across Hyderabad.",
   path: "/our-projects",
