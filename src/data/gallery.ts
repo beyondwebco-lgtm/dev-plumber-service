@@ -56,10 +56,10 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
       "Weathered, crack-prone terrace concrete restored with surface cleaning, crack preparation, and seamless multi-coat waterproof coating.",
     beforeImage: "/images/before-terrace.webp",
     beforeAlt:
-      "Weathered residential concrete terrace with moss stains and shrinkage cracks before waterproofing",
-    afterImage: "/images/projects/project-terrace-waterproof-finish.webp",
+      "Weathered residential concrete terrace with surface cracks and damp stains near parapet corners before waterproofing",
+    afterImage: "/images/after-terrace.webp",
     afterAlt:
-      "Protected residential terrace finished with seamless white waterproof roof coating",
+      "Same residential terrace finished with seamless white waterproof roof coating",
     isRepresentative: true,
   },
   {
@@ -69,12 +69,12 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     locationLabel: "Illustrative Comparison — Bathroom Seepage Control",
     summary:
       "Addressing porous damp bathroom surfaces with cementitious waterproof barrier membranes along floors and wall-to-floor corners.",
-    beforeImage: "/images/before-grouting.webp",
+    beforeImage: "/images/before-bathroom.webp",
     beforeAlt:
-      "Damp open floor joints permitting bathroom moisture penetration before treatment",
-    afterImage: "/images/service-bathroom-wp.webp",
+      "Bare concrete bathroom floor and lower wall corners showing damp seepage staining before waterproofing",
+    afterImage: "/images/after-bathroom.webp",
     afterAlt:
-      "Bathroom sunken floor and lower wall corners sealed with cementitious waterproofing membrane",
+      "Same bathroom floor and lower wall corners sealed with cementitious waterproofing membrane",
     isRepresentative: true,
   },
   {
@@ -84,12 +84,12 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     locationLabel: "Illustrative Comparison — Flat Roof Protection",
     summary:
       "Preparing cracked flat roof concrete and installing continuous protective roof waterproofing membrane layers.",
-    beforeImage: "/images/projects/project-crack-grinding.webp",
+    beforeImage: "/images/before-roof.webp",
     beforeAlt:
-      "Concrete roof surface crack routed along V-groove prior to waterproofing",
-    afterImage: "/images/service-roof-wp.webp",
+      "Weathered flat concrete roof deck with damp rainwater stains and surface cracks prior to waterproofing",
+    afterImage: "/images/after-roof.webp",
     afterAlt:
-      "Flat concrete roof protected with continuous bonded waterproofing membrane",
+      "Same flat concrete roof protected with continuous overlap-seamed waterproofing membrane",
     isRepresentative: true,
   },
   {
@@ -102,9 +102,9 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     beforeImage: "/images/problem-damp-wall.webp",
     beforeAlt:
       "Interior wall affected by rising damp, bubbling paint, and salt efflorescence",
-    afterImage: "/images/service-wall-seepage.webp",
+    afterImage: "/images/after-damp-wall.webp",
     afterAlt:
-      "Scraped wall masonry coated with white waterproof barrier treatment",
+      "Same interior wall and skirting restored with waterproof barrier treatment and smooth matte finish",
     isRepresentative: true,
   },
   {
@@ -117,9 +117,9 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     beforeImage: "/images/before-balcony.webp",
     beforeAlt:
       "Exposed concrete balcony deck showing damp staining and edge cracks before treatment",
-    afterImage: "/images/projects/project-balcony-waterproofing.webp",
+    afterImage: "/images/after-balcony.webp",
     afterAlt:
-      "Balcony surface protected with waterproof cementitious screed and edge coving",
+      "Same balcony deck protected with waterproof elastomeric coating and neat wall-floor corner coving",
     isRepresentative: true,
   },
   {
