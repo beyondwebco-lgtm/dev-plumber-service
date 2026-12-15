@@ -8,14 +8,23 @@ export interface CustomerReview {
   id: string;
   name: string;
   location: string;
+  service: string;
   rating: number;
   text: string;
   googleReviewUrl?: string;
 }
 
 export interface BusinessConfig {
+  /**
+   * Proposed customer-facing brand (subject to business owner confirmation).
+   */
   companyName: string;
-  shortName: string;
+  /**
+   * Official registered business name preserved for accurate identification.
+   */
+  legalName: string;
+  brandSubtitle: string;
+  tagline: string;
   establishedYear: number;
   yearsOfExperience: number;
   category: string;
@@ -34,40 +43,33 @@ export interface BusinessConfig {
     longitude: number;
     dms: string;
   };
-  /**
-   * Configure the official business phone number (e.g. "+919XXXXXXXXX")
-   * and display format before publishing. Left blank until confirmed by the owner.
-   */
   phone: string;
   phoneDisplay: string;
-  /**
-   * Configure the WhatsApp number in international format without "+" or spaces
-   * (e.g. "919XXXXXXXXX") before publishing.
-   */
   whatsappNumber: string;
   whatsappDisplay: string;
   email: string;
+  businessHours: string;
   socialLinks: SocialLinks;
-  /**
-   * Set NEXT_PUBLIC_SITE_URL in Vercel or update this canonical domain before production.
-   */
   siteUrl: string;
   /**
-   * Toggle sub-service visibility once confirmed with the business owner.
+   * Toggle proposed services or property categories before publishing.
    */
-  disabledSubServices: string[];
+  disabledServices: string[];
+  disabledProperties: string[];
   /**
-   * Genuine customer reviews only. Section remains hidden while empty.
+   * Genuine verified customer reviews only. Section remains hidden while empty.
    */
   reviews: CustomerReview[];
 }
 
 export const businessConfig: BusinessConfig = {
-  companyName: "Dev Plumbing and Tiles Work",
-  shortName: "Dev Plumbing",
+  companyName: "DEV Waterproofing Solutions",
+  legalName: "Dev Plumbing and Tiles Work",
+  brandSubtitle: "Professional Waterproofing Specialists",
+  tagline: "Stop Leakage. Protect Your Property.",
   establishedYear: 2012,
   yearsOfExperience: 16,
-  category: "Plumbing, Bathroom Renovation, Water Meter Work and Grouting Services",
+  category: "Waterproofing and Water Leakage Treatment Services",
   address: {
     locality: "Miyapur",
     street: "Kalapuram Basti",
@@ -75,8 +77,8 @@ export const businessConfig: BusinessConfig = {
     state: "Telangana",
     postalCode: "500049",
     country: "IN",
-    full: "Miyapur, Kalapuram Basti, Hyderabad, Telangana – 500049",
-    footerShort: "Miyapur, Kalapuram Basti, Hyderabad – 500049",
+    full: "Miyapur, Kalapuram Basti, Hyderabad, Telangana – 500049, India.",
+    footerShort: "Miyapur, Kalapuram Basti, Hyderabad – 500049.",
   },
   geo: {
     latitude: 17.499278,
@@ -88,14 +90,16 @@ export const businessConfig: BusinessConfig = {
   whatsappNumber: "919949335076",
   whatsappDisplay: "+91 99493 35076",
   email: "",
+  businessHours: "",
   socialLinks: {
     facebook: "",
     instagram: "",
     googleBusinessProfile: "",
   },
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://devplumbingandtileswork.vercel.app",
-  disabledSubServices: [],
+    process.env.NEXT_PUBLIC_SITE_URL || "https://devwaterproofingsolutions.vercel.app",
+  disabledServices: [],
+  disabledProperties: [],
   reviews: [],
 };
 
@@ -136,18 +140,20 @@ export function getMapsEmbedUrl(): string {
 export function formatWhatsAppEnquiryMessage(payload: {
   name: string;
   mobile: string;
-  service: string;
   location: string;
-  requirement: string;
+  propertyType: string;
+  service: string;
+  problem: string;
 }): string {
   return [
     `Hello ${businessConfig.companyName},`,
     "",
-    "I would like to book / enquire about a service:",
-    `*Name:* ${payload.name.trim()}`,
-    `*Mobile:* ${payload.mobile.trim()}`,
-    `*Service:* ${payload.service.trim()}`,
-    `*Location:* ${payload.location.trim()}`,
-    `*Requirement:* ${payload.requirement.trim()}`,
+    "I would like to request a waterproofing inspection / quote:",
+    `*Full Name:* ${payload.name.trim()}`,
+    `*Mobile Number:* ${payload.mobile.trim()}`,
+    `*Property Location:* ${payload.location.trim()}`,
+    `*Property Type:* ${payload.propertyType.trim()}`,
+    `*Waterproofing Service:* ${payload.service.trim()}`,
+    `*Leakage Problem:* ${payload.problem.trim()}`,
   ].join("\n");
 }

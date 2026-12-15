@@ -20,7 +20,7 @@ export function PageBanner({
   breadcrumbs,
 }: PageBannerProps) {
   return (
-    <section className="bg-[#0B1F3A] bg-navy-grid py-12 sm:py-16 text-white border-b border-white/10">
+    <section className="bg-[#071C35] bg-navy-grid py-12 sm:py-16 text-white border-b border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-300">
@@ -35,12 +35,12 @@ export function PageBanner({
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-cyan-300 transition"
+                    className="hover:text-[#00B8D9] transition"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="font-medium text-cyan-300" aria-current="page">
+                  <span className="font-medium text-[#00B8D9]" aria-current="page">
                     {crumb.label}
                   </span>
                 )}
@@ -49,7 +49,7 @@ export function PageBanner({
           </ol>
         </nav>
 
-        <p className="text-xs font-bold uppercase tracking-widest text-[#06B6D4]">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#00B8D9]">
           {eyebrow}
         </p>
         <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white max-w-4xl">

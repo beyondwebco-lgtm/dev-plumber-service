@@ -1,43 +1,78 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ArrowRight } from "lucide-react";
-import { WhatsAppIcon } from "./WhatsAppIcon";
-import { servicesData } from "@/data/services";
+import {
+  Sun,
+  Layers,
+  Droplets,
+  Shield,
+  Database,
+  Umbrella,
+  ArrowDownToLine,
+  Syringe,
+  Grid2x2Check,
+  Wrench,
+  ArrowRight,
+  Check,
+} from "lucide-react";
+import {
+  waterproofingServices,
+  type ServiceIconKey,
+} from "@/data/services";
 import { businessConfig, getWhatsAppHref } from "@/config/business";
 
-export function ServicesShowcaseSection() {
+const iconMap: Record<ServiceIconKey, typeof Shield> = {
+  sun: Sun,
+  layers: Layers,
+  droplets: Droplets,
+  shield: Shield,
+  database: Database,
+  umbrella: Umbrella,
+  arrowDown: ArrowDownToLine,
+  syringe: Syringe,
+  grid: Grid2x2Check,
+  wrench: Wrench,
+};
+
+export function ServicesShowcaseSection({
+  showViewAllLink = true,
+}: {
+  showViewAllLink?: boolean;
+}) {
   return (
     <section
-      id="services"
-      className="py-16 sm:py-20 bg-[#F4F7FB] border-y border-slate-200/80"
+      id="waterproofing-services"
+      className="py-16 sm:py-20 bg-[#F4F7FA] border-y border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#1463DF]">
-              Our Services
+            <p className="text-xs font-bold uppercase tracking-widest text-[#145DE0]">
+              Waterproofing Services
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
-              Professional Solutions for Every Requirement
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#071C35]">
+              Complete Waterproofing Solutions
             </h2>
             <p className="mt-3 text-base text-[#4B5563]">
-              Specialized plumbing, bathroom renovation, water meter, and tile
-              grouting services tailored to residential and commercial properties.
+              Professional protection against water leakage, seepage and
+              moisture-related damage.
             </p>
           </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1463DF] hover:text-[#0B1F3A] transition shrink-0"
-          >
-            <span>Explore all service pages</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          {showViewAllLink && (
+            <Link
+              href="/waterproofing-services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#145DE0] hover:text-[#071C35] transition shrink-0"
+            >
+              <span>View all waterproofing pages</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {servicesData.map((service) => {
+        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {waterproofingServices.map((service) => {
+            const Icon = iconMap[service.iconKey] || Shield;
             const waHref = getWhatsAppHref(
-              `Hello ${businessConfig.companyName}, I would like to enquire about ${service.title}.`
+              `Hello ${businessConfig.companyName}, I would like to request a quote for ${service.title}.`
             );
 
             return (
@@ -51,36 +86,38 @@ export function ServicesShowcaseSection() {
                     alt={service.imageAlt}
                     width={960}
                     height={720}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4 rounded-lg bg-[#0B1F3A]/90 px-3 py-1 text-xs font-bold tracking-wider text-cyan-300 backdrop-blur-xs">
-                    SERVICE {service.number}
+                  <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg bg-[#071C35]/90 px-2.5 py-1 text-xs font-bold tracking-wider text-[#00B8D9] backdrop-blur-xs">
+                    <span>{service.number}</span>
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F3A]">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="hover:text-[#1463DF] transition"
-                    >
-                      {service.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F4F7FA] text-[#145DE0] border border-slate-200">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-bold text-[#071C35]">
+                      <Link
+                        href={`/waterproofing/${service.slug}`}
+                        className="hover:text-[#145DE0] transition"
+                      >
+                        {service.title}
+                      </Link>
+                    </h3>
+                  </div>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">
                     {service.shortDescription}
                   </p>
 
-                  {/* Configurable Offerings List */}
-                  <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-slate-100 pt-4">
+                  <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3.5 text-xs text-[#111827] flex-1">
                     {service.offerings.map((item) => (
-                      <li
-                        key={item.id}
-                        className="flex items-start gap-2 text-sm text-[#111827]"
-                      >
+                      <li key={item.id} className="flex items-start gap-2">
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00B8D9]"
                           aria-hidden="true"
                         />
                         <span>{item.label}</span>
@@ -88,13 +125,13 @@ export function ServicesShowcaseSection() {
                     ))}
                   </ul>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
                     <Link
-                      href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1463DF]"
+                      href={`/waterproofing/${service.slug}`}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#071C35] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#145DE0]"
                     >
-                      <span>View Service Details</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <span>Learn More</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
 
                     {waHref ? (
@@ -102,17 +139,16 @@ export function ServicesShowcaseSection() {
                         href={waHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#1DA851] hover:text-white"
+                        className="inline-flex items-center justify-center rounded-lg border border-[#145DE0]/30 bg-[#F4F7FA] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#145DE0] transition hover:bg-[#145DE0] hover:text-white"
                       >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        <span>Enquire Now</span>
+                        Request Quote
                       </a>
                     ) : (
                       <Link
                         href="/#quick-enquiry"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#1463DF] px-4 py-2.5 text-sm font-semibold text-[#1463DF] transition hover:bg-[#1463DF] hover:text-white"
+                        className="inline-flex items-center justify-center rounded-lg border border-[#145DE0]/30 bg-[#F4F7FA] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#145DE0] transition hover:bg-[#145DE0] hover:text-white"
                       >
-                        <span>Enquire Now</span>
+                        Request Quote
                       </Link>
                     )}
                   </div>

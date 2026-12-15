@@ -6,7 +6,17 @@ export interface LocationItem {
   overview: string;
   localConsiderations: string[];
   popularServices: {
-    serviceSlug: "plumbing" | "bathroom-renovation" | "water-meter-work" | "grouting-work";
+    serviceSlug:
+      | "terrace-waterproofing"
+      | "roof-waterproofing"
+      | "bathroom-waterproofing"
+      | "wall-seepage-treatment"
+      | "water-tank-waterproofing"
+      | "balcony-waterproofing"
+      | "basement-waterproofing"
+      | "chemical-grouting"
+      | "tile-joint-waterproofing"
+      | "crack-sealing";
     localNeed: string;
   }[];
   nearbySlugs: string[];
@@ -20,586 +30,676 @@ export const locationsData: LocationItem[] = [
     slug: "miyapur",
     name: "Miyapur",
     distanceNote: "Home Base — Kalapuram Basti, Miyapur (500049)",
-    propertyMix: "Independent houses, multi-storey gated communities, and commercial complexes along NH-65",
+    propertyMix:
+      "Independent houses, multi-storey gated apartments, and commercial complexes along NH-65",
     overview:
-      "As our home base in Kalapuram Basti, Miyapur, we serve residential colonies, gated apartment complexes, and commercial buildings across Miyapur X Roads, Bollaram Road, Madinaguda border, and Bachupally Road.",
+      "From our base in Kalapuram Basti, Miyapur, DEV Waterproofing Solutions protects residential colonies, apartment towers, and commercial buildings across Miyapur X Roads, Bollaram Road, Madinaguda border, and Bachupally Road against terrace leakage, wall dampness, and bathroom seepage.",
     localConsiderations: [
-      "Hard borewell water mixed with Manjeera supply often causes mineral scaling in taps, angle valves, and shower cartridges.",
-      "Older independent houses around Kalapuram Basti and Miyapur village frequently benefit from bathroom floor re-tiling and concealed pipeline upgrades.",
-      "Apartment associations regularly request individual flat water meter installations and balcony or bathroom epoxy regrouting.",
+      "Intense summer heat followed by heavy monsoon rain frequently creates hairline cracks on flat concrete terraces across Miyapur.",
+      "Older independent houses around Kalapuram Basti and Miyapur colonies benefit from protective terrace coatings, overhead tank lining, and damp wall remediation.",
+      "Multi-storey apartment flats often require epoxy tile joint waterproofing and chemical injection grouting to stop bathroom seepage into lower ceilings.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Tap servicing, pressure valve fixes, overhead tank lines, and kitchen sink plumbing.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Crack sealing, parapet coving reinforcement, and protective terrace coatings for independent houses and top-floor flats.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Modern tile replacement, concealed diverter upgrades, and floor slope correction.",
+        serviceSlug: "bathroom-waterproofing",
+        localNeed:
+          "Stopping bathroom floor seepage and shower-zone moisture migration into adjacent bedroom walls.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Domestic water meter fitting and inline shut-off valve upgrades for apartments and duplexes.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Treating damp interior walls, peeling paint, and exterior monsoon rain penetration.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Waterproof epoxy grouting for shower floors and wall joints to prevent seepage.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Internal waterproof lining for underground sumps and concrete overhead storage tanks.",
       },
     ],
     nearbySlugs: ["nizampet", "bachupally", "chanda-nagar", "kphb"],
-    seoTitle: "Plumber & Bathroom Renovation in Miyapur, Hyderabad | Dev Plumbing and Tiles Work",
+    seoTitle:
+      "Waterproofing Services in Miyapur, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Based in Kalapuram Basti, Miyapur (500049). Professional plumbing repairs, bathroom renovation, water meter installation, and tile grouting services in Miyapur.",
+      "Trusted waterproofing specialists based in Kalapuram Basti, Miyapur (500049). Terrace waterproofing, roof leakage treatment, wall seepage control, and chemical grouting.",
     localFaq: {
       question: "Where are you located in Miyapur?",
       answer:
-        "We are based in Kalapuram Basti, Miyapur, Hyderabad – 500049, making site assessments across Miyapur colonies and nearby localities convenient.",
+        "We are based in Kalapuram Basti, Miyapur, Hyderabad – 500049, making site inspections across Miyapur and surrounding neighbourhoods straightforward.",
     },
   },
   {
     slug: "nizampet",
     name: "Nizampet",
     distanceNote: "Adjacent to Miyapur via Nizampet X Roads",
-    propertyMix: "Dense residential apartment blocks, standalone buildings, and retail storefronts",
+    propertyMix:
+      "Multi-floor residential apartment blocks, standalone buildings, and retail storefronts",
     overview:
-      "Nizampet and Nizampet X Roads feature a high concentration of multi-floor residential apartments and standalone flats where reliable plumbing maintenance, bathroom tile repairs, and water meter tracking are essential.",
+      "Nizampet’s dense residential apartment blocks and standalone buildings frequently experience shared-floor bathroom seepage, open balcony tile joints, and top-floor roof leakage during monsoon months.",
     localConsiderations: [
-      "Shared vertical plumbing shafts in 5-floor apartment blocks require neat joint sealing and isolation valves to avoid disrupting neighbouring flats.",
-      "High-occupancy family flats often need quick turnaround on worn bathroom tile joints and epoxy regrouting.",
+      "Top-floor flats in 5-storey apartment buildings often suffer summer roof slab cracking and ceiling damp patches.",
+      "Eroded bathroom floor grout in family apartments commonly causes dampness to appear on lower-floor ceilings.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Shaft pipeline leak repairs, cistern maintenance, and kitchen utility plumbing.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Protective concrete roof coatings and expansion joint sealing for top-floor apartments.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Raking out darkened bathroom floor grout and sealing with stain-resistant epoxy grout.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Raking out damaged bathroom grout and sealing with non-porous epoxy grouting.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Flat-wise water meter replacement and inlet shut-off valve fitting.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Injection grouting to seal slab seepage without breaking intact apartment bathroom tiles.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Sanitary fitting replacement, wall tiling, and anti-skid bathroom flooring.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Exterior wall waterproof coatings and interior damp-wall remediation.",
       },
     ],
     nearbySlugs: ["miyapur", "pragathi-nagar", "kphb", "kukatpally"],
-    seoTitle: "Plumber in Nizampet, Hyderabad | Plumbing, Grouting & Bathroom Renovation",
+    seoTitle:
+      "Waterproofing Services in Nizampet, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Trusted plumbing services, bathroom renovation, water meter work, and epoxy tile grouting in Nizampet, Hyderabad. Serving apartments and independent homes.",
+      "Terrace, roof, bathroom waterproofing, chemical grouting, and wall seepage treatment in Nizampet, Hyderabad for apartments and homes.",
     localFaq: {
-      question: "Do you undertake apartment shaft and bathroom seepage repairs in Nizampet?",
+      question: "Can you stop bathroom seepage affecting a downstairs flat in Nizampet?",
       answer:
-        "Yes. We inspect bathroom floor joints, drain traps, and vertical supply/waste lines in Nizampet apartments to address seepage and fitting issues.",
+        "Yes. We inspect the tile joints, floor corners, and ceiling dampness below to recommend epoxy joint sealing, chemical injection grouting, or sunken slab treatment.",
     },
   },
   {
     slug: "pragathi-nagar",
     name: "Pragathi Nagar",
     distanceNote: "Northwest residential hub near Nizampet & Bachupally",
-    propertyMix: "Independent duplex homes, residential layouts, and mid-rise apartments",
+    propertyMix:
+      "Independent duplex houses, residential plots, and mid-rise apartment buildings",
     overview:
-      "Pragathi Nagar has grown into a well-established family neighbourhood around its lakes and residential avenues, with both newly occupied apartments and 10-to-15-year-old independent houses needing modern upgrades.",
+      "Homes around Pragathi Nagar face high exposure to monsoon rain and humidity near local water bodies, making terrace weatherproofing, exterior wall protection, and underground sump waterproofing essential.",
     localConsiderations: [
-      "Older independent houses frequently upgrade dated ceramic bathrooms to modern vitrified wall tiles and concealed mixers.",
-      "Dual-supply sump and overhead tank configurations benefit from dedicated isolation valves and water meters.",
+      "Independent duplex terraces benefit from elastomeric PU or acrylic protective coatings and crack sealing.",
+      "Ground-level underground water sumps in independent homes require internal waterproofing to prevent soil moisture ingress.",
     ],
     popularServices: [
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Full bathroom tile upgrades, vanity basin mounting, and concealed shower modifications.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Full-terrace crack treatment and UV-stable waterproof coatings for independent duplex homes.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Overhead tank piping, geyser connections, and pressure-line repairs.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Underground sump and rooftop concrete water tank waterproofing.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Balcony, utility, and bathroom tile joint sealing and old grout replacement.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Treating damp patches, salt efflorescence, and monsoon rainwater penetration on exterior walls.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Supply meter installation for independent multi-floor homes.",
+        serviceSlug: "balcony-waterproofing",
+        localNeed:
+          "Sealing balcony decks, railing bases, and floor tile joints.",
       },
     ],
     nearbySlugs: ["nizampet", "bachupally", "kukatpally", "miyapur"],
-    seoTitle: "Plumbing & Bathroom Renovation in Pragathi Nagar | Dev Plumbing and Tiles Work",
+    seoTitle:
+      "Terrace & Wall Waterproofing in Pragathi Nagar | DEV Waterproofing Solutions",
     seoDescription:
-      "Experienced plumbing, bathroom renovation, water meter installation, and tile grouting services for homes and apartments in Pragathi Nagar, Hyderabad.",
+      "Professional terrace waterproofing, water tank sealing, damp wall treatment, and epoxy grouting in Pragathi Nagar, Hyderabad.",
     localFaq: {
-      question: "Can you renovate a single bathroom in an occupied home in Pragathi Nagar?",
+      question: "Do you inspect both terraces and underground sumps in Pragathi Nagar?",
       answer:
-        "Yes. We plan dismantling, plumbing changes, tiling, and grouting cleanly so disruption to the rest of your home is kept to a minimum.",
+        "Yes. We assess terraces, parapet walls, exterior walls, and underground/overhead concrete water tanks during a site inspection.",
     },
   },
   {
     slug: "bachupally",
     name: "Bachupally",
-    distanceNote: "Connected directly along Miyapur–Bachupally Road",
-    propertyMix: "Large gated villa communities, high-rise apartments, and educational institutions",
+    distanceNote: "Along the Miyapur–Bachupally corridor",
+    propertyMix:
+      "Gated villa communities, high-rise apartment complexes, and institutional buildings",
     overview:
-      "Along the Miyapur–Bachupally corridor, homeowners and facility managers rely on dependable workmanship for modern high-pressure bathroom fittings, villa plumbing lines, and clean tile grouting.",
+      "Along Bachupally’s gated villas and high-rise residential towers, exposed villa terraces, open balconies, and wet-zone shower enclosures require disciplined waterproofing protection against seasonal weather.",
     localConsiderations: [
-      "High-rise apartments with booster pump pressure need properly rated CPVC joints, PRVs, and sturdy brass valves.",
-      "Villas and row houses often require terrace drainage checks, utility sink points, and multiple bathroom tile upgrades.",
+      "Independent villas with multiple terrace levels and open balconies need perimeter coving and expansion joint sealing.",
+      "High-rise utility balconies and shower cubicles benefit from waterproof epoxy tile joint sealing.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Mixer cartridge servicing, booster-line valve fitting, and drainage maintenance.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Multi-level villa terrace coatings and expansion joint waterproofing.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Epoxy grouting for wet shower enclosures and large-format floor tiles.",
+        serviceSlug: "balcony-waterproofing",
+        localNeed:
+          "Balcony floor waterproofing and perimeter corner sealing against wind-driven rain.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Fitting replacement, floor re-sloping, and modern sanitary ware installation.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy tile joint waterproofing for shower zones and utility decks.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Sub-metering and valve maintenance for villa complexes and commercial blocks.",
+        serviceSlug: "crack-sealing",
+        localNeed:
+          "V-groove concrete crack sealing along exterior walls and roof slabs.",
       },
     ],
     nearbySlugs: ["miyapur", "pragathi-nagar", "nizampet", "bhel"],
-    seoTitle: "Plumber in Bachupally, Hyderabad | Plumbing & Tile Services",
+    seoTitle:
+      "Waterproofing Services in Bachupally, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Plumbing services, bathroom tiling & renovation, water meter work, and epoxy grouting in Bachupally, Hyderabad. Quality residential & commercial workmanship.",
+      "Villa terrace waterproofing, balcony sealing, bathroom seepage control, and crack sealing in Bachupally, Hyderabad.",
     localFaq: {
-      question: "Do you service gated communities and villas in Bachupally?",
+      question: "Do you undertake villa terrace waterproofing in Bachupally?",
       answer:
-        "Yes. We work across gated apartment towers, villa layouts, and commercial premises throughout Bachupally.",
+        "Yes. We treat open terraces, sit-out balconies, parapet joints, and water tanks across gated villa communities and apartments in Bachupally.",
     },
   },
   {
     slug: "kukatpally",
     name: "Kukatpally",
     distanceNote: "Major residential and commercial hub along NH-65",
-    propertyMix: "Established colonies, commercial shops, apartment complexes, and clinics",
+    propertyMix:
+      "Established residential colonies, commercial buildings, clinics, and apartments",
     overview:
-      "Kukatpally combines decades-old residential neighbourhoods with busy commercial streets. Many homes and clinics here need thoughtful replacement of ageing pipelines alongside modern, hygienic bathroom renovations.",
+      "Kukatpally blends older residential buildings with busy commercial properties where weathered roofs, exterior wall cracks, and long-standing dampness require durable restoration treatments.",
     localConsiderations: [
-      "Older GI pipelines in legacy buildings are commonly upgraded to corrosion-free CPVC or UPVC lines.",
-      "Commercial offices, clinics, and retail spaces require reliable washroom plumbing and cleanly grouted tiled floors.",
+      "Older concrete roofs often need removal of loose weathered coatings before applying a fresh waterproof membrane.",
+      "Commercial buildings and ground-floor retail units frequently deal with dampness along shared walls and washroom zones.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Old pipeline replacement, leakage tracing, washbasin and flush repairs.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Restoring aged residential and commercial concrete roof slabs.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Complete tearing out and modern tiling of older residential bathrooms.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Remediation of persistent wall dampness, blistering paint, and exterior hairline cracks.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Replacing rusted or jammed water meters on main and commercial lines.",
+        serviceSlug: "crack-sealing",
+        localNeed:
+          "Roof and facade crack treatment with flexible waterproof sealants.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Tile gap filling and stain-resistant regrouting for homes and clinics.",
+        serviceSlug: "bathroom-waterproofing",
+        localNeed:
+          "Floor and shower waterproofing for homes, offices, and clinics.",
       },
     ],
     nearbySlugs: ["kphb", "nizampet", "miyapur", "madhapur"],
-    seoTitle: "Plumber in Kukatpally, Hyderabad | Bathroom Renovation & Grouting",
+    seoTitle:
+      "Waterproofing Contractors in Kukatpally, Hyderabad | DEV Waterproofing",
     seoDescription:
-      "Reliable plumber in Kukatpally, Hyderabad for leakage repairs, pipe replacement, bathroom renovation, water meter work, and tile grouting.",
+      "Roof waterproofing, terrace leakage treatment, damp wall protection, and chemical grouting in Kukatpally, Hyderabad.",
     localFaq: {
-      question: "Do you handle commercial washroom plumbing and tiling in Kukatpally?",
+      question: "Can older commercial roofs in Kukatpally be waterproofed without major disruption?",
       answer:
-        "Yes. We provide plumbing maintenance, sanitary fitting installation, and durable floor tiling and grouting for shops, offices, and clinics in Kukatpally.",
+        "Yes. After cleaning and preparing cracks and joints, protective waterproof coatings or membranes are applied cleanly over sound roof concrete.",
     },
   },
   {
     slug: "chanda-nagar",
     name: "Chanda Nagar",
     distanceNote: "Westward along Mumbai Highway from Miyapur",
-    propertyMix: "Residential apartments, independent houses, and busy retail corridors",
+    propertyMix:
+      "Residential apartments, independent family homes, and commercial complexes",
     overview:
-      "Located right next to Miyapur along NH-65, Chanda Nagar hosts thriving residential colonies and commercial centres that depend on prompt, practical plumbing and tiling services.",
+      "Located right next to Miyapur, Chanda Nagar homes and commercial buildings rely on timely waterproofing inspections to stop ceiling leaks, damp bedroom walls, and tank seepage.",
     localConsiderations: [
-      "Frequent hard-water scaling affects showerheads, health faucets, and concealed cistern internals.",
-      "Ground-floor and first-floor homes often need proper floor trap alignment and tile joint sealing to avoid damp patches.",
+      "Overhead concrete water tanks above top-floor rooms need proper interior waterproof lining to prevent ceiling dampness.",
+      "Exterior walls exposed to west-facing monsoon rain benefit from protective crack sealing and waterproof coatings.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Health faucet, angle valve, kitchen tap, and concealed leak repairs.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Terrace leakage control and protective surface barriers for homes and flats.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "New water meter fitting and damaged meter union repairs.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Overhead tank and underground sump waterproofing treatment.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Kitchen backsplash and bathroom floor tile grouting.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Exterior wall moisture protection and damp interior wall remediation.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Wall & floor tile upgrades and modern sanitary ware replacement.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Injection grouting for concrete ceiling drips and sunken slab seepage.",
       },
     ],
     nearbySlugs: ["miyapur", "bhel", "ramachandrapuram", "nallagandla"],
-    seoTitle: "Plumber in Chanda Nagar, Hyderabad | Plumbing, Water Meter & Grouting",
+    seoTitle:
+      "Waterproofing Services in Chanda Nagar, Hyderabad | DEV Waterproofing",
     seoDescription:
-      "Professional plumbing services, bathroom renovation, water meter installation, and tile grouting in Chanda Nagar, Hyderabad.",
+      "Terrace waterproofing, ceiling leakage treatment, wall seepage solutions, and tank waterproofing in Chanda Nagar, Hyderabad.",
     localFaq: {
-      question: "How do I book a site inspection in Chanda Nagar?",
+      question: "How can I request a waterproofing site inspection in Chanda Nagar?",
       answer:
-        "You can submit your location and requirement through our Quick Service Enquiry form or WhatsApp/Call options, and we will discuss the scope and quotation with you.",
+        "Submit your location and leakage details through our Quick Waterproofing Enquiry form or call/WhatsApp +91 99493 35076.",
     },
   },
   {
     slug: "ramachandrapuram",
     name: "Ramachandrapuram",
-    distanceNote: "Industrial & residential belt adjoining BHEL and Chanda Nagar",
-    propertyMix: "Independent residential plots, staff quarters, workshops, and apartments",
+    distanceNote: "Residential & industrial belt adjoining BHEL and Chanda Nagar",
+    propertyMix:
+      "Independent residential plots, multi-storey houses, workshops, and apartments",
     overview:
-      "Ramachandrapuram blends established family homes, residential colonies, and small commercial establishments that value straightforward pricing and durable plumbing and masonry-grade tile work.",
+      "Ramachandrapuram’s independent homes and commercial workshops require dependable roof slab sealing, sump waterproofing, and exterior wall crack treatments built for long-term weather resistance.",
     localConsiderations: [
-      "Independent homes with ground-level sumps and rooftop tanks require robust supply piping and non-return valves.",
-      "Utility areas and outdoor wash spaces benefit from heavy-duty anti-skid tiles and deep-filled grout joints.",
+      "Large open concrete roofs and workshop slabs require crack routing and continuous elastomeric coatings.",
+      "Ground-level sumps and wash zones need cementitious barrier protection against moisture seepage.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Sump-to-tank pipeline repairs, outdoor tap lines, and bathroom plumbing.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Concrete roof sealing and crack treatment for homes and workshops.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Main supply water meter installation and pipeline connection modifications.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Sealing underground concrete sumps and overhead storage tanks.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Practical floor renovations, Indian/western commode conversions, and wall tiling.",
+        serviceSlug: "crack-sealing",
+        localNeed:
+          "Structural shrinkage crack sealing on roofs and masonry walls.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Floor tile joint repairs and cement or epoxy regrouting.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Full-terrace waterproof coating and parapet corner sealing.",
       },
     ],
     nearbySlugs: ["bhel", "chanda-nagar", "miyapur", "nallagandla"],
-    seoTitle: "Plumbing & Tiles Work in Ramachandrapuram, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Waterproofing Services in Ramachandrapuram | DEV Waterproofing Solutions",
     seoDescription:
-      "Plumbing repairs, water meter work, bathroom renovation, and tile grouting in Ramachandrapuram, Hyderabad. Residential and commercial solutions.",
+      "Roof waterproofing, terrace leakage control, crack sealing, and sump waterproofing in Ramachandrapuram, Hyderabad.",
     localFaq: {
-      question: "Do you handle Indian-to-western commode and bathroom layout upgrades in Ramachandrapuram?",
+      question: "Do you handle large flat roof waterproofing in Ramachandrapuram?",
       answer:
-        "Yes. During bathroom renovation, we modify the outlet alignment, floor levels, and tiling to install wall-hung or floor-mounted western sanitary fixtures.",
+        "Yes. We inspect both residential roofs and commercial/industrial concrete slabs and provide site-specific waterproofing quotations.",
     },
   },
   {
     slug: "manikonda",
     name: "Manikonda",
-    distanceNote: "West Hyderabad residential hub near Puppalaguda & Financial District",
-    propertyMix: "Modern high-rise apartments, gated townships, and independent builder floors",
+    distanceNote: "West Hyderabad residential hub near Puppalaguda",
+    propertyMix:
+      "Modern high-rise apartments, gated townships, and builder-floor residences",
     overview:
-      "Manikonda’s fast-growing residential towers and builder-floor apartments require neat, minimally invasive plumbing fixes, modern fixture upgrades, and waterproof epoxy grouting for master and guest bathrooms.",
+      "Manikonda’s multi-storey apartments and builder floors commonly encounter bathroom floor seepage, balcony rainwater penetration, and basement cellar dampness.",
     localConsiderations: [
-      "Builder-floor apartments often need secondary bathroom floor slope corrections and proper floor trap sealing.",
-      "High-rise units require compatible cartridge replacements for branded concealed diverters and wall-hung cisterns.",
+      "Builder-floor bathrooms often need chemical injection grouting and epoxy tile joint sealing to protect ceilings below.",
+      "Basement parking levels and lower retaining walls benefit from crystalline moisture barriers.",
     ],
     popularServices: [
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Epoxy grouting for wet shower zones, niches, and porcelain floor tiles.",
+        serviceSlug: "bathroom-waterproofing",
+        localNeed:
+          "Wet-zone floor waterproofing and non-destructive bathroom seepage treatment.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Concealed cistern servicing, RO points, and bathroom/kitchen leakage repairs.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy grouting for master showers, utility areas, and balcony floor tiles.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Sanitary upgrades, modern wall tiling, and vanity fitting installation.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Targeted injection grouting for slab joints and sunken bathroom leaks.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Apartment inlet water meter replacement and valve servicing.",
+        serviceSlug: "basement-waterproofing",
+        localNeed:
+          "Treating cellar wall dampness and below-ground seepage patches.",
       },
     ],
     nearbySlugs: ["gachibowli", "kondapur", "hitech-city", "madhapur"],
-    seoTitle: "Plumber & Bathroom Renovation in Manikonda, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Bathroom & Terrace Waterproofing in Manikonda | DEV Waterproofing",
     seoDescription:
-      "Plumbing services, epoxy tile grouting, bathroom renovation, and water meter work in Manikonda, Hyderabad for flats and gated communities.",
+      "Bathroom waterproofing, chemical grouting, epoxy tile joint sealing, and basement waterproofing in Manikonda, Hyderabad.",
     localFaq: {
-      question: "Can you fix leaking shower floor tile joints in Manikonda apartments without breaking tiles?",
+      question: "Can shower floor joint leaks in Manikonda flats be sealed without breaking tiles?",
       answer:
-        "If the tiles themselves are sound, we rake out damaged grout joints, dry the surface, and apply waterproof epoxy grout to seal the floor.",
+        "If the tiles are intact, raking out worn grout and applying waterproof epoxy grouting—paired with injection grouting where needed—can seal seepage paths cleanly.",
     },
   },
   {
     slug: "kondapur",
     name: "Kondapur",
     distanceNote: "Between Miyapur, Gachibowli, and HITECH City",
-    propertyMix: "Gated residential complexes, co-living buildings, offices, and family flats",
+    propertyMix:
+      "Gated residential complexes, co-living buildings, offices, and family apartments",
     overview:
-      "Situated directly between Miyapur and the IT corridor, Kondapur has a mix of family apartments, rental residences, and commercial offices where clean plumbing maintenance and bathroom upgrades are constantly in demand.",
+      "Located centrally between Miyapur and the IT corridor, Kondapur properties rely on clean, durable waterproofing for apartment terraces, exterior facades, bathrooms, and commercial washrooms.",
     localConsiderations: [
-      "Rental turnovers and family flats often schedule bathroom regrouting and tap/sanitary replacements between occupancies.",
-      "Multi-unit buildings rely on accurate sub-metering and well-maintained distribution headers.",
+      "Top-floor flats and duplex penthouses need UV-resistant terrace waterproof coatings and skylight/parapet sealing.",
+      "High-usage bathrooms and balconies benefit from epoxy joint waterproofing between occupancies.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Faucet and mixer repairs, drainage clearing, and kitchen/bathroom piping.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Terrace leakage control and protective coatings for apartments and commercial roofs.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Fast, clean bathroom tile and sanitary fixture refurbishment.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Fixing damp bedroom walls, blistering paint, and exterior facade seepage.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Bathroom and kitchen tile regrouting for hygienic, fresh-looking joints.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy tile joint waterproofing in bathrooms and balconies.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Water meter installation and replacement for residential blocks.",
+        serviceSlug: "balcony-waterproofing",
+        localNeed:
+          "Sealing balcony decks against driving monsoon rain.",
       },
     ],
     nearbySlugs: ["miyapur", "madhapur", "hitech-city", "gachibowli"],
-    seoTitle: "Plumbing Services in Kondapur, Hyderabad | Dev Plumbing and Tiles Work",
+    seoTitle:
+      "Waterproofing Services in Kondapur, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Plumbing repairs, bathroom renovation, tile grouting, and water meter services in Kondapur, Hyderabad. Trusted local workmanship since 2012.",
+      "Terrace, roof, bathroom waterproofing, wall seepage treatment, and epoxy grouting in Kondapur, Hyderabad.",
     localFaq: {
-      question: "Do you take up bathroom refreshing and regrouting before moving into a flat in Kondapur?",
+      question: "Do you treat damp exterior walls in multi-storey buildings in Kondapur?",
       answer:
-        "Yes. Deep joint regrouting, tap/faucet replacement, and sanitary fixture servicing are popular pre-move-in jobs we handle in Kondapur.",
+        "Yes. We inspect exterior wall cracks, parapet edges, and internal damp patches to recommend suitable wall waterproofing treatments.",
     },
   },
   {
     slug: "gachibowli",
     name: "Gachibowli",
-    distanceNote: "West Hyderabad IT & residential district",
-    propertyMix: "High-rise apartments, villas, corporate campuses, and commercial suites",
+    distanceNote: "West Hyderabad residential & corporate district",
+    propertyMix:
+      "High-rise towers, gated villas, corporate campuses, and office buildings",
     overview:
-      "Gachibowli’s residential towers and commercial workspaces demand refined workmanship—clean concealed plumbing alignments, contemporary bathroom tile finishes, and neat epoxy grouting that holds up to daily use.",
+      "Gachibowli’s residential towers, luxury villas, and corporate buildings require engineered waterproofing solutions—from seamless PU roof membranes and basement protection to precision epoxy grouting.",
     localConsiderations: [
-      "High-pressure multi-storey water systems require sturdy valves, flexible braided connectors, and leak-free compression joints.",
-      "Large-format vitrified bathroom tiles require accurate levelling and uniform epoxy joint widths.",
+      "Large concrete roof decks and podium slabs demand continuous membrane or PU waterproofing systems.",
+      "Villas and commercial offices benefit from basement seepage control and exterior facade protection.",
     ],
     popularServices: [
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Contemporary tile installation, concealed diverter fit-offs, and sanitary upgrades.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Membrane and elastomeric roof waterproofing for villas and office buildings.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Colour-matched epoxy grouting for showers, balconies, and living-area floors.",
+        serviceSlug: "basement-waterproofing",
+        localNeed:
+          "Below-grade retaining wall and cellar floor waterproofing.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Leak diagnostics, geyser piping, sink traps, and commercial washroom servicing.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Precision injection grouting for structural joints and concealed slab leaks.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Sub-meter servicing and isolation valve upgrades.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy grouting for wet shower enclosures, balconies, and utility decks.",
       },
     ],
     nearbySlugs: ["kondapur", "nallagandla", "hitech-city", "manikonda"],
-    seoTitle: "Plumber in Gachibowli, Hyderabad | Bathroom Renovation & Grouting",
+    seoTitle:
+      "Waterproofing Contractors in Gachibowli | DEV Waterproofing Solutions",
     seoDescription:
-      "Professional plumber, bathroom renovation, epoxy grouting, and water meter work in Gachibowli, Hyderabad for residential and commercial spaces.",
+      "Commercial and residential roof waterproofing, basement waterproofing, chemical grouting, and bathroom sealing in Gachibowli, Hyderabad.",
     localFaq: {
-      question: "Do you handle commercial office pantry and washroom plumbing in Gachibowli?",
+      question: "Do you provide waterproofing for corporate office buildings in Gachibowli?",
       answer:
-        "Yes. We provide plumbing repairs, pipeline modifications, sanitary fitting replacement, and floor tile grouting for commercial offices and suites.",
+        "Yes. We inspect office roofs, podiums, basements, and washroom areas and provide clear project quotations.",
     },
   },
   {
     slug: "hitech-city",
     name: "HITECH City",
     distanceNote: "Core commercial & residential corridor",
-    propertyMix: "IT offices, commercial buildings, serviced apartments, and gated residences",
+    propertyMix:
+      "Corporate office towers, commercial complexes, serviced apartments, and residences",
     overview:
-      "Around HITECH City, both serviced apartments and commercial offices need dependable plumbing upkeep, restroom fixture upgrades, and low-maintenance epoxy tile grouting.",
+      "Around HITECH City, commercial buildings, serviced apartments, and offices rely on dependable roof waterproofing, basement moisture control, and heavy-duty tile joint sealing.",
     localConsiderations: [
-      "High-traffic commercial washrooms wear down flush valves, angle cocks, and floor grout quickly.",
-      "Pantry and utility zones require clean sink waste plumbing and grease-resistant tile joint sealing.",
+      "Commercial flat roofs with HVAC plinths and parapet joints need reinforced waterproof detailing.",
+      "High-traffic commercial washrooms and pantries benefit from non-porous epoxy tile joint sealing.",
     ],
     popularServices: [
       {
-        serviceSlug: "plumbing",
-        localNeed: "Commercial washroom & pantry plumbing, valve replacements, and drain maintenance.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Protective concrete roof coatings and joint sealing around rooftop equipment plinths.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Heavy-duty epoxy grouting for high-traffic washroom and pantry floors.",
+        serviceSlug: "basement-waterproofing",
+        localNeed:
+          "Basement wall and parking slab seepage treatment.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Restroom tile upgrades and modern sanitary ware installation.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy grouting for commercial washroom and pantry floors.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Commercial and apartment water meter connections and maintenance.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Injection grouting for active structural concrete leaks.",
       },
     ],
     nearbySlugs: ["madhapur", "kondapur", "gachibowli", "manikonda"],
-    seoTitle: "Plumbing & Washroom Renovation in HITECH City, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Commercial & Residential Waterproofing in HITECH City | DEV Waterproofing",
     seoDescription:
-      "Commercial and residential plumbing, restroom renovation, tile grouting, and water meter work in HITECH City, Hyderabad.",
+      "Roof waterproofing, basement seepage treatment, chemical grouting, and epoxy grouting in HITECH City, Hyderabad.",
     localFaq: {
-      question: "Can commercial washroom tiling and plumbing be quoted after a walkthrough?",
+      question: "Can commercial roof and basement inspections be scheduled in HITECH City?",
       answer:
-        "Yes. We assess the site in HITECH City, review the required fixtures and tile area, and provide a clear quotation before work begins.",
+        "Yes. Contact us with your building details and we will arrange a site inspection and quotation.",
     },
   },
   {
     slug: "bhel",
     name: "BHEL",
     distanceNote: "Township & residential neighbourhood west of Miyapur",
-    propertyMix: "Township quarters, independent family homes, and surrounding residential layouts",
+    propertyMix:
+      "Township quarters, spacious independent homes, and surrounding residential colonies",
     overview:
-      "BHEL Township and its surrounding residential colonies feature spacious older quarters and independent houses where durable pipe replacements, practical bathroom renovations, and water meter installations are frequently needed.",
+      "BHEL Township and nearby residential colonies feature mature concrete roofs and independent homes where seasonal crack sealing, terrace restoration, and damp wall treatments preserve property interiors.",
     localConsiderations: [
-      "Classic residential bathrooms often need full floor re-levelling and anti-skid tile upgrades for senior family members.",
-      "Ageing exterior supply lines and meters benefit from neat CPVC conversions and brass ball valves.",
+      "Ageing concrete roof slabs often develop thermal fissures that benefit from V-groove crack sealing and elastomeric coatings.",
+      "Ground-floor walls and older bathrooms benefit from damp-proofing and tile joint sealing.",
     ],
     popularServices: [
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Senior-friendly anti-skid flooring, grab-friendly layouts, and modern fittings.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Restoring older concrete terraces with crack sealing and protective barrier coats.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "External supply pipeline replacement, leakage fixes, and tap repairs.",
+        serviceSlug: "crack-sealing",
+        localNeed:
+          "Treating roof and exterior wall cracks to prevent monsoon ceiling leaks.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Water meter replacement and neat wall-clamped pipeline connections.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Stopping rising damp and blistering paint along interior walls.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Bathroom and verandah tile joint sealing and old grout replacement.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Protective lining for overhead and underground water tanks.",
       },
     ],
     nearbySlugs: ["chanda-nagar", "ramachandrapuram", "nallagandla", "miyapur"],
-    seoTitle: "Plumber & Bathroom Renovation in BHEL, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Waterproofing Services in BHEL, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Trusted plumber in BHEL, Hyderabad for pipeline repairs, anti-skid bathroom renovation, water meter installation, and tile grouting.",
+      "Terrace waterproofing, concrete crack sealing, damp wall treatment, and tank waterproofing in BHEL, Hyderabad.",
     localFaq: {
-      question: "Do you install anti-skid floor tiles during bathroom renovations in BHEL?",
+      question: "Can older concrete roofs in BHEL be restored without heavy breaking?",
       answer:
-        "Yes. We recommend and install matte anti-skid floor tiles with accurate drainage slope and sealed grout joints for safety and easy upkeep.",
+        "In most cases, cleaning weathered layers, V-grooving cracks, and applying a multi-coat elastomeric or membrane system restores roof protection cleanly.",
     },
   },
   {
     slug: "nallagandla",
     name: "Nallagandla",
     distanceNote: "Residential villa & apartment belt near Lingampally & Gachibowli",
-    propertyMix: "Gated residential townships, duplex villas, and modern apartment towers",
+    propertyMix:
+      "Gated apartment communities, duplex villas, and modern residential complexes",
     overview:
-      "Nallagandla’s modern apartment communities and gated villas value clean execution, protective floor coverings during indoor work, and reliable sealing around wet bathroom zones.",
+      "Nallagandla’s modern apartments and gated villas rely on proactive waterproofing—sealing open balconies, shower tile joints, villa terraces, and wall-to-roof junctions before seepage spreads.",
     localConsiderations: [
-      "Villas and large flats with multiple bathrooms often schedule preventative epoxy grouting to protect sub-floors.",
-      "Terrace and balcony rainwater outlets need periodic clearance and perimeter tile gap filling.",
+      "Preventative epoxy grouting in newly occupied apartment bathrooms helps prevent sub-floor seepage.",
+      "Villa terraces and utility balconies benefit from flexible surface waterproof coatings.",
     ],
     popularServices: [
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Epoxy grouting for master showers, balconies, and bathroom wall joints.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Preventative epoxy grouting in master showers, bathrooms, and balconies.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Concealed mixer servicing, pressure pump line checks, and drainage work.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Villa roof terrace waterproofing and parapet coving sealing.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Tile upgrades, vanity installations, and fitting replacements.",
+        serviceSlug: "balcony-waterproofing",
+        localNeed:
+          "Balcony deck sealing against driving rain and edge dampness.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Individual villa or flat water meter installation and line maintenance.",
+        serviceSlug: "bathroom-waterproofing",
+        localNeed:
+          "Wet-zone barrier treatment for master and guest bathrooms.",
       },
     ],
     nearbySlugs: ["gachibowli", "bhel", "chanda-nagar", "ramachandrapuram"],
-    seoTitle: "Plumber & Epoxy Grouting in Nallagandla, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Waterproofing & Epoxy Grouting in Nallagandla | DEV Waterproofing",
     seoDescription:
-      "Plumbing services, epoxy tile grouting, bathroom renovation, and water meter work in Nallagandla, Hyderabad for apartments and villas.",
+      "Villa terrace waterproofing, balcony sealing, epoxy tile joint waterproofing, and bathroom seepage control in Nallagandla, Hyderabad.",
     localFaq: {
-      question: "Do you provide epoxy grouting for newly purchased flats in Nallagandla?",
+      question: "Do you provide epoxy tile joint waterproofing for newly handed-over flats in Nallagandla?",
       answer:
-        "Yes. Replacing builder cement grout with stain-resistant epoxy grout in bathroom wet areas is a common service we perform in Nallagandla.",
+        "Yes. Replacing standard builder cement grout with waterproof epoxy grout in bathroom floors and balconies is a frequent request in Nallagandla.",
     },
   },
   {
     slug: "kphb",
     name: "KPHB",
-    distanceNote: "Kukatpally Housing Board Colony — Phase 1 to 15",
-    propertyMix: "Independent LIG/MIG/HIG houses, builder apartments, hostels, and clinics",
+    distanceNote: "Kukatpally Housing Board Colony — Phases 1 to 15",
+    propertyMix:
+      "Independent multi-floor houses, builder apartments, clinics, and commercial units",
     overview:
-      "Across KPHB’s busy residential phases, multi-tenant homes, and commercial clinics, dependable plumbing and bathroom refurbishment keep daily water systems running smoothly.",
+      "Across KPHB’s residential phases and commercial streets, multi-floor homes and clinics depend on reliable roof waterproofing, bathroom seepage control, and damp wall treatment.",
     localConsiderations: [
-      "Multi-portion independent houses often require individual floor water meters and separate isolation valves.",
-      "High-usage shared bathrooms benefit from sturdy brass/chrome fittings and waterproof epoxy tile joints.",
+      "Multi-floor independent buildings need proper terrace sealing to protect top-floor ceilings from heat cracks and rain.",
+      "High-usage bathrooms across multi-portion homes benefit from epoxy joint waterproofing and chemical grouting.",
     ],
     popularServices: [
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Separate floor/portion water meters and main header pipeline branching.",
+        serviceSlug: "terrace-waterproofing",
+        localNeed:
+          "Full-terrace waterproofing and expansion crack treatment across KPHB homes.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Riser repairs, tank float valves, kitchen sink drains, and tap servicing.",
+        serviceSlug: "chemical-grouting",
+        localNeed:
+          "Injection grouting for active ceiling or bathroom slab leaks.",
       },
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Complete bathroom tiling and sanitary ware modernisation for KPHB homes.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Damp wall remediation and exterior weatherproofing coats.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Floor and wall tile regrouting to fix damp, darkened joints.",
+        serviceSlug: "water-tank-waterproofing",
+        localNeed:
+          "Sump and overhead tank crack sealing and waterproof lining.",
       },
     ],
     nearbySlugs: ["kukatpally", "nizampet", "miyapur", "madhapur"],
-    seoTitle: "Plumber in KPHB, Hyderabad | Plumbing, Water Meter & Bathroom Work",
+    seoTitle:
+      "Waterproofing Services in KPHB, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Experienced plumber in KPHB Colony, Hyderabad for water meter installation, bathroom renovation, leakage repairs, and tile grouting.",
+      "Terrace waterproofing, chemical grouting, bathroom seepage control, and damp wall treatment in KPHB Colony, Hyderabad.",
     localFaq: {
-      question: "Can you install separate water meters for each floor in a KPHB house?",
+      question: "Do you inspect multi-portion residential buildings in KPHB?",
       answer:
-        "Yes. We modify the supply distribution lines cleanly to mount individual water meters with isolation valves for each floor or tenant portion.",
+        "Yes. We inspect terraces, exterior walls, bathrooms, and concrete water tanks across all phases of KPHB.",
     },
   },
   {
     slug: "madhapur",
     name: "Madhapur",
-    distanceNote: "Residential & commercial hub bordering HITECH City and Jubilee Hills",
-    propertyMix: "Apartments, boutique offices, studio flats, and commercial hospitality spaces",
+    distanceNote: "Residential & commercial hub bordering HITECH City",
+    propertyMix:
+      "Apartments, studio residences, boutique offices, and retail buildings",
     overview:
-      "Madhapur’s mix of compact apartments, studio residences, and commercial offices requires efficient space-conscious plumbing modifications, modern sanitary fittings, and crisp tile grouting.",
+      "Madhapur’s mix of compact urban apartments, commercial offices, and retail spaces relies on neat, low-disruption waterproofing—stopping wall dampness, roof seepage, and bathroom leaks.",
     localConsiderations: [
-      "Compact urban bathrooms benefit from wall-hung sanitary fittings and light-toned full-height wall tiles.",
-      "Commercial studios and cafes require grease-trap friendly kitchen drainage and sealed floor tile joints.",
+      "Studio and apartment bathrooms often need non-destructive epoxy tile joint waterproofing and targeted grouting.",
+      "Commercial buildings and boutique retail roofs benefit from protective waterproof coatings and crack sealing.",
     ],
     popularServices: [
       {
-        serviceSlug: "bathroom-renovation",
-        localNeed: "Space-saving wall-hung basins, concealed cisterns, and fresh modern tiling.",
+        serviceSlug: "bathroom-waterproofing",
+        localNeed:
+          "Targeted bathroom seepage control and shower floor waterproofing.",
       },
       {
-        serviceSlug: "plumbing",
-        localNeed: "Kitchen & washroom plumbing, leakage repairs, and drainage solutions.",
+        serviceSlug: "roof-waterproofing",
+        localNeed:
+          "Flat concrete roof waterproofing for apartments and commercial spaces.",
       },
       {
-        serviceSlug: "grouting-work",
-        localNeed: "Stain-resistant epoxy grouting for studio bathrooms and commercial floors.",
+        serviceSlug: "wall-seepage-treatment",
+        localNeed:
+          "Treating interior damp spots, peeling paint, and exterior wall seepage.",
       },
       {
-        serviceSlug: "water-meter-work",
-        localNeed: "Water meter fitting and supply line maintenance for commercial and residential units.",
+        serviceSlug: "tile-joint-waterproofing",
+        localNeed:
+          "Epoxy tile joint waterproofing for washrooms, balconies, and retail floors.",
       },
     ],
     nearbySlugs: ["hitech-city", "kondapur", "kphb", "kukatpally"],
-    seoTitle: "Plumber & Bathroom Renovation in Madhapur, Hyderabad | Dev Plumbing",
+    seoTitle:
+      "Waterproofing Services in Madhapur, Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Reliable plumbing, bathroom renovation, tile grouting, and water meter services in Madhapur, Hyderabad for homes, studios, and offices.",
+      "Roof waterproofing, bathroom seepage treatment, wall dampness control, and epoxy grouting in Madhapur, Hyderabad.",
     localFaq: {
-      question: "Do you handle compact bathroom remodels in Madhapur flats?",
+      question: "Do you handle retail and boutique office waterproofing in Madhapur?",
       answer:
-        "Yes. We help re-plan fitting positions, install wall-hung basins and concealed cisterns, and finish walls and floors with neat, durable tiling.",
+        "Yes. We assess retail spaces, offices, and residential flats in Madhapur for roof, wall, and washroom leakage.",
     },
   },
 ];

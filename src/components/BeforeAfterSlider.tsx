@@ -85,28 +85,28 @@ export function BeforeAfterSlider({
           style={{ left: `${position}%` }}
           aria-hidden="true"
         >
-          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#0B1F3A] text-white shadow-lg ring-2 ring-white">
+          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#071C35] text-white shadow-lg ring-2 ring-white">
             <MoveHorizontal className="h-4 w-4" />
           </div>
         </div>
 
         {/* Before / After Corner Labels */}
-        <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-[#0B1F3A]/85 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-[#071C35]/85 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
           Before
         </span>
-        <span className="pointer-events-none absolute top-3 right-3 rounded-md bg-[#1463DF]/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 right-3 rounded-md bg-[#145DE0]/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
           After
         </span>
 
         {isRepresentative && (
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#0B1F3A] shadow-xs">
-            Representative Visual
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#071C35] shadow-xs">
+            Illustrative Comparison
           </span>
         )}
       </div>
 
       {/* Accessible keyboard slider control */}
-      <div className="border-t border-slate-100 bg-[#F4F7FB] px-4 py-2.5 flex items-center gap-3">
+      <div className="border-t border-slate-100 bg-[#F4F7FA] px-4 py-2.5 flex items-center gap-3">
         <label
           htmlFor={`slider-${title.replace(/\s+/g, "-").toLowerCase()}`}
           className="text-xs font-medium text-slate-600 shrink-0"
@@ -121,19 +121,19 @@ export function BeforeAfterSlider({
           value={position}
           onChange={(e) => setPosition(Number(e.target.value))}
           aria-label={`Before and after comparison slider for ${title}`}
-          className="h-1.5 w-full accent-[#1463DF] cursor-pointer"
+          className="h-1.5 w-full accent-[#145DE0] cursor-pointer"
         />
-        <span className="text-xs font-semibold text-[#0B1F3A] w-10 text-right tabular-nums">
+        <span className="text-xs font-semibold text-[#071C35] w-10 text-right tabular-nums">
           {position}%
         </span>
       </div>
 
-      <div className="p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#1463DF]">
+      <div className="p-5 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#145DE0]">
           {locationLabel}
         </p>
-        <h3 className="mt-1 text-lg font-bold text-[#0B1F3A]">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">{summary}</p>
+        <h3 className="mt-1 text-base font-bold text-[#071C35]">{title}</h3>
+        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4B5563]">{summary}</p>
       </div>
     </article>
   );

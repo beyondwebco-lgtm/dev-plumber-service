@@ -1,10 +1,28 @@
 import { businessConfig } from "@/config/business";
 
-export type ServiceSlug =
-  | "plumbing"
-  | "bathroom-renovation"
-  | "water-meter-work"
-  | "grouting-work";
+export type WaterproofingServiceSlug =
+  | "terrace-waterproofing"
+  | "roof-waterproofing"
+  | "bathroom-waterproofing"
+  | "wall-seepage-treatment"
+  | "water-tank-waterproofing"
+  | "balcony-waterproofing"
+  | "basement-waterproofing"
+  | "chemical-grouting"
+  | "tile-joint-waterproofing"
+  | "crack-sealing";
+
+export type ServiceIconKey =
+  | "sun"
+  | "layers"
+  | "droplets"
+  | "shield"
+  | "database"
+  | "umbrella"
+  | "arrowDown"
+  | "syringe"
+  | "grid"
+  | "wrench";
 
 export interface SubServiceItem {
   id: string;
@@ -12,12 +30,13 @@ export interface SubServiceItem {
   description: string;
 }
 
-export interface ServiceItem {
+export interface WaterproofingServiceItem {
   number: string;
-  slug: ServiceSlug;
+  slug: WaterproofingServiceSlug;
   title: string;
   shortTitle: string;
   dropdownValue: string;
+  iconKey: ServiceIconKey;
   tagline: string;
   shortDescription: string;
   longDescription: string;
@@ -31,412 +50,900 @@ export interface ServiceItem {
   faqs: { question: string; answer: string }[];
 }
 
-const rawServices: ServiceItem[] = [
+const rawServices: WaterproofingServiceItem[] = [
   {
     number: "01",
-    slug: "plumbing",
-    title: "Plumbing Services",
-    shortTitle: "Plumbing",
-    dropdownValue: "Plumbing Services",
-    tagline: "Reliable residential & commercial plumbing solutions across Hyderabad",
+    slug: "terrace-waterproofing",
+    title: "Terrace Waterproofing",
+    shortTitle: "Terrace Waterproofing",
+    dropdownValue: "Terrace Waterproofing",
+    iconKey: "sun",
+    tagline:
+      "Protect residential and commercial terraces from rainwater penetration and weathering",
     shortDescription:
-      "Professional plumbing solutions for residential and commercial properties.",
+      "Protect terraces from rainwater penetration and moisture-related deterioration.",
     longDescription:
-      "From minor tap and leakage repairs to complete CPVC and UPVC water supply piping and drainage work, Dev Plumbing and Tiles Work delivers clean, durable plumbing solutions across Miyapur and neighbouring Hyderabad localities.",
-    image: "/images/service-plumbing.webp",
+      "Exposed building terraces face continuous heat expansion and heavy monsoon rain. DEV Waterproofing Solutions inspects slab slope, hairline fissures, parapet junctions, and expansion joints to recommend and apply suitable protective terrace waterproofing coatings and barrier treatments.",
+    image: "/images/projects/project-terrace-coating-team.webp",
     imageAlt:
-      "Neat CPVC and UPVC plumbing pipe installation with brass valves and pressure gauge on a tiled utility wall",
+      "Waterproofing specialists applying seamless protective waterproof coating on a residential terrace",
     seoTitle:
-      "Plumbing Services in Miyapur & Hyderabad | Dev Plumbing and Tiles Work",
+      "Terrace Waterproofing in Miyapur & Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Trusted plumber in Miyapur, Hyderabad since 2012. Leakage repairs, tap & faucet fixes, pipe installation, drainage work, bathroom and kitchen plumbing.",
+      "Professional terrace waterproofing, terrace leakage treatment, crack sealing, and protective coatings in Miyapur and across Hyderabad.",
     highlights: [
-      "Residential apartments, independent houses & commercial spaces",
-      "Clean pipe routing with proper slope and pressure-tested joints",
-      "Transparent requirement assessment and itemised quotation",
+      "Thorough inspection of slab cracks, parapet coving, and ponding areas",
+      "UV-resistant and flexible protective waterproof coating options",
+      "Suitable for both new terraces and existing weathered slabs",
     ],
     offerings: [
       {
-        id: "water-leakage-repairs",
-        label: "Water leakage repairs",
+        id: "terrace-leakage-treatment",
+        label: "Terrace leakage treatment",
         description:
-          "Identifying and sealing concealed wall seepage, joint drips, and supply-line leaks.",
+          "Tracing moisture entry across flat slabs and stopping ceiling seepage below.",
       },
       {
-        id: "tap-faucet-repairs",
-        label: "Tap and faucet repairs",
+        id: "surface-waterproof-coatings",
+        label: "Surface waterproof coatings",
         description:
-          "Cartridge replacement, spindle fixes, angle cock servicing, and new mixer installation.",
+          "Multi-coat elastomeric or PU protective barrier systems suited to sun and rain exposure.",
       },
       {
-        id: "water-pipe-installation",
-        label: "Water pipe installation",
+        id: "terrace-crack-sealing",
+        label: "Terrace crack sealing",
         description:
-          "Fresh hot and cold CPVC, UPVC, and PPR pipeline layouts for kitchens, bathrooms, and shafts.",
+          "V-grooving, priming, and sealing shrinkage and thermal concrete cracks.",
       },
       {
-        id: "pipeline-repairs",
-        label: "Pipeline repairs",
+        id: "expansion-joint-treatment",
+        label: "Expansion joint treatment",
         description:
-          "Replacing damaged risers, cracked elbows, and leaking overhead tank distribution lines.",
+          "Flexible joint sealing along structural movement gaps and parapet intersections.",
       },
       {
-        id: "drainage-solutions",
-        label: "Drainage solutions",
+        id: "existing-waterproofing-restoration",
+        label: "Existing waterproofing restoration",
         description:
-          "Floor trap alignment, sink waste-line clearing, and smooth outlet grading.",
-      },
-      {
-        id: "bathroom-plumbing",
-        label: "Bathroom plumbing",
-        description:
-          "Concealed diverters, flush cisterns, washbasins, geyser connections, and shower lines.",
-      },
-      {
-        id: "kitchen-plumbing",
-        label: "Kitchen plumbing",
-        description:
-          "Sink mixer installation, RO inlet/outlet points, utility tap lines, and trap fitting.",
-      },
-      {
-        id: "plumbing-maintenance",
-        label: "Plumbing maintenance",
-        description:
-          "Periodic inspection of valves, tank float controls, pressure lines, and bathroom fixtures.",
+          "Removing peeling old layers and restoring protective continuity across older terraces.",
       },
     ],
     processNotes: [
       {
-        title: "Site Inspection & Fault Tracing",
+        title: "Surface Cleaning & Defect Mapping",
         detail:
-          "We inspect visible fittings, pipe joints, and water pressure to locate the root cause without unnecessary wall breaking.",
+          "Loose dust, moss, and failed old coatings are removed to expose sound concrete and map cracks.",
       },
       {
-        title: "Material & Scope Clarity",
+        title: "Crack & Coving Preparation",
         detail:
-          "We discuss required fittings, pipe grades, and labour scope upfront so you know the exact quotation before work starts.",
+          "Shrinkage cracks and parapet wall-to-floor corners are sealed and reinforced prior to coating.",
       },
       {
-        title: "Clean Execution & Testing",
+        title: "Multi-Coat Protective Barrier",
         detail:
-          "Every repaired joint and newly installed valve is checked for leaks and steady flow before handover.",
+          "Priming and waterproofing coats are applied evenly with proper drying intervals.",
       },
     ],
     faqs: [
       {
-        question: "Do you handle both small tap repairs and full pipeline work?",
+        question: "Can terrace waterproofing be done over an existing concrete terrace?",
         answer:
-          "Yes. We attend to single fixture repairs such as leaking taps or flush valves as well as full bathroom, kitchen, and shaft pipeline installations.",
+          "Yes. After cleaning loose dust, moss, and flaking old layers, cracks and corner joints are prepared and treated with a suitable coating or membrane system.",
       },
       {
-        question: "Do you work in gated communities and independent homes?",
+        question: "Which terrace waterproofing method is recommended?",
         answer:
-          "Yes. We serve apartment flats, villas, independent houses, offices, and commercial establishments across Miyapur and 14 nearby Hyderabad areas.",
+          "The suitable method—such as PU, elastomeric acrylic, cementitious, or membrane waterproofing—depends on slab condition, foot traffic, and existing surface finish.",
       },
     ],
   },
   {
     number: "02",
-    slug: "bathroom-renovation",
-    title: "Bathroom Renovation",
-    shortTitle: "Bathroom Renovation",
-    dropdownValue: "Bathroom Renovation",
-    tagline: "Complete bathroom transformations combining plumbing & tile craftsmanship",
+    slug: "roof-waterproofing",
+    title: "Roof Waterproofing",
+    shortTitle: "Roof Waterproofing",
+    dropdownValue: "Roof Waterproofing",
+    iconKey: "layers",
+    tagline:
+      "Durable flat concrete roof protection against monsoon seepage and thermal stress",
     shortDescription:
-      "Transform outdated bathrooms into modern, functional and comfortable spaces.",
+      "Protect roofs from water penetration and weather-related damage.",
     longDescription:
-      "Because Dev Plumbing and Tiles Work combines plumbing expertise with precision wall and floor tiling under one roof, your bathroom renovation avoids coordination delays between separate contractors. We align concealed pipelines, slope floors accurately, lay tiles cleanly, and install modern sanitary fittings.",
-    image: "/images/service-bathroom-renovation.webp",
+      "Concrete roofs endure intense summer temperatures followed by sudden monsoon downpours. We assess structural roof slabs, water stagnation points, and roof joints to apply targeted roof waterproofing treatments that protect top-floor ceilings from dampness.",
+    image: "/images/service-roof-wp.webp",
     imageAlt:
-      "Modern renovated Indian residential bathroom with large matte grey porcelain wall tiles and chrome shower fittings",
+      "Waterproofing technicians installing protective membrane sheet across a flat concrete roof slab",
     seoTitle:
-      "Bathroom Renovation in Miyapur & Hyderabad | Dev Plumbing and Tiles Work",
+      "Roof Waterproofing Services in Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Complete bathroom renovation services in Miyapur and Hyderabad. Tile installation, plumbing modifications, sanitary fittings, and floor upgrades since 2012.",
+      "Concrete roof waterproofing, roof leakage treatment, crack sealing, and protective roof coatings in Miyapur and across Hyderabad.",
     highlights: [
-      "Unified plumbing modification and tile laying by one experienced team",
-      "Proper floor gradient towards drain traps to prevent water pooling",
-      "Clean alignment around concealed diverters, niches, and sanitary fixtures",
+      "Addresses top-floor ceiling damp stains and monsoon dripping",
+      "Membrane, PU, and acrylic barrier systems matched to roof condition",
+      "Reinforced sealing at roof-to-parapet and slab joints",
     ],
     offerings: [
       {
-        id: "complete-bathroom-renovation",
-        label: "Complete bathroom renovation",
+        id: "concrete-roof-waterproofing",
+        label: "Concrete roof waterproofing",
         description:
-          "End-to-end stripping of old surfaces, pipeline updates, tiling, grouting, and fixture installation.",
+          "Continuous protective layers bonded over clean reinforced concrete roof decks.",
       },
       {
-        id: "bathroom-tile-installation",
-        label: "Bathroom tile installation",
+        id: "roof-leakage-treatment",
+        label: "Roof leakage treatment",
         description:
-          "Precision ceramic, vitrified, and porcelain tile laying with uniform spacing and level edges.",
+          "Diagnosing active ceiling drips and sealing slab penetration paths.",
       },
       {
-        id: "bathroom-fitting-replacement",
-        label: "Bathroom fitting replacement",
+        id: "roof-crack-sealing",
+        label: "Roof crack sealing",
         description:
-          "Upgrading old taps, overhead showers, health faucets, and concealed mixer assemblies.",
+          "Treating thermal and settlement cracks before applying overall waterproof coats.",
       },
       {
-        id: "sanitary-fitting-installation",
-        label: "Sanitary fitting installation",
+        id: "protective-waterproof-coatings",
+        label: "Protective waterproof coatings",
         description:
-          "Mounting wall-hung EWC units, floor-mounted commodes, vanity basins, and concealed cisterns.",
+          "Weather-resistant surface barriers reducing water absorption and surface wear.",
       },
       {
-        id: "bathroom-floor-renovation",
-        label: "Bathroom floor renovation",
+        id: "roof-joint-treatment",
+        label: "Roof joint treatment",
         description:
-          "Re-levelling floors with anti-skid tiles and proper drainage slope towards floor traps.",
-      },
-      {
-        id: "wall-tile-installation",
-        label: "Wall tile installation",
-        description:
-          "Full-height or dado wall tiling with clean corner trims and accurate plumbing cut-outs.",
-      },
-      {
-        id: "plumbing-modifications",
-        label: "Plumbing modifications",
-        description:
-          "Relocating hot/cold points, geyser inlets, and drain outlets to suit modern bathroom layouts.",
+          "Sealing cold joints, parapet edges, and slab projections against wind-driven rain.",
       },
     ],
     processNotes: [
       {
-        title: "Layout & Fixture Planning",
+        title: "Roof Condition Inspection",
         detail:
-          "We review existing plumbing points, floor slope, and your chosen tiles and sanitary ware to plan practical point positions.",
+          "We inspect slab cracks, stagnation zones, and ceiling damp patterns beneath the roof.",
       },
       {
-        title: "Concealed Piping & Surface Prep",
+        title: "Joint & Crack Stabilization",
         detail:
-          "Internal lines are updated and checked before plastering, floor levelling, and tile installation begin.",
+          "Visible fissures and slab joints are prepared and sealed before full-surface treatment.",
       },
       {
-        title: "Tiling, Grouting & Final Fit-Off",
+        title: "Waterproof System Application",
         detail:
-          "Tiles are laid cleanly, joints are sealed with durable grout, and sanitary fixtures are mounted and tested.",
+          "Selected membrane or liquid coating layers are applied uniformly across the roof deck.",
       },
     ],
     faqs: [
       {
-        question: "Do you handle both plumbing changes and tiling during a bathroom remodel?",
+        question: "Why does roof leakage appear far from the actual roof crack?",
         answer:
-          "Yes. Our team handles both the concealed plumbing modifications and complete wall/floor tiling, ensuring pipe openings and tile levels match neatly.",
+          "Water often travels laterally along reinforcement paths or under screed layers before dripping through a ceiling low point, which is why full-surface assessment matters.",
       },
       {
-        question: "Can I renovate just the bathroom floor and fittings without breaking all wall tiles?",
+        question: "Do you handle commercial flat roofs as well as residential roofs?",
         answer:
-          "Yes. Depending on the condition of your existing wall tiles and lines, we can assess and quote for partial floor and fitting upgrades or a full renovation.",
+          "Yes. We treat concrete roofs on independent houses, apartment towers, commercial buildings, and offices.",
       },
     ],
   },
   {
     number: "03",
-    slug: "water-meter-work",
-    title: "Water Meter Work",
-    shortTitle: "Water Meter Work",
-    dropdownValue: "Water Meter Work",
-    tagline: "Accurate domestic & apartment water meter installations and line servicing",
+    slug: "bathroom-waterproofing",
+    title: "Bathroom Waterproofing",
+    shortTitle: "Bathroom Waterproofing",
+    dropdownValue: "Bathroom Waterproofing",
+    iconKey: "droplets",
+    tagline:
+      "Stop bathroom seepage into adjacent bedrooms, corridors, and lower-floor ceilings",
     shortDescription:
-      "Professional water meter solutions for efficient water usage monitoring.",
+      "Help prevent water leakage from bathrooms into adjacent walls and lower floors.",
     longDescription:
-      "Accurate water metering helps independent homes, apartment associations, and commercial properties monitor usage fairly and detect abnormal consumption early. We provide clean inline water meter installation, replacement of jammed or damaged meters, shut-off valve upgrades, and associated supply pipeline work.",
-    image: "/images/service-water-meter.webp",
+      "Bathrooms undergo constant daily wet-zone exposure. Whether sealing a newly prepared sunken slab before tiling or treating seepage from an existing tiled bathroom into adjacent walls and lower floors, we apply targeted cementitious, epoxy joint, and injection waterproofing treatments.",
+    image: "/images/service-bathroom-wp.webp",
     imageAlt:
-      "Brass domestic water meter neatly installed inline with shut-off ball valves and CPVC supply piping",
+      "Technicians applying grey cementitious waterproofing membrane across a sunken bathroom floor and wall corners",
     seoTitle:
-      "Water Meter Installation & Work in Miyapur, Hyderabad | Dev Plumbing and Tiles Work",
+      "Bathroom Waterproofing & Seepage Control Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Water meter installation, replacement, repairs, and connection pipeline work in Miyapur and across Hyderabad by experienced plumbers.",
+      "Stop bathroom seepage and leakage into lower floors and adjacent walls. Sunken slab waterproofing, shower waterproofing, and tile joint sealing in Hyderabad.",
     highlights: [
-      "Proper flow-direction alignment and accessible reading placement",
-      "Isolation ball valves and unions for future maintenance convenience",
-      "Neat clamping on exterior walls, utility shafts, and main supply lines",
+      "Focused protection for sunken slabs, shower zones, and wall-floor corners",
+      "Options for non-destructive tile joint sealing where tiles are sound",
+      "Prevents damp patches on adjacent bedroom and hallway walls",
     ],
     offerings: [
       {
-        id: "water-meter-installation",
-        label: "Water meter installation",
+        id: "bathroom-floor-waterproofing",
+        label: "Bathroom floor waterproofing",
         description:
-          "Inline installation on main supply lines or individual flat branches with isolation valves.",
+          "Flexible cementitious barrier coats across wet floors and sunken concrete beds.",
       },
       {
-        id: "water-meter-replacement",
-        label: "Water meter replacement",
+        id: "bathroom-wall-waterproofing",
+        label: "Bathroom wall waterproofing",
         description:
-          "Swapping stuck, rusted, or unreadable meters with clean threaded unions and leak-free seals.",
+          "Sealing lower wet-zone wall heights and corner intersections before finishing.",
       },
       {
-        id: "water-meter-repairs",
-        label: "Water meter repairs",
+        id: "shower-area-waterproofing",
+        label: "Shower area waterproofing",
         description:
-          "Addressing union leaks, flange gasket drips, and surrounding valve or strainer issues.",
+          "Targeted moisture-barrier reinforcement across high-exposure shower zones.",
       },
       {
-        id: "water-meter-connection-work",
-        label: "Water meter connection work",
+        id: "bathroom-seepage-treatment",
+        label: "Bathroom seepage treatment",
         description:
-          "Connecting branch lines cleanly from main risers or sump headers to individual meter assemblies.",
+          "Addressing active seepage affecting ceilings below or adjoining bedroom walls.",
       },
       {
-        id: "associated-pipeline-work",
-        label: "Associated pipeline work",
+        id: "bathroom-tile-joint-wp",
+        label: "Tile joint waterproofing",
         description:
-          "Modifying CPVC, UPVC, or GI pipe sections, reducers, and non-return valves around the meter.",
-      },
-      {
-        id: "water-meter-maintenance",
-        label: "Water meter maintenance",
-        description:
-          "Checking line joints, shut-off valves, and inline strainers for unobstructed flow.",
+          "Sealing open or eroded grout joints with non-porous epoxy waterproofing grout.",
       },
     ],
     processNotes: [
       {
-        title: "Line Size & Access Check",
+        title: "Seepage Path Identification",
         detail:
-          "We inspect pipe diameter, wall mounting space, and shut-off points so the meter remains easy to read and service.",
+          "We check tile joints, corner junctions, and ceiling dampness below to pinpoint moisture escape.",
       },
       {
-        title: "Secure Inline Assembly",
+        title: "Targeted Surface or Joint Prep",
         detail:
-          "Meters are fitted along the correct flow direction with unions and ball valves for clean future servicing.",
+          "Depending on the condition, joints are raked clean or sunken surfaces are prepared cleanly.",
       },
       {
-        title: "Pressure & Seal Verification",
+        title: "Barrier Application & Testing",
         detail:
-          "Supply is restored gradually to verify smooth dial rotation and zero seepage at threaded joints.",
+          "Waterproof membrane, epoxy joint seal, or chemical grouting is applied and inspected.",
       },
     ],
     faqs: [
       {
-        question: "Do you install sub-meters for individual apartment flats or tenant floors?",
+        question: "Can bathroom seepage be treated without removing existing tiles?",
         answer:
-          "Yes. We install and replace inline water meters for independent house floors, individual flat inlet lines, and commercial units.",
+          "When tiles are firmly bonded and leakage comes through deteriorated grout joints, epoxy regrouting and targeted grouting can help without full tile removal.",
       },
       {
-        question: "Can you add a shut-off valve next to an existing leaking water meter?",
+        question: "Why does dampness show up on the wall outside my bathroom?",
         answer:
-          "Yes. During meter replacement or repair, we can fit isolation ball valves and unions so future maintenance does not shut down the entire building.",
+          "Moisture trapped beneath bathroom floor tiles often wicks outward through mortar beds into adjacent hallway or bedroom walls until properly sealed.",
       },
     ],
   },
   {
     number: "04",
-    slug: "grouting-work",
-    title: "Grouting Work",
-    shortTitle: "Grouting Work",
-    dropdownValue: "Grouting Work",
-    tagline: "Clean, durable tile grouting & epoxy joint sealing for bathrooms and floors",
+    slug: "wall-seepage-treatment",
+    title: "Wall Seepage and Dampness Treatment",
+    shortTitle: "Wall Seepage Treatment",
+    dropdownValue: "Wall Seepage Treatment",
+    iconKey: "shield",
+    tagline:
+      "Stop peeling paint, damp patches, and efflorescence on interior and exterior walls",
     shortDescription:
-      "Professional grouting solutions to improve tile finishes and address damaged tile joints.",
+      "Address moisture-related problems affecting internal and external walls.",
     longDescription:
-      "Cracked, darkened, or missing tile grout not only makes a bathroom or floor look worn — it allows water to seep beneath tiles over time. Dev Plumbing and Tiles Work provides thorough joint cleaning, old grout raking, epoxy grouting, and colour-matched joint finishing for walls and floors.",
-    image: "/images/service-grouting.webp",
+      "Wall dampness, bubbling paint, and white salt deposits indicate moisture penetrating masonry through exterior hairline cracks, monsoon rain exposure, or rising damp. We identify the moisture entry source and apply suitable exterior or internal wall waterproofing barrier treatments.",
+    image: "/images/service-wall-seepage.webp",
     imageAlt:
-      "Craftsman applying smooth waterproof grey epoxy grout between porcelain bathroom floor tiles",
+      "Technician applying white waterproof cementitious barrier coat over scraped damp interior wall plaster",
     seoTitle:
-      "Tile & Epoxy Grouting Services in Miyapur, Hyderabad | Dev Plumbing and Tiles Work",
+      "Wall Seepage & Damp Wall Treatment in Hyderabad | DEV Waterproofing Solutions",
     seoDescription:
-      "Bathroom tile grouting, epoxy grouting, floor tile joint repairs, and old grout replacement in Miyapur and Hyderabad.",
+      "Effective damp wall treatment, exterior wall waterproofing, wall crack sealing, and peeling paint moisture solutions in Miyapur & Hyderabad.",
     highlights: [
-      "Thorough raking and cleaning of damaged old grout before refilling",
-      "Stain-resistant epoxy and polymer-modified cement grout options",
-      "Crisp, uniform joint lines that enhance hygiene and tile appearance",
+      "Treats root moisture penetration rather than simply repainting over dampness",
+      "Addresses exterior rain seepage, skirting dampness, and salt efflorescence",
+      "Exterior elastomeric barriers and internal damp-proofing coatings",
     ],
     offerings: [
       {
-        id: "bathroom-tile-grouting",
-        label: "Bathroom tile grouting",
+        id: "damp-wall-treatment",
+        label: "Damp wall treatment",
         description:
-          "Sealing shower areas, wet zone floors, and wall joints against moisture penetration.",
+          "Scraping affected plaster zones, treating salt efflorescence, and applying damp barriers.",
       },
       {
-        id: "floor-tile-grouting",
-        label: "Floor tile grouting",
+        id: "external-wall-waterproofing",
+        label: "External wall waterproofing",
         description:
-          "Uniform, durable grouting for bathroom, balcony, utility, and interior floor tiles.",
+          "Flexible weatherproof exterior coatings sealing masonry against monsoon wind-rain.",
       },
       {
-        id: "wall-tile-grouting",
-        label: "Wall tile grouting",
+        id: "moisture-penetration-treatment",
+        label: "Moisture penetration treatment",
         description:
-          "Smooth joint finishing for kitchen backsplashes, bathroom walls, and dado tiles.",
+          "Blocking lateral and rising moisture paths inside residential and commercial walls.",
       },
       {
-        id: "epoxy-grouting",
-        label: "Epoxy grouting",
+        id: "wall-crack-sealing",
+        label: "Wall crack sealing",
         description:
-          "Non-porous, stain-resistant two- or three-part epoxy grouting ideal for wet areas.",
+          "Filling hairline and plaster cracks along exterior facades and parapet junctions.",
       },
       {
-        id: "tile-joint-repairs",
-        label: "Tile joint repairs",
+        id: "seepage-assessment-treatment",
+        label: "Seepage assessment and treatment",
         description:
-          "Targeted repair of hairline cracks, hollow edges, and perimeter gaps near drains and walls.",
-      },
-      {
-        id: "old-grout-replacement",
-        label: "Old grout replacement",
-        description:
-          "Carefully scraping out stained, crumbling grout and refilling joints for a fresh finish.",
-      },
-      {
-        id: "tile-gap-filling",
-        label: "Tile gap filling",
-        description:
-          "Sealing gaps around floor traps, sanitary bases, and corner wall-to-floor intersections.",
+          "Tracing whether dampness stems from exterior rain, roof edges, or wet rooms.",
       },
     ],
     processNotes: [
       {
-        title: "Joint Preparation & Cleaning",
+        title: "Moisture Source Diagnosis",
         detail:
-          "Loose or discoloured old grout is carefully raked out and joints are dried and cleaned of dust and soap residue.",
+          "We inspect both the damp internal wall and corresponding exterior wall or wet zone.",
       },
       {
-        title: "Precision Application",
+        title: "Loose Paint & Plaster Removal",
         detail:
-          "Epoxy or cementitious grout is pressed firmly into every joint using a rubber float to eliminate air pockets.",
+          "Blistered paint and salt-affected powdery layers are scraped back to firm masonry.",
       },
       {
-        title: "Clean Haze Removal",
+        title: "Waterproof Barrier Coating",
         detail:
-          "Tile surfaces are wiped clean at the right set stage so tiles stay clear without residue haze.",
+          "Damp-proofing primers and waterproof barrier coats are applied before finishing.",
       },
     ],
     faqs: [
       {
-        question: "Why choose epoxy grouting for bathroom floors?",
+        question: "Why does peeling paint return quickly if you only repaint a damp wall?",
         answer:
-          "Epoxy grout is non-porous and resists staining and water absorption far better than standard white cement, making it practical for shower zones and wet bathroom floors.",
+          "Standard paint traps moisture behind the film, causing bubbling and flaking again. Treating the moisture source and applying a waterproof barrier is essential.",
       },
       {
-        question: "Can old darkened bathroom grout be replaced without changing the tiles?",
+        question: "Do you treat both external walls and interior damp patches?",
         answer:
-          "Yes. If your existing tiles are intact and firmly bonded, we can remove the worn grout from the joints and re-grout them cleanly.",
+          "Yes. Sealing the exterior wall surface stops rainwater ingress while internal damp-proofing addresses residual moisture.",
+      },
+    ],
+  },
+  {
+    number: "05",
+    slug: "water-tank-waterproofing",
+    title: "Water Tank Waterproofing",
+    shortTitle: "Water Tank Waterproofing",
+    dropdownValue: "Water Tank Waterproofing",
+    iconKey: "database",
+    tagline:
+      "Protective waterproofing for underground sumps and overhead concrete water tanks",
+    shortDescription:
+      "Provide suitable waterproofing solutions for water storage structures.",
+    longDescription:
+      "Leaking underground sumps and overhead concrete tanks waste stored water and cause dampness in surrounding structures or allow groundwater contamination inside sumps. We prepare interior tank concrete, seal corner joints and cracks, and apply suitable potable-water-contact waterproof linings where applicable.",
+    image: "/images/service-water-tank.webp",
+    imageAlt:
+      "Clean light-blue food-grade cementitious waterproof lining inside a concrete water storage tank",
+    seoTitle:
+      "Water Tank Waterproofing (Overhead & Sump) Hyderabad | DEV Waterproofing",
+    seoDescription:
+      "Underground sump and overhead concrete water tank waterproofing, crack sealing, and protective waterproof lining in Miyapur and Hyderabad.",
+    highlights: [
+      "Uses suitable potable-water-contact waterproofing materials where applicable",
+      "Coving reinforcement along tank wall-to-floor corner joints",
+      "Prevents both outward water loss and inward groundwater seepage in sumps",
+    ],
+    offerings: [
+      {
+        id: "underground-tank-wp",
+        label: "Underground water tank waterproofing",
+        description:
+          "Internal barrier lining resisting both stored water pressure and external soil moisture.",
+      },
+      {
+        id: "overhead-tank-wp",
+        label: "Overhead water tank waterproofing",
+        description:
+          "Sealing rooftop concrete water tanks to protect roof slabs below from dampness.",
+      },
+      {
+        id: "water-tank-leakage-treatment",
+        label: "Water tank leakage treatment",
+        description:
+          "Stopping seepage along tank wall joints, honeycomb concrete, and base corners.",
+      },
+      {
+        id: "tank-crack-sealing",
+        label: "Tank crack sealing",
+        description:
+          "Grooving and sealing structural or shrinkage fissures inside concrete tanks.",
+      },
+      {
+        id: "protective-waterproof-lining",
+        label: "Protective waterproof lining",
+        description:
+          "Smooth, cleanable interior waterproof coating suited for water storage chambers.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Emptying & Thorough Cleaning",
+        detail:
+          "Tank walls and floor are cleaned free of algae, silt, and loose cement laitance.",
+      },
+      {
+        title: "Crack & Corner Cove Treatment",
+        detail:
+          "Joints and cracks are sealed and wall-to-floor intersections are reinforced with coving.",
+      },
+      {
+        title: "Lining & Curing Before Refill",
+        detail:
+          "Waterproof coats are applied evenly and cured properly prior to refilling.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Are safe materials used inside drinking-water storage tanks?",
+        answer:
+          "Yes. We use suitable potable-water-contact waterproofing materials where applicable and allow full curing and rinsing before refilling.",
+      },
+      {
+        question: "Can leaking underground sumps allow dirty groundwater inside?",
+        answer:
+          "Yes. Cracks in underground sumps can permit outward leakage as well as inward soil moisture; internal waterproofing helps seal both directions.",
+      },
+    ],
+  },
+  {
+    number: "06",
+    slug: "balcony-waterproofing",
+    title: "Balcony Waterproofing",
+    shortTitle: "Balcony Waterproofing",
+    dropdownValue: "Balcony Waterproofing",
+    iconKey: "umbrella",
+    tagline:
+      "Protect balconies and utility decks from rainwater seepage and edge dampness",
+    shortDescription:
+      "Protect balcony surfaces from rainwater penetration and leakage.",
+    longDescription:
+      "Balconies are exposed to driving monsoon rain and frequent washing, often leading to damp spots on exterior walls or ceilings underneath. We inspect balcony floor slopes, wall-to-floor skirting junctions, and tile joints to apply durable waterproof coatings or epoxy joint sealing.",
+    image: "/images/projects/project-balcony-waterproofing.webp",
+    imageAlt:
+      "Balcony concrete floor and perimeter coving finished with waterproof screed treatment",
+    seoTitle:
+      "Balcony Waterproofing Services in Hyderabad | DEV Waterproofing Solutions",
+    seoDescription:
+      "Balcony floor waterproofing, balcony leakage treatment, surface crack sealing, and tile joint sealing across Miyapur and Hyderabad.",
+    highlights: [
+      "Stops dripping from balcony overhangs and damp exterior soffits",
+      "Seals wall-to-floor perimeter corners and railing base joints",
+      "Options for both bare concrete balconies and tiled balcony decks",
+    ],
+    offerings: [
+      {
+        id: "balcony-floor-wp",
+        label: "Balcony floor waterproofing",
+        description:
+          "Protective waterproof barrier coats across concrete or re-screeded balcony decks.",
+      },
+      {
+        id: "balcony-leakage-treatment",
+        label: "Balcony leakage treatment",
+        description:
+          "Addressing rainwater seepage affecting ceilings or rooms below the balcony.",
+      },
+      {
+        id: "balcony-crack-sealing",
+        label: "Surface crack sealing",
+        description:
+          "Filling hairline deck cracks and parapet corner separations.",
+      },
+      {
+        id: "balcony-tile-joint-sealing",
+        label: "Tile joint sealing",
+        description:
+          "Sealing open balcony floor tile joints with waterproof epoxy or elastomeric grout.",
+      },
+      {
+        id: "balcony-protective-coating",
+        label: "Protective waterproof coating",
+        description:
+          "Weather-resistant barrier finishes protecting balcony edges from moisture.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Deck & Edge Inspection",
+        detail:
+          "We inspect balcony floor joints, skirting corners, and underside ceiling stains.",
+      },
+      {
+        title: "Joint & Perimeter Sealing",
+        detail:
+          "Open tile joints, cracks, and perimeter coving lines are prepared and sealed.",
+      },
+      {
+        title: "Protective Finish Application",
+        detail:
+          "Selected waterproof coating or epoxy grout system is applied and inspected.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why do apartment balconies commonly leak into the flat below?",
+        answer:
+          "Open grout lines between outdoor balcony tiles and hairline cracks along skirting corners allow rainwater to pool under tiles and seep downward.",
+      },
+      {
+        question: "Can tiled balconies be waterproofed without removing all tiles?",
+        answer:
+          "If tiles are firmly bonded, raking out deteriorated grout and sealing with waterproof epoxy joint treatment is often effective; otherwise, full surface treatment is advised.",
+      },
+    ],
+  },
+  {
+    number: "07",
+    slug: "basement-waterproofing",
+    title: "Basement Waterproofing",
+    shortTitle: "Basement Waterproofing",
+    dropdownValue: "Basement Waterproofing",
+    iconKey: "arrowDown",
+    tagline:
+      "Protect below-ground basement walls and slabs from dampness and water ingress",
+    shortDescription:
+      "Help protect below-ground structures from moisture and water ingress.",
+    longDescription:
+      "Basements and parking cellars face continuous surrounding soil moisture and groundwater pressure. We evaluate basement retaining walls, construction joints, and floor slabs to apply negative-side crystalline/cementitious coatings and chemical injection grouting treatments.",
+    image: "/images/service-basement-wp.webp",
+    imageAlt:
+      "Technician brushing dark grey cementitious waterproofing slurry along a residential basement wall-to-floor joint",
+    seoTitle:
+      "Basement Waterproofing & Seepage Control Hyderabad | DEV Waterproofing",
+    seoDescription:
+      "Basement wall waterproofing, basement floor waterproofing, and underground seepage treatment in Miyapur and Hyderabad.",
+    highlights: [
+      "Targets retaining wall joints, floor-wall coving, and active seepage paths",
+      "Combines surface barrier coatings with pressure injection where needed",
+      "Helps reduce musty cellar dampness and slab moisture",
+    ],
+    offerings: [
+      {
+        id: "basement-wall-wp",
+        label: "Basement wall waterproofing",
+        description:
+          "Crystalline and cementitious moisture barriers applied on below-grade retaining walls.",
+      },
+      {
+        id: "basement-floor-wp",
+        label: "Basement floor waterproofing",
+        description:
+          "Protective slab treatments reducing upward moisture vapour and damp floor patches.",
+      },
+      {
+        id: "underground-seepage-treatment",
+        label: "Underground seepage treatment",
+        description:
+          "Sealing active groundwater entry points along concrete joints and tie-rod holes.",
+      },
+      {
+        id: "moisture-penetration-assessment",
+        label: "Moisture penetration assessment",
+        description:
+          "Inspecting subterranean walls, honeycombing, and cold joints for entry paths.",
+      },
+      {
+        id: "water-ingress-treatment",
+        label: "Water ingress treatment",
+        description:
+          "Multi-stage grouting and barrier sealing tailored to basement moisture conditions.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Subsurface Entry Assessment",
+        detail:
+          "We identify active trickle points, damp wall bands, and concrete construction joints.",
+      },
+      {
+        title: "Active Leak Plugging & Grouting",
+        detail:
+          "Where active water ingress exists, cracks and joints are sealed via injection grouting.",
+      },
+      {
+        title: "Continuous Barrier Coating",
+        detail:
+          "Crystalline or cementitious waterproofing layers are applied across walls and floor joints.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can an existing damp basement be waterproofed from the inside?",
+        answer:
+          "Yes. Negative-side waterproofing using crystalline/cementitious coatings and targeted chemical injection grouting is specifically used on existing basements from the interior side.",
+      },
+      {
+        question: "Do you inspect commercial basements and cellar parking areas?",
+        answer:
+          "Yes. We inspect residential cellars, villa basements, and commercial building basements across Hyderabad.",
+      },
+    ],
+  },
+  {
+    number: "08",
+    slug: "chemical-grouting",
+    title: "Chemical Grouting",
+    shortTitle: "Chemical Grouting",
+    dropdownValue: "Chemical Grouting",
+    iconKey: "syringe",
+    tagline:
+      "Pressurized injection grouting to seal internal concrete cracks, joints, and voids",
+    shortDescription:
+      "Provide suitable grouting treatments to address water penetration through cracks, joints and voids.",
+    longDescription:
+      "When water travels deep inside concrete slabs, retaining walls, or sunken bathroom beds through honeycombing or structural fissures, surface paint alone cannot stop it. Chemical injection grouting introduces reactive polyurethane or cementitious grout into internal voids to block water paths.",
+    image: "/images/service-chemical-grouting.webp",
+    imageAlt:
+      "Technician injecting chemical polyurethane grout through mechanical packers along a leaking concrete wall crack",
+    seoTitle:
+      "Chemical Injection Grouting in Hyderabad | DEV Waterproofing Solutions",
+    seoDescription:
+      "Professional chemical injection grouting, leakage control grouting, crack injection treatment, and concrete joint sealing in Hyderabad.",
+    highlights: [
+      "Targets internal concrete voids and hidden water pathways under pressure",
+      "Effective for ceiling slab leaks, retaining walls, and sunken slab seepage",
+      "Minimal surface disturbance compared to full structural breaking",
+    ],
+    offerings: [
+      {
+        id: "injection-grouting",
+        label: "Injection grouting",
+        description:
+          "Drilling injection ports and pumping reactive grout into porous concrete layers.",
+      },
+      {
+        id: "leakage-control-grouting",
+        label: "Leakage control grouting",
+        description:
+          "Blocking persistent moisture seepage through sunken slabs and concrete roofs.",
+      },
+      {
+        id: "crack-injection-treatment",
+        label: "Crack injection treatment",
+        description:
+          "High- or low-pressure resin injection sealing deep structural concrete fissures.",
+      },
+      {
+        id: "concrete-joint-sealing",
+        label: "Concrete joint sealing",
+        description:
+          "Filling cold joints and wall-slab interfaces where water penetrates.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Port Mapping & Drilling",
+        detail:
+          "Injection packers are placed along cracks, joints, or damp zones at calculated spacing.",
+      },
+      {
+        title: "Controlled Pressure Injection",
+        detail:
+          "Suitable PU or chemical grout is injected until internal voids and fissures are sealed.",
+      },
+      {
+        title: "Port Removal & Surface Finish",
+        detail:
+          "Packers are removed and drill holes are patched neatly with waterproof mortar.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How does chemical injection grouting stop ceiling or basement leaks?",
+        answer:
+          "The injected grout expands or sets inside internal concrete capillaries and cracks, displacing water and forming a dense internal barrier.",
+      },
+      {
+        question: "When is chemical grouting preferred over surface coating?",
+        answer:
+          "It is ideal when water originates inside structural concrete voids, deep cracks, or concealed zones where external excavation or tile removal isn't feasible.",
+      },
+    ],
+  },
+  {
+    number: "09",
+    slug: "tile-joint-waterproofing",
+    title: "Tile Joint Waterproofing",
+    shortTitle: "Tile Joint Waterproofing",
+    dropdownValue: "Tile Joint Waterproofing",
+    iconKey: "grid",
+    tagline:
+      "Epoxy grouting and waterproof tile joint sealing for bathrooms, balconies, and terraces",
+    shortDescription:
+      "Improve protection against water penetration through damaged tile joints.",
+    longDescription:
+      "Standard cement grout between floor and wall tiles absorbs water, cracks over time, and lets moisture pass beneath tiled surfaces. We carefully rake out damaged old grout, dry and clean the joints, and seal them with non-porous epoxy grouting and waterproof joint treatments.",
+    image: "/images/service-grouting.webp",
+    imageAlt:
+      "Craftsman applying waterproof epoxy grout cleanly between porcelain floor tile joints",
+    seoTitle:
+      "Tile Joint Waterproofing & Epoxy Grouting Hyderabad | DEV Waterproofing",
+    seoDescription:
+      "Epoxy grouting, bathroom tile joint sealing, terrace tile joint sealing, and damaged grout replacement in Miyapur & Hyderabad.",
+    highlights: [
+      "Replaces porous, discoloured cement grout with waterproof epoxy joints",
+      "Protects bathroom floors, shower enclosures, balconies, and tiled terraces",
+      "Reduces seepage without breaking intact tiles",
+    ],
+    offerings: [
+      {
+        id: "epoxy-grouting",
+        label: "Epoxy grouting",
+        description:
+          "Stain-resistant, non-porous epoxy joint filling for continuous wet-zone protection.",
+      },
+      {
+        id: "bathroom-tile-joint-sealing",
+        label: "Bathroom tile joint sealing",
+        description:
+          "Sealing shower floor joints, wall intersections, and perimeter corners.",
+      },
+      {
+        id: "terrace-tile-joint-sealing",
+        label: "Terrace tile joint sealing",
+        description:
+          "Weather-resistant joint waterproofing for tiled terraces and balconies.",
+      },
+      {
+        id: "damaged-grout-replacement",
+        label: "Damaged grout replacement",
+        description:
+          "Removing crumbling or blackened old grout before applying fresh waterproof grout.",
+      },
+      {
+        id: "waterproof-tile-joint-treatment",
+        label: "Waterproof tile joint treatment",
+        description:
+          "Comprehensive joint sealing around edges, drains, and wet floor perimeters.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Old Grout Raking & Cleaning",
+        detail:
+          "Worn grout is carefully scraped from joints without chipping tile edges, then vacuumed dry.",
+      },
+      {
+        title: "Epoxy Grout Application",
+        detail:
+          "Waterproof epoxy grout is pressed firmly into every joint using rubber floats.",
+      },
+      {
+        title: "Clean Haze-Free Finishing",
+        detail:
+          "Excess residue is cleaned cleanly so tiles stay clear and joints cure evenly.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does white cement grout fail in bathrooms and balconies?",
+        answer:
+          "Regular cementitious grout is porous and erodes under soap, cleaning acids, and standing water. Epoxy grout is non-porous and far more moisture-resistant.",
+      },
+      {
+        question: "Can epoxy grouting be done over existing tiled bathrooms?",
+        answer:
+          "Yes, provided the existing tiles are firmly bonded. We remove the old top grout layer and re-grout the cleaned joints.",
+      },
+    ],
+  },
+  {
+    number: "10",
+    slug: "crack-sealing",
+    title: "Crack Sealing and Leakage Treatment",
+    shortTitle: "Crack Sealing",
+    dropdownValue: "Crack Sealing",
+    iconKey: "wrench",
+    tagline:
+      "Precision roof, wall, and concrete crack sealing to prevent water entry",
+    shortDescription:
+      "Address suitable cracks and joints that contribute to water leakage.",
+    longDescription:
+      "Unsealed hairline and shrinkage cracks in concrete roofs, exterior walls, and parapet joints act as direct channels for rainwater ingress. We mechanically open cracks into clean V-grooves, remove loose debris, prime the channel, and fill them with flexible waterproof sealants or mortars.",
+    image: "/images/projects/project-crack-grinding.webp",
+    imageAlt:
+      "Technician cutting a clean V-groove along a concrete terrace crack for waterproof sealing",
+    seoTitle:
+      "Crack Sealing & Water Leakage Treatment Hyderabad | DEV Waterproofing",
+    seoDescription:
+      "Roof crack sealing, wall crack treatment, ceiling leakage assessment, and concrete joint sealing across Miyapur and Hyderabad.",
+    highlights: [
+      "Proper V-groove mechanical preparation instead of thin surface patching",
+      "Flexible elastomeric and polymer-modified crack-filling options",
+      "Pairs cleanly with full roof or exterior wall waterproof coatings",
+    ],
+    offerings: [
+      {
+        id: "roof-crack-sealing-item",
+        label: "Roof crack sealing",
+        description:
+          "Preparing and sealing thermal expansion and shrinkage cracks across concrete roofs.",
+      },
+      {
+        id: "wall-crack-treatment",
+        label: "Wall crack treatment",
+        description:
+          "Addressing vertical and diagonal exterior masonry cracks allowing rain seepage.",
+      },
+      {
+        id: "ceiling-leakage-assessment",
+        label: "Ceiling leakage assessment",
+        description:
+          "Inspecting ceiling crack patterns and tracing surface entry paths above.",
+      },
+      {
+        id: "concrete-joint-sealing-item",
+        label: "Concrete joint sealing",
+        description:
+          "Flexible joint filling along slab edges, parapets, and structural junctions.",
+      },
+      {
+        id: "water-seepage-treatment",
+        label: "Water seepage treatment",
+        description:
+          "Integrated crack sealing and protective barrier coats to halt recurring dampness.",
+      },
+    ],
+    processNotes: [
+      {
+        title: "Crack Width & Depth Inspection",
+        detail:
+          "We assess crack patterns to confirm whether surface crack sealing or injection grouting is appropriate.",
+      },
+      {
+        title: "V-Groove Cutting & Priming",
+        detail:
+          "Cracks are routed into clean V-grooves, blown dust-free, and primed for strong adhesion.",
+      },
+      {
+        title: "Flexible Sealant Filling",
+        detail:
+          "Elastomeric crack filler or polymer-modified mortar is packed flush and finished smoothly.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is V-groove cutting done before sealing concrete cracks?",
+        answer:
+          "Simply smearing filler on top of a narrow crack peels off quickly. Cutting a clean V-groove gives the waterproof sealant depth and clean concrete sidewalls to bond onto.",
+      },
+      {
+        question: "Is crack sealing enough on its own for a leaking terrace?",
+        answer:
+          "Targeted crack sealing helps isolated fissures, while weathered terraces with multiple hairline cracks typically benefit from crack sealing followed by a full waterproof coating.",
       },
     ],
   },
 ];
 
-export const servicesData: ServiceItem[] = rawServices.map((service) => ({
-  ...service,
-  offerings: service.offerings.filter(
-    (item) => !businessConfig.disabledSubServices.includes(item.id)
-  ),
-}));
+export const waterproofingServices: WaterproofingServiceItem[] = rawServices.filter(
+  (s) => !businessConfig.disabledServices.includes(s.slug)
+);
 
-export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return servicesData.find((s) => s.slug === slug);
+export function getServiceBySlug(slug: string): WaterproofingServiceItem | undefined {
+  return waterproofingServices.find((s) => s.slug === slug);
 }
 
 export const quickEnquiryServiceOptions = [
-  "Plumbing Services",
-  "Bathroom Renovation",
-  "Water Meter Work",
-  "Grouting Work",
-  "Other Enquiry",
+  "Terrace Waterproofing",
+  "Roof Waterproofing",
+  "Bathroom Waterproofing",
+  "Wall Seepage Treatment",
+  "Water Tank Waterproofing",
+  "Balcony Waterproofing",
+  "Basement Waterproofing",
+  "Crack Sealing",
+  "Chemical Grouting",
+  "Tile Joint Waterproofing",
+  "Other Waterproofing Requirement",
+] as const;
+
+export const propertyTypeOptions = [
+  "Independent House",
+  "Apartment",
+  "Villa",
+  "Commercial Building",
+  "Residential Complex",
+  "Other",
 ] as const;

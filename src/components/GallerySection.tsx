@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ZoomIn, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import {
-  beforeAfterPairs,
   galleryCategories,
   galleryItems,
   type GalleryCategory,
   type GalleryItem,
 } from "@/data/gallery";
-import { BeforeAfterSlider } from "./BeforeAfterSlider";
 
 interface GallerySectionProps {
   showAllHeading?: boolean;
@@ -18,19 +16,15 @@ interface GallerySectionProps {
 
 export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
   const [activeCategory, setActiveCategory] =
-    useState<GalleryCategory>("All Works");
+    useState<GalleryCategory>("All Projects");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const filteredItems: GalleryItem[] =
-    activeCategory === "All Works"
+    activeCategory === "All Projects"
       ? galleryItems
       : galleryItems.filter((item) => item.category === activeCategory);
-
-  const filteredPairs =
-    activeCategory === "All Works"
-      ? beforeAfterPairs
-      : beforeAfterPairs.filter((pair) => pair.category === activeCategory);
 
   const activeLightboxItem =
     lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
@@ -65,31 +59,30 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
 
   return (
     <section
-      id="our-works"
-      className="py-16 sm:py-20 bg-[#F4F7FB] border-y border-slate-200/80"
+      id="our-projects"
+      className="py-16 sm:py-20 bg-white border-t border-slate-200/70"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showAllHeading && (
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#1463DF]">
-              Our Works &amp; Project Showcase
+            <p className="text-xs font-bold uppercase tracking-widest text-[#145DE0]">
+              Our Projects Gallery
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
-              Plumbing, Renovation &amp; Grouting Work Gallery
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#071C35]">
+              Waterproofing Projects &amp; Field Applications
             </h2>
             <p className="mt-3 text-base text-[#4B5563]">
-              Browse actual on-site project photos across plumbing, bathroom
-              renovation, water meter installations, and tile grouting, plus
-              interactive before-and-after comparisons. Click any photo to
-              enlarge and zoom.
+              Explore completed terrace coatings, concrete crack sealing,
+              balcony waterproofing, and tile joint sealing work. Actual site
+              photographs and illustrative visuals are clearly labelled.
             </p>
           </div>
         )}
 
-        {/* Category Filter Tabs */}
+        {/* 9 Waterproofing Category Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter gallery by service category"
+          aria-label="Filter projects by waterproofing category"
           className="mt-8 flex flex-wrap gap-2"
         >
           {galleryCategories.map((category) => {
@@ -104,10 +97,10 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                   setActiveCategory(category);
                   setLightboxIndex(null);
                 }}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   active
-                    ? "bg-[#0B1F3A] text-white shadow-xs"
-                    : "bg-white text-[#111827] border border-slate-200 hover:border-[#1463DF] hover:text-[#1463DF]"
+                    ? "bg-[#071C35] text-white shadow-xs"
+                    : "bg-[#F4F7FA] text-[#111827] border border-slate-200 hover:border-[#145DE0] hover:text-[#145DE0]"
                 }`}
               >
                 {category}
@@ -116,31 +109,12 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
           })}
         </div>
 
-        {/* Before & After Interactive Sliders */}
-        {filteredPairs.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {filteredPairs.map((pair) => (
-              <BeforeAfterSlider
-                key={pair.id}
-                beforeImage={pair.beforeImage}
-                beforeAlt={pair.beforeAlt}
-                afterImage={pair.afterImage}
-                afterAlt={pair.afterAlt}
-                title={pair.title}
-                locationLabel={pair.locationLabel}
-                summary={pair.summary}
-                isRepresentative={pair.isRepresentative}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Filterable Image Grid with Lightbox & Zoom */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Responsive Masonry Gallery Grid */}
+        <div className="mt-8 columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5 space-y-5">
           {filteredItems.map((item, idx) => (
             <figure
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7FA] shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <button
                 type="button"
@@ -148,8 +122,8 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                   setZoomed(false);
                   setLightboxIndex(idx);
                 }}
-                aria-label={`Open enlarged view of ${item.title}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 text-left cursor-zoom-in"
+                aria-label={`Open fullscreen view of ${item.title}`}
+                className="relative w-full overflow-hidden bg-slate-200 text-left cursor-zoom-in block"
               >
                 <Image
                   src={item.image}
@@ -157,33 +131,31 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                   width={item.width}
                   height={item.height}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  className="w-full h-auto object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 rounded-md bg-[#0B1F3A]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
+                <span className="absolute top-3 left-3 rounded-md bg-[#071C35]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
                   {item.category}
                 </span>
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#0B1F3A] shadow-xs opacity-90 group-hover:opacity-100">
-                  <ZoomIn className="h-3.5 w-3.5 text-[#1463DF]" aria-hidden="true" />
-                  <span>Zoom</span>
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#071C35] shadow-xs opacity-90 group-hover:opacity-100">
+                  <ZoomIn className="h-3.5 w-3.5 text-[#145DE0]" aria-hidden="true" />
+                  <span>Preview</span>
                 </span>
               </button>
 
-              <figcaption className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <h3 className="text-sm font-bold text-[#0B1F3A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
-                    {item.description}
-                  </p>
-                </div>
+              <figcaption className="p-4 bg-white">
+                <h3 className="text-sm font-bold text-[#071C35]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+                  {item.description}
+                </p>
                 <p
-                  className={`mt-3 text-[11px] font-semibold ${
-                    item.isRepresentative ? "text-slate-500" : "text-[#1463DF]"
+                  className={`mt-2.5 text-[11px] font-semibold ${
+                    item.isRepresentative ? "text-slate-500" : "text-[#145DE0]"
                   }`}
                 >
                   {item.isRepresentative
-                    ? "Representative Visual"
+                    ? "Illustrative Visual"
                     : "Actual Site Work"}
                 </p>
               </figcaption>
@@ -192,31 +164,51 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
         </div>
       </div>
 
-      {/* Lightbox Modal with Image Zoom */}
+      {/* Fullscreen Lightbox with Mobile Swipe & Zoom */}
       {activeLightboxItem && lightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/90 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071C35]/95 p-3 sm:p-5 backdrop-blur-xs"
           onClick={() => {
             setLightboxIndex(null);
             setZoomed(false);
           }}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || filteredItems.length <= 1) return;
+              const endX = e.changedTouches[0]?.clientX;
+              if (endX === undefined) return;
+              const diff = endX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(diff) < 40) return;
+              setZoomed(false);
+              if (diff < 0) {
+                setLightboxIndex((lightboxIndex + 1) % filteredItems.length);
+              } else {
+                setLightboxIndex(
+                  (lightboxIndex - 1 + filteredItems.length) %
+                    filteredItems.length
+                );
+              }
+            }}
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div>
-                <p className="text-xs font-semibold text-[#1463DF]">
+                <p className="text-xs font-semibold text-[#145DE0]">
                   {activeLightboxItem.category}
                   {activeLightboxItem.isRepresentative
-                    ? " • Representative Visual"
+                    ? " • Illustrative Visual"
                     : " • Actual Site Work"}
                 </p>
-                <h3 className="text-base font-bold text-[#0B1F3A]">
+                <h3 className="text-base font-bold text-[#071C35]">
                   {activeLightboxItem.title}
                 </h3>
               </div>
@@ -225,11 +217,11 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-slate-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#071C35] hover:bg-slate-100 cursor-pointer"
                   aria-pressed={zoomed}
                 >
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{zoomed ? "Reset Zoom" : "Zoom In"}</span>
+                  <span>{zoomed ? "Reset Zoom" : "Fullscreen Zoom"}</span>
                 </button>
                 <button
                   type="button"
@@ -237,7 +229,7 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                     setLightboxIndex(null);
                     setZoomed(false);
                   }}
-                  className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#0B1F3A] cursor-pointer"
+                  className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#071C35] cursor-pointer"
                   aria-label="Close lightbox"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
@@ -245,15 +237,15 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
               </div>
             </div>
 
-            <div className="relative flex max-h-[70vh] items-center justify-center overflow-auto bg-slate-950">
+            <div className="relative flex max-h-[72vh] items-center justify-center overflow-auto bg-slate-950">
               <Image
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.alt}
                 width={activeLightboxItem.width}
                 height={activeLightboxItem.height}
-                sizes="90vw"
+                sizes="95vw"
                 onClick={() => setZoomed((z) => !z)}
-                className={`max-h-[70vh] w-auto object-contain transition-transform duration-300 cursor-zoom-in ${
+                className={`max-h-[72vh] w-auto object-contain transition-transform duration-300 cursor-zoom-in ${
                   zoomed ? "scale-150 cursor-zoom-out" : "scale-100"
                 }`}
               />
@@ -270,7 +262,7 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                       );
                     }}
                     aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#0B1F3A] shadow-md hover:bg-white cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#071C35] shadow-md hover:bg-white cursor-pointer"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -283,7 +275,7 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
                       );
                     }}
                     aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#0B1F3A] shadow-md hover:bg-white cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#071C35] shadow-md hover:bg-white cursor-pointer"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -291,8 +283,11 @@ export function GallerySection({ showAllHeading = true }: GallerySectionProps) {
               )}
             </div>
 
-            <div className="border-t border-slate-200 px-4 py-3 text-sm text-[#4B5563]">
-              {activeLightboxItem.description}
+            <div className="border-t border-slate-200 px-4 py-3 text-sm text-[#4B5563] flex flex-wrap items-center justify-between gap-2">
+              <span>{activeLightboxItem.description}</span>
+              <span className="text-xs text-slate-400">
+                {lightboxIndex + 1} / {filteredItems.length}
+              </span>
             </div>
           </div>
         </div>

@@ -1,14 +1,18 @@
 export type GalleryCategory =
-  | "All Works"
-  | "Plumbing"
-  | "Bathroom Renovation"
-  | "Water Meter Work"
-  | "Grouting";
+  | "All Projects"
+  | "Terrace Waterproofing"
+  | "Roof Waterproofing"
+  | "Bathroom Waterproofing"
+  | "Wall Seepage Treatment"
+  | "Water Tank Waterproofing"
+  | "Balcony Waterproofing"
+  | "Chemical Grouting"
+  | "Crack Sealing";
 
 export interface BeforeAfterPair {
   id: string;
   title: string;
-  category: Exclude<GalleryCategory, "All Works">;
+  category: Exclude<GalleryCategory, "All Projects">;
   locationLabel: string;
   summary: string;
   beforeImage: string;
@@ -21,7 +25,7 @@ export interface BeforeAfterPair {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: Exclude<GalleryCategory, "All Works">;
+  category: Exclude<GalleryCategory, "All Projects">;
   image: string;
   width: number;
   height: number;
@@ -31,345 +35,277 @@ export interface GalleryItem {
 }
 
 export const galleryCategories: GalleryCategory[] = [
-  "All Works",
-  "Plumbing",
-  "Bathroom Renovation",
-  "Water Meter Work",
-  "Grouting",
+  "All Projects",
+  "Terrace Waterproofing",
+  "Roof Waterproofing",
+  "Bathroom Waterproofing",
+  "Wall Seepage Treatment",
+  "Water Tank Waterproofing",
+  "Balcony Waterproofing",
+  "Chemical Grouting",
+  "Crack Sealing",
 ];
 
 export const beforeAfterPairs: BeforeAfterPair[] = [
   {
-    id: "ba-bathroom-renovation",
-    title: "Complete Residential Bathroom Renovation",
-    category: "Bathroom Renovation",
-    locationLabel: "Representative Comparison — Bathroom Transformation",
+    id: "ba-terrace-waterproofing",
+    title: "Terrace Waterproofing & Coating Protection",
+    category: "Terrace Waterproofing",
+    locationLabel: "Illustrative Comparison — Terrace Treatment",
     summary:
-      "Illustrative comparison showing replacement of dated tiles and corroded taps with large-format porcelain tiles, concealed diverter fittings, wall-hung basin, and anti-skid flooring.",
-    beforeImage: "/images/before-bathroom.webp",
+      "Weathered, crack-prone terrace concrete restored with surface cleaning, crack preparation, and seamless multi-coat waterproof coating.",
+    beforeImage: "/images/before-terrace.webp",
     beforeAlt:
-      "Dated residential bathroom before renovation showing faded beige wall tiles, worn washbasin, and corroded chrome taps",
-    afterImage: "/images/after-bathroom.webp",
+      "Weathered residential concrete terrace with moss stains and shrinkage cracks before waterproofing",
+    afterImage: "/images/projects/project-terrace-waterproof-finish.webp",
     afterAlt:
-      "Renovated modern bathroom in the same layout with sleek grey and white porcelain tiles, chrome mixer fittings, and wall-hung basin",
+      "Protected residential terrace finished with seamless white waterproof roof coating",
     isRepresentative: true,
   },
   {
-    id: "ba-tile-grouting",
-    title: "Bathroom Floor Epoxy Regrouting & Joint Sealing",
-    category: "Grouting",
-    locationLabel: "Representative Comparison — Tile Joint Restoration",
+    id: "ba-bathroom-seepage",
+    title: "Bathroom Seepage & Sunken Barrier Treatment",
+    category: "Bathroom Waterproofing",
+    locationLabel: "Illustrative Comparison — Bathroom Seepage Control",
     summary:
-      "Illustrative comparison showing raking out damp, discoloured grout joints and refilling every joint cleanly with waterproof light-grey epoxy grout.",
+      "Addressing porous damp bathroom surfaces with cementitious waterproof barrier membranes along floors and wall-to-floor corners.",
     beforeImage: "/images/before-grouting.webp",
     beforeAlt:
-      "Bathroom floor tiles with cracked, darkened, and damp open grout joints before regrouting",
+      "Damp open floor joints permitting bathroom moisture penetration before treatment",
+    afterImage: "/images/service-bathroom-wp.webp",
+    afterAlt:
+      "Bathroom sunken floor and lower wall corners sealed with cementitious waterproofing membrane",
+    isRepresentative: true,
+  },
+  {
+    id: "ba-roof-waterproofing",
+    title: "Roof Crack Prep & Membrane Waterproofing",
+    category: "Roof Waterproofing",
+    locationLabel: "Illustrative Comparison — Flat Roof Protection",
+    summary:
+      "Preparing cracked flat roof concrete and installing continuous protective roof waterproofing membrane layers.",
+    beforeImage: "/images/projects/project-crack-grinding.webp",
+    beforeAlt:
+      "Concrete roof surface crack routed along V-groove prior to waterproofing",
+    afterImage: "/images/service-roof-wp.webp",
+    afterAlt:
+      "Flat concrete roof protected with continuous bonded waterproofing membrane",
+    isRepresentative: true,
+  },
+  {
+    id: "ba-damp-wall",
+    title: "Damp Wall Restoration & Moisture Barrier",
+    category: "Wall Seepage Treatment",
+    locationLabel: "Illustrative Comparison — Wall Seepage Treatment",
+    summary:
+      "Scraping blistered paint and salt efflorescence to apply a breathable waterproof wall barrier coat.",
+    beforeImage: "/images/problem-damp-wall.webp",
+    beforeAlt:
+      "Interior wall affected by rising damp, bubbling paint, and salt efflorescence",
+    afterImage: "/images/service-wall-seepage.webp",
+    afterAlt:
+      "Scraped wall masonry coated with white waterproof barrier treatment",
+    isRepresentative: true,
+  },
+  {
+    id: "ba-balcony-waterproofing",
+    title: "Balcony Deck & Corner Coving Waterproofing",
+    category: "Balcony Waterproofing",
+    locationLabel: "Illustrative Comparison — Balcony Treatment",
+    summary:
+      "Restoring damp balcony concrete with sloped waterproof screed and reinforced wall-floor corner coving.",
+    beforeImage: "/images/before-balcony.webp",
+    beforeAlt:
+      "Exposed concrete balcony deck showing damp staining and edge cracks before treatment",
+    afterImage: "/images/projects/project-balcony-waterproofing.webp",
+    afterAlt:
+      "Balcony surface protected with waterproof cementitious screed and edge coving",
+    isRepresentative: true,
+  },
+  {
+    id: "ba-tile-joint",
+    title: "Tile Joint Waterproofing & Epoxy Regrouting",
+    category: "Bathroom Waterproofing",
+    locationLabel: "Illustrative Comparison — Tile Joint Sealing",
+    summary:
+      "Raking out deteriorated damp tile grout and refilling joints cleanly with non-porous waterproof epoxy grout.",
+    beforeImage: "/images/before-grouting.webp",
+    beforeAlt:
+      "Floor tiles with cracked and damp open grout joints before regrouting",
     afterImage: "/images/after-grouting.webp",
     afterAlt:
-      "Same ceramic floor tiles after cleaning and waterproof light-grey epoxy grouting with crisp uniform joints",
+      "Same floor tiles sealed with uniform waterproof epoxy grout joints",
     isRepresentative: true,
   },
 ];
 
 export const galleryItems: GalleryItem[] = [
   {
-    id: "site-bathroom-complete",
-    title: "Completed Bathroom Tiling & Sanitary Fit-Off",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-bathroom-complete.webp",
-    width: 768,
-    height: 1024,
-    alt: "Completed bathroom renovation with glossy stone-pattern wall and floor tiles, one-piece western commode, health faucet, and floor trap",
-    description:
-      "Full bathroom wall and floor tiling finished with one-piece western commode, health faucet, taps, and stainless floor drain.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-water-meter-manifold",
-    title: "5-Unit CPVC Water Meter Manifold Installation",
-    category: "Water Meter Work",
-    image: "/images/projects/project-water-meter-manifold.webp",
-    width: 1024,
-    height: 768,
-    alt: "Five inline domestic water meters with red shut-off ball valves connected via neat CPVC supply lines",
-    description:
-      "Parallel five-meter CPVC supply header with individual isolation ball valves for multi-unit water usage monitoring.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-water-meter-box",
-    title: "Enclosed Water Meter Chamber & Valve Assembly",
-    category: "Water Meter Work",
-    image: "/images/projects/project-water-meter-box.webp",
-    width: 768,
-    height: 1024,
-    alt: "Five blue water meters and red isolation valves fitted neatly inside a hinged metal protective chamber box",
-    description:
-      "Protected five-line water meter manifold installed inside a hinged access chamber with individual shut-off valves.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-grouting-grey",
-    title: "Matte Grey Bathroom Tile & White Joint Grouting",
-    category: "Grouting",
-    image: "/images/projects/project-grouting-grey.webp",
-    width: 768,
-    height: 1024,
-    alt: "Matte grey bathroom floor and wall tiles finished with crisp uniform white grout lines around western commode",
-    description:
-      "Precision floor and wall tile alignment sealed with clean, uniform white grout lines and sanitary base finishing.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-grouting-beige",
-    title: "Floor Tile Joint Grouting & Drain Trap Finish",
-    category: "Grouting",
-    image: "/images/projects/project-grouting-beige.webp",
-    width: 768,
-    height: 1024,
-    alt: "Matte stone-tone bathroom floor tiles with crisp white perimeter and cross-joint grouting leading to stainless floor drain",
-    description:
-      "Cleanly sloped floor tiles with sealed perimeter joints and neat grouting around the stainless-steel floor trap.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-drainage-piping",
-    title: "Exterior SWR & CPVC Drainage Pipeline Work",
-    category: "Plumbing",
-    image: "/images/projects/project-drainage-piping.webp",
-    width: 1024,
-    height: 461,
-    alt: "Exterior building drainage pipeline with orange SWR horizontal line, grey Y-branch cleanout tee, and wall-mounted brackets",
-    description:
-      "Wall-bracketed exterior drainage header with cleanout tees, vertical stack connection, and parallel CPVC line routing.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-concealed-piping",
-    title: "Concealed CPVC Piping & Sunken Slab Prep",
-    category: "Plumbing",
-    image: "/images/projects/project-concealed-piping.webp",
-    width: 768,
-    height: 1024,
-    alt: "Bathroom renovation stage showing concealed CPVC water supply piping, concealed mixer body, and waterproofed sunken slab screed",
-    description:
-      "Concealed hot and cold CPVC plumbing layout, mixer valve body, and waterproofed screed bed prepared prior to tiling.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-wall-tiling",
-    title: "On-Site Bathroom Wall Tile Installation",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-wall-tiling.webp",
-    width: 457,
-    height: 1024,
-    alt: "Craftsman installing decorative ceramic wall tiles with mortar during a residential bathroom renovation",
-    description:
-      "Hand-aligned wall tile laying with decorative border band and concealed plumbing point cut-outs.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-floor-tiling",
-    title: "Terrace & Utility Floor Tile Laying",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-floor-tiling.webp",
-    width: 457,
-    height: 1024,
-    alt: "Large-format grey outdoor floor tiles laid on terrace using spirit level and rubber mallet",
-    description:
-      "Large-format grey floor tile installation checked with a spirit level for uniform surface slope and flatness.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-tile-prep",
-    title: "Wall Plaster Prep & First-Course Tiling",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-tile-prep.webp",
-    width: 457,
-    height: 1024,
-    alt: "Bathroom wall rendered in cement plaster with initial course of grey tiles installed around concealed pipe outlets",
-    description:
-      "Cement plaster surface preparation and first-course wall tile alignment fitted cleanly around plumbing points.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-shower-renovation",
-    title: "Modern Shower Zone & Concealed Diverter Bathroom",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-shower-renovation.webp",
-    width: 576,
-    height: 1024,
-    alt: "Completed bathroom renovation featuring marble-finish wall tiles, concealed chrome diverter and shower, granite wet-area divider, and one-piece western commode",
-    description:
-      "Complete bathroom upgrade with concealed chrome shower diverter, granite wet/dry floor partition, stainless traps, and one-piece EWC.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-wallhung-ewc",
-    title: "Wall-Hung EWC & Concealed Cistern Fit-Off",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-wallhung-ewc.webp",
-    width: 460,
-    height: 1024,
-    alt: "Modern wall-hung ceramic commode and dual-flush concealed cistern plate mounted on black marble-veined porcelain wall tile",
-    description:
-      "Precision mounting of wall-hung sanitary ware and dual-flush concealed cistern plate against black marble-vein tile.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-indian-pan-bathroom",
-    title: "Squatting Pan Bathroom Tiling & Cistern Work",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-indian-pan-bathroom.webp",
-    width: 460,
-    height: 1024,
-    alt: "Completed Indian squatting pan bathroom with grey marble-finish floor tiles, decorative wall border tiles, and wall-mounted flush cistern",
-    description:
-      "Cleanly tiled Indian squatting pan platform with grey vitrified flooring, decorative wall tiles, and flush cistern connection.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-dark-tile-grouting",
-    title: "Dark Floor Tile Grouting & Joint Finishing",
-    category: "Grouting",
-    image: "/images/projects/project-dark-tile-grouting.webp",
-    width: 768,
-    height: 1024,
-    alt: "Technician grouting charcoal bathroom floor tiles with white waterproof grout around shower and western commode",
-    description:
-      "Active floor tile joint grouting around dark bathroom floor tiles, floor drain, and sanitary fixtures.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-crack-grinding",
-    title: "Terrace Crack Opening & Joint Sealing Prep",
-    category: "Grouting",
-    image: "/images/projects/project-crack-grinding.webp",
-    width: 1024,
-    height: 768,
-    alt: "Technician opening hairline concrete cracks on residential roof terrace with an angle grinder before waterproof joint sealing",
-    description:
-      "Mechanical V-groove crack routing on terrace slab prior to crack filling and waterproof joint sealing.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-rooftop-cpvc",
-    title: "Sealed Rooftop CPVC Supply Line Routing",
-    category: "Plumbing",
-    image: "/images/projects/project-rooftop-cpvc.webp",
-    width: 1024,
-    height: 768,
-    alt: "Dual parallel CPVC water supply lines neatly anchored along waterproofed rooftop parapet wall",
-    description:
-      "Clean parallel CPVC supply piping neatly anchored and sealed along a waterproofed terrace parapet.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-balcony-waterproofing",
-    title: "Balcony & Utility Slab Waterproof Screed",
-    category: "Plumbing",
-    image: "/images/projects/project-balcony-waterproofing.webp",
-    width: 457,
-    height: 1024,
-    alt: "Balcony floor finished with cementitious waterproof screed, wall-edge coving, and rainwater drain outlet",
-    description:
-      "Sloped waterproof screed bed with perimeter wall coving and drainage outlet pipework.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-terrace-coating-team",
-    title: "Terrace Waterproof Coating Application",
-    category: "Plumbing",
+    id: "proj-terrace-team",
+    title: "Terrace Elastomeric Waterproof Coating",
+    category: "Terrace Waterproofing",
     image: "/images/projects/project-terrace-coating-team.webp",
     width: 1024,
     height: 768,
-    alt: "Two technicians applying white elastomeric waterproof roof coating across a residential terrace near overhead tanks",
+    alt: "Waterproofing specialists applying white elastomeric roof coating on a residential terrace",
     description:
-      "Multi-coat elastomeric roof waterproofing applied cleanly around overhead water tanks and parapet walls.",
+      "On-site multi-coat terrace waterproofing across roof slab, tank plinth, and parapet walls.",
     isRepresentative: false,
   },
   {
-    id: "site-terrace-waterproof-finish",
+    id: "proj-terrace-finish",
     title: "Completed White Waterproof Terrace Finish",
-    category: "Plumbing",
+    category: "Terrace Waterproofing",
     image: "/images/projects/project-terrace-waterproof-finish.webp",
     width: 768,
     height: 1024,
-    alt: "Completed bright white waterproof roof coating covering the entire terrace floor, tank plinth, and parapet walls",
+    alt: "Completed bright white waterproof coating protecting residential terrace and parapet corners",
     description:
-      "Finished heat-reflective waterproof terrace coating protecting slab joints and overhead tank plumbing lines.",
+      "Seamless reflective waterproof terrace barrier protecting concrete slab from sun and rain.",
     isRepresentative: false,
   },
   {
-    id: "site-roofseal-material",
-    title: "Waterproofing Coating Material Used On-Site",
-    category: "Plumbing",
-    image: "/images/projects/project-roofseal-material.webp",
-    width: 768,
-    height: 1024,
-    alt: "Dr. Fixit 652 Roofseal Classic waterproof coating container used during terrace waterproofing work",
-    description:
-      "Dr. Fixit 652 Roofseal Classic elastomeric waterproof coating applied as part of our terrace sealing projects.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-dual-washbasin-washroom",
-    title: "Dual Washbasin & Tiled Washroom Fit-Off",
-    category: "Bathroom Renovation",
-    image: "/images/projects/project-dual-washbasin-washroom.webp",
-    width: 768,
-    height: 1024,
-    alt: "Completed tiled washroom with two wall-mounted ceramic washbasins, bottle traps, concealed angle valves, and grey vitrified floor tiles",
-    description:
-      "Twin wall-mounted washbasins installed with neat waste traps, angle cocks, vertical plumbing risers, and grouted matte grey floor tiles.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-grey-roof-coating-work",
-    title: "Grey Elastomeric Terrace Coating Work",
-    category: "Plumbing",
+    id: "proj-grey-roof-work",
+    title: "Grey Elastomeric Roof Coating Application",
+    category: "Roof Waterproofing",
     image: "/images/projects/project-grey-roof-coating-work.webp",
     width: 461,
     height: 1024,
-    alt: "Technician applying grey elastomeric waterproof roof coating on a residential building terrace",
+    alt: "Technician applying grey waterproof coating across residential roof deck",
     description:
-      "On-site application of grey elastomeric waterproofing membrane across concrete terrace slab and parapet joints.",
+      "Uniform roller application of grey waterproof roof barrier across prepared concrete deck.",
     isRepresentative: false,
   },
   {
-    id: "site-grey-terrace-pipes-finish",
-    title: "Completed Waterproofed Terrace & Sealed Pipe Supports",
-    category: "Plumbing",
-    image: "/images/projects/project-grey-terrace-pipes-finish.webp",
-    width: 1024,
-    height: 461,
-    alt: "Completed grey waterproofed terrace floor with sealed supply pipe saddle blocks and painted parapet walls",
-    description:
-      "Finished grey waterproof terrace surface with neatly sealed concrete pipe supports along the perimeter wall.",
-    isRepresentative: false,
-  },
-  {
-    id: "site-grey-terrace-walkway",
-    title: "Seamless Grey Waterproof Terrace Walkway",
-    category: "Plumbing",
+    id: "proj-grey-walkway",
+    title: "Seamless Grey Waterproof Roof Walkway",
+    category: "Roof Waterproofing",
     image: "/images/projects/project-grey-terrace-walkway.webp",
     width: 1024,
     height: 461,
-    alt: "Completed smooth grey waterproofed terrace walkway and white-coated parapet walls",
+    alt: "Finished grey waterproofed roof deck and white-sealed parapet walls",
     description:
-      "Smooth, uniform waterproof roof finish sealing terrace slab and perimeter corners against rainwater seepage.",
+      "Completed roof waterproofing barrier sealing slab surface and parapet wall joints.",
     isRepresentative: false,
   },
   {
-    id: "site-raincoat-neo-material",
-    title: "Raincoat Neo Waterproofing Material On-Site",
-    category: "Plumbing",
-    image: "/images/projects/project-raincoat-neo-material.webp",
-    width: 461,
-    height: 1024,
-    alt: "Dr. Fixit Raincoat Neo waterproof coating buckets staged on site for exterior wall and terrace sealing",
+    id: "proj-grey-finish",
+    title: "Protected Roof Deck & Parapet Corners",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-grey-terrace-pipes-finish.webp",
+    width: 1024,
+    height: 461,
+    alt: "Completed grey waterproofed terrace with sealed perimeter edges",
     description:
-      "Dr. Fixit Raincoat Neo waterproofing drums prepared on site for exterior parapet and terrace sealing work.",
+      "Finished waterproof terrace surface sealed cleanly around perimeter junctions and masonry blocks.",
     isRepresentative: false,
+  },
+  {
+    id: "proj-balcony-screed",
+    title: "Balcony Waterproof Screed & Coving",
+    category: "Balcony Waterproofing",
+    image: "/images/projects/project-balcony-waterproofing.webp",
+    width: 457,
+    height: 1024,
+    alt: "Balcony floor finished with cementitious waterproof screed and perimeter wall coving",
+    description:
+      "Sloped waterproof balcony bed with reinforced perimeter coving to block rainwater seepage.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-crack-grinding",
+    title: "Terrace Concrete Crack V-Groove Prep",
+    category: "Crack Sealing",
+    image: "/images/projects/project-crack-grinding.webp",
+    width: 1024,
+    height: 768,
+    alt: "Technician cutting V-grooves along concrete terrace cracks prior to waterproof sealing",
+    description:
+      "Mechanical crack routing on concrete roof slab prior to priming and flexible crack sealing.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-dark-grouting",
+    title: "Bathroom Floor Tile Joint Waterproofing",
+    category: "Bathroom Waterproofing",
+    image: "/images/projects/project-dark-tile-grouting.webp",
+    width: 768,
+    height: 1024,
+    alt: "Technician sealing dark bathroom floor tile joints with waterproof grout",
+    description:
+      "Active bathroom tile joint grouting sealing moisture pathways across wet-zone floors.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-grey-grouting",
+    title: "Matte Grey Floor Tile Joint Sealing",
+    category: "Bathroom Waterproofing",
+    image: "/images/projects/project-grouting-grey.webp",
+    width: 768,
+    height: 1024,
+    alt: "Bathroom floor and wall tiles sealed with clean uniform waterproof white grout",
+    description:
+      "Uniform non-porous tile joint finishing across bathroom floor and wall intersections.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-beige-grouting",
+    title: "Wet-Zone Tile Joint & Perimeter Sealing",
+    category: "Bathroom Waterproofing",
+    image: "/images/projects/project-grouting-beige.webp",
+    width: 768,
+    height: 1024,
+    alt: "Stone-tone wet floor tiles sealed with waterproof perimeter and cross-joint grouting",
+    description:
+      "Tightly sealed tile joints and perimeter wall edges preventing water seepage below tiles.",
+    isRepresentative: false,
+  },
+  {
+    id: "illus-bathroom-membrane",
+    title: "Sunken Bathroom Waterproof Membrane",
+    category: "Bathroom Waterproofing",
+    image: "/images/service-bathroom-wp.webp",
+    width: 960,
+    height: 720,
+    alt: "Waterproofing workers applying cementitious waterproof membrane on a concrete bathroom sunken floor",
+    description:
+      "Cementitious waterproof barrier applied across sunken concrete floors and wall corners before tiling.",
+    isRepresentative: true,
+  },
+  {
+    id: "illus-chemical-grouting",
+    title: "Pressurized Chemical Injection Grouting",
+    category: "Chemical Grouting",
+    image: "/images/service-chemical-grouting.webp",
+    width: 960,
+    height: 720,
+    alt: "Technician injecting polyurethane chemical grout through packers along a damp concrete crack",
+    description:
+      "Mechanical packer injection sealing internal structural concrete cracks and voids.",
+    isRepresentative: true,
+  },
+  {
+    id: "illus-wall-seepage",
+    title: "Interior Wall Seepage Barrier Coating",
+    category: "Wall Seepage Treatment",
+    image: "/images/service-wall-seepage.webp",
+    width: 960,
+    height: 720,
+    alt: "Technician brushing white waterproof barrier coat over scraped damp interior wall plaster",
+    description:
+      "Damp-proofing barrier coat applied over prepared masonry to stop moisture and peeling paint.",
+    isRepresentative: true,
+  },
+  {
+    id: "illus-water-tank",
+    title: "Concrete Water Tank Waterproof Lining",
+    category: "Water Tank Waterproofing",
+    image: "/images/service-water-tank.webp",
+    width: 960,
+    height: 720,
+    alt: "Interior of concrete water tank coated with smooth light-blue waterproof barrier lining",
+    description:
+      "Protective interior tank waterproofing with coved corners for overhead and underground water storage.",
+    isRepresentative: true,
   },
 ];

@@ -25,37 +25,37 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(businessConfig.siteUrl),
   title: {
-    default: "Dev Plumbing and Tiles Work | Plumber & Bathroom Renovation in Miyapur",
+    default: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
     template: "%s",
   },
   description:
-    "Dev Plumbing and Tiles Work offers professional plumbing, bathroom renovation, water meter and grouting services in Miyapur and surrounding Hyderabad areas. Established in 2012.",
+    "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact DEV for a waterproofing inspection.",
   alternates: {
     canonical: absoluteUrl("/"),
   },
   openGraph: {
-    title: "Dev Plumbing and Tiles Work | Plumber & Bathroom Renovation in Miyapur",
+    title: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
     description:
-      "Dev Plumbing and Tiles Work offers professional plumbing, bathroom renovation, water meter and grouting services in Miyapur and surrounding Hyderabad areas. Established in 2012.",
+      "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012. Contact DEV for a waterproofing inspection.",
     url: absoluteUrl("/"),
     siteName: businessConfig.companyName,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: absoluteUrl("/images/hero-plumber.webp"),
-        width: 1200,
-        height: 800,
-        alt: "Professional plumber installing chrome bathroom mixer fittings in Miyapur, Hyderabad",
+        url: absoluteUrl("/images/hero-terrace.webp"),
+        width: 1440,
+        height: 810,
+        alt: "Waterproofing specialists applying protective terrace waterproof coating in Hyderabad",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dev Plumbing and Tiles Work | Plumber & Bathroom Renovation in Miyapur",
+    title: "DEV Waterproofing Solutions | Waterproofing Services in Hyderabad",
     description:
-      "Professional plumbing, bathroom renovation, water meter and grouting services in Miyapur and surrounding Hyderabad areas. Established in 2012.",
-    images: [absoluteUrl("/images/hero-plumber.webp")],
+      "Professional terrace, roof, bathroom and wall waterproofing solutions in Miyapur and surrounding Hyderabad areas. Established in 2012.",
+    images: [absoluteUrl("/images/hero-terrace.webp")],
   },
 };
 
@@ -70,7 +70,7 @@ export default function RootLayout({
         <JsonLd data={getLocalBusinessJsonLd()} />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#071C35] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

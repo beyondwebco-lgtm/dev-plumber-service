@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { servicesData } from "@/data/services";
+import { waterproofingServices } from "@/data/services";
 import { locationsData } from "@/data/locations";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -11,8 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
-    "/services",
-    "/our-works",
+    "/waterproofing-services",
+    "/our-process",
+    "/our-projects",
     "/service-areas",
     "/contact",
     "/privacy-policy",
@@ -24,8 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  const serviceRoutes = servicesData.map((service) => ({
-    url: absoluteUrl(`/services/${service.slug}`),
+  const serviceRoutes = waterproofingServices.map((service) => ({
+    url: absoluteUrl(`/waterproofing/${service.slug}`),
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.9,

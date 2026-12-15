@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/PageBanner";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms and Conditions | Dev Plumbing and Tiles Work",
+  title: "Terms and Conditions | DEV Waterproofing Solutions",
   description:
-    "Terms and Conditions governing enquiries, quotations, and services provided by Dev Plumbing and Tiles Work in Hyderabad.",
+    "Terms and Conditions governing waterproofing site inspections, quotations, and services provided by DEV Waterproofing Solutions.",
   path: "/terms-and-conditions",
 });
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
       <PageBanner
         eyebrow="Legal"
         title="Terms and Conditions"
-        description={`Service enquiry and website usage terms for ${businessConfig.companyName}.`}
+        description={`Inspection and service terms for ${businessConfig.companyName} (Official entity: ${businessConfig.legalName}).`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Terms and Conditions" },
@@ -33,50 +33,50 @@ export default function TermsPage() {
       <section className="py-14 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6 text-sm sm:text-base leading-relaxed text-[#4B5563]">
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              1. Service Scope &amp; Assessment
+            <h2 className="text-xl font-bold text-[#071C35]">
+              1. Service Scope &amp; Site Inspection
             </h2>
             <p className="mt-2">
-              Descriptions of plumbing, bathroom renovation, water meter work,
-              and tile grouting services listed on this website are for general
-              information. Final service availability, material specifications,
-              and timelines are confirmed after discussing the requirement or
-              assessing the site.
+              Waterproofing methods, surface treatments, and property categories
+              described on this website are subject to site condition
+              assessment. Final suitability of PU, acrylic, cementitious,
+              membrane, bituminous, epoxy, or chemical grouting methods is
+              confirmed after physical inspection of the property.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              2. Quotations &amp; Pricing
+            <h2 className="text-xl font-bold text-[#071C35]">
+              2. Quotations &amp; Timelines
             </h2>
             <p className="mt-2">
-              Service quotations are provided based on the scope of work, site
-              conditions, and whether materials/fittings are supplied by the
-              customer or arranged as agreed. Any additional hidden faults
-              discovered during dismantling or pipeline inspection are discussed
-              with the customer prior to proceeding.
+              Quotations and estimated project durations are determined based on
+              measured area, surface preparation requirements, severity of water
+              penetration, and selected materials. Any concealed structural
+              issues discovered during surface preparation are reviewed with the
+              property owner before proceeding.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              3. Representative Visuals
+            <h2 className="text-xl font-bold text-[#071C35]">
+              3. Illustrative Visuals vs. Actual Site Photos
             </h2>
             <p className="mt-2">
-              Images marked as representative visuals are used to illustrate the
-              types of plumbing, bathroom renovation, water meter, and grouting
-              work undertaken and are distinguished from completed client site
-              photographs.
+              Images labelled as illustrative visuals or comparisons demonstrate
+              waterproofing concepts and damage symptoms, and are clearly
+              distinguished from actual completed site photographs.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              4. Business Details
+            <h2 className="text-xl font-bold text-[#071C35]">
+              4. Official Business Identification
             </h2>
             <p className="mt-2">
-              {businessConfig.companyName} operates from{" "}
-              {businessConfig.address.full}.
+              {businessConfig.companyName} operates under the official business
+              entity {businessConfig.legalName} at {businessConfig.address.full}
+              .
             </p>
           </div>
         </div>

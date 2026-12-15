@@ -5,9 +5,9 @@ import { ContactSection } from "@/components/ContactSection";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us | Dev Plumbing and Tiles Work – Miyapur, Hyderabad",
+  title: "Contact Us | DEV Waterproofing Solutions – Miyapur, Hyderabad",
   description:
-    "Contact Dev Plumbing and Tiles Work at Miyapur, Kalapuram Basti, Hyderabad – 500049 for plumbing, bathroom renovation, water meter work, and tile grouting enquiries.",
+    "Contact DEV Waterproofing Solutions at Miyapur, Kalapuram Basti, Hyderabad – 500049 for terrace, roof, bathroom, wall seepage, tank, and chemical grouting site inspections.",
   path: "/contact",
 });
 
@@ -22,8 +22,8 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbSchema} />
       <PageBanner
         eyebrow="Contact Us"
-        title="Book a Service or Request an Estimate"
-        description="Based in Miyapur, Kalapuram Basti, Hyderabad – 500049. Share your requirement to receive a prompt response and quotation."
+        title="Request a Waterproofing Site Inspection"
+        description="Serving Miyapur, Kalapuram Basti, Hyderabad – 500049 and 14 neighbouring localities across Hyderabad."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 

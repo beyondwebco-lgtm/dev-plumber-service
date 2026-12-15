@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/PageBanner";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy | Dev Plumbing and Tiles Work",
+  title: "Privacy Policy | DEV Waterproofing Solutions",
   description:
-    "Privacy Policy for Dev Plumbing and Tiles Work regarding customer enquiry details submitted through our static website.",
+    "Privacy Policy for DEV Waterproofing Solutions (Dev Plumbing and Tiles Work) regarding customer waterproofing enquiry details.",
   path: "/privacy-policy",
 });
 
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
       <PageBanner
         eyebrow="Legal"
         title="Privacy Policy"
-        description={`Information practices for ${businessConfig.companyName}, Miyapur, Hyderabad.`}
+        description={`Information practices for ${businessConfig.companyName} (Official entity: ${businessConfig.legalName}).`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },
@@ -33,37 +33,39 @@ export default function PrivacyPolicyPage() {
       <section className="py-14 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6 text-sm sm:text-base leading-relaxed text-[#4B5563]">
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              1. Website Architecture &amp; Data Handling
+            <h2 className="text-xl font-bold text-[#071C35]">
+              1. Static Website Architecture &amp; Data Handling
             </h2>
             <p className="mt-2">
-              This website for {businessConfig.companyName} is a static
-              informational website and does not store your form entries in a
-              website database. When you submit a service enquiry form, the
-              details you type (name, mobile number, selected service, location,
-              and requirement description) are formatted into a WhatsApp message
-              on your device so you can send your enquiry directly to us.
+              This website for {businessConfig.companyName} (official business
+              name: {businessConfig.legalName}) is a static informational
+              website and does not store your form submissions in a backend
+              database. When you submit a waterproofing enquiry form, the
+              details you provide (full name, mobile number, property location,
+              property type, service selection, and leakage description) are
+              formatted on your device so you can send your enquiry via
+              WhatsApp.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              2. How We Use Enquiry Information
+            <h2 className="text-xl font-bold text-[#071C35]">
+              2. Purpose of Enquiry Information
             </h2>
             <p className="mt-2">
-              Any contact details and service requirements you share with us via
-              phone or WhatsApp are used solely to communicate regarding your
-              plumbing, bathroom renovation, water meter, or grouting
-              requirement, arrange site assessments, and prepare quotations.
+              Contact details and leakage descriptions shared by phone or
+              WhatsApp are used solely to discuss your waterproofing
+              requirement, schedule a site inspection, and prepare a service
+              quotation.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
+            <h2 className="text-xl font-bold text-[#071C35]">
               3. Third-Party Services
             </h2>
             <p className="mt-2">
-              This site links to WhatsApp for direct enquiry messaging and
+              This website links to WhatsApp for direct enquiry messaging and
               embeds Google Maps for location directions to{" "}
               {businessConfig.address.full}. Interactions with WhatsApp or
               Google Maps are governed by their respective privacy policies.
@@ -71,12 +73,13 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0B1F3A]">
-              4. Contact Regarding Privacy
+            <h2 className="text-xl font-bold text-[#071C35]">
+              4. Contact Information
             </h2>
             <p className="mt-2">
-              If you have questions about this Privacy Policy, you may contact{" "}
-              {businessConfig.companyName} at {businessConfig.address.full}.
+              For privacy questions, contact {businessConfig.companyName} (
+              {businessConfig.legalName}) at {businessConfig.address.full} or{" "}
+              {businessConfig.phoneDisplay}.
             </p>
           </div>
         </div>

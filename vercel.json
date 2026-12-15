@@ -1,6 +1,55 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/waterproofing-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/grouting-work",
+      "destination": "/waterproofing/tile-joint-waterproofing",
+      "permanent": true
+    },
+    {
+      "source": "/services/bathroom-renovation",
+      "destination": "/waterproofing/bathroom-waterproofing",
+      "permanent": true
+    },
+    {
+      "source": "/services/plumbing",
+      "destination": "/waterproofing-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/water-meter-work",
+      "destination": "/waterproofing-services",
+      "permanent": true
+    },
+    {
+      "source": "/our-works",
+      "destination": "/our-projects",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/images/(.*)",
       "headers": [

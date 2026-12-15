@@ -11,7 +11,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
-  ogImage = "/images/hero-plumber.webp",
+  ogImage = "/images/hero-terrace.webp",
 }: {
   title: string;
   description: string;
@@ -38,7 +38,7 @@ export function buildPageMetadata({
         {
           url: imageUrl,
           width: 1200,
-          height: 800,
+          height: 675,
           alt: `${businessConfig.companyName} — ${title}`,
         },
       ],
@@ -61,14 +61,15 @@ export function getLocalBusinessJsonLd() {
 
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": ["Plumber", "HomeAndConstructionBusiness"],
+    "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
     "@id": `${absoluteUrl("/")}#business`,
     name: businessConfig.companyName,
+    legalName: businessConfig.legalName,
     description:
-      "Professional plumbing, bathroom renovation, water meter work, and tile grouting services in Miyapur and surrounding areas of Hyderabad. Established in 2012.",
+      "Professional terrace, roof, bathroom, wall seepage, water tank, balcony, basement waterproofing and chemical grouting solutions in Miyapur and Hyderabad since 2012.",
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/images/logo.webp"),
-    image: absoluteUrl("/images/hero-plumber.webp"),
+    logo: absoluteUrl("/icon.svg"),
+    image: absoluteUrl("/images/hero-terrace.webp"),
     foundingDate: String(businessConfig.establishedYear),
     hasMap: getMapsSearchUrl(),
     geo: {
@@ -105,11 +106,16 @@ export function getLocalBusinessJsonLd() {
       name: `${area}, Hyderabad`,
     })),
     knowsAbout: [
-      "Plumbing Services",
-      "Bathroom Renovation",
-      "Water Meter Installation",
-      "Tile Grouting",
-      "Epoxy Grouting",
+      "Terrace Waterproofing",
+      "Roof Waterproofing",
+      "Bathroom Waterproofing",
+      "Wall Seepage Treatment",
+      "Water Tank Waterproofing",
+      "Balcony Waterproofing",
+      "Basement Waterproofing",
+      "Chemical Grouting",
+      "Tile Joint Waterproofing",
+      "Crack Sealing",
     ],
   };
 
@@ -160,9 +166,9 @@ export function getServiceJsonLd({
     name,
     description,
     url: absoluteUrl(path),
-    image: image ? absoluteUrl(image) : absoluteUrl("/images/hero-plumber.webp"),
+    image: image ? absoluteUrl(image) : absoluteUrl("/images/hero-terrace.webp"),
     provider: {
-      "@type": "Plumber",
+      "@type": "HomeAndConstructionBusiness",
       name: businessConfig.companyName,
       "@id": `${absoluteUrl("/")}#business`,
     },

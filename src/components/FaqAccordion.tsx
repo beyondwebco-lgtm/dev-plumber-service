@@ -31,11 +31,11 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#0B1F3A] cursor-pointer"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#071C35] cursor-pointer"
               >
                 <span>{item.question}</span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-[#1463DF] transition-transform duration-200 ${
+                  className={`h-5 w-5 shrink-0 text-[#145DE0] transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
