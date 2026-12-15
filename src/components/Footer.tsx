@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, ExternalLink, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, ExternalLink } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Logo } from "./Logo";
 import {
   businessConfig,
@@ -135,10 +136,7 @@ export function Footer() {
 
               {waReady && waHref && (
                 <li className="flex items-center gap-2.5">
-                  <MessageCircle
-                    className="h-4 w-4 shrink-0 text-[#25D366]"
-                    aria-hidden="true"
-                  />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                   <a
                     href={waHref}
                     target="_blank"

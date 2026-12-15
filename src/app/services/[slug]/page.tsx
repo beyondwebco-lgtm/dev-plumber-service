@@ -6,9 +6,9 @@ import {
   CheckCircle2,
   MapPin,
   ArrowRight,
-  MessageCircle,
   Wrench,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getServiceBySlug, servicesData } from "@/data/services";
 import { locationsData } from "@/data/locations";
 import { businessConfig, getWhatsAppHref } from "@/config/business";
@@ -134,7 +134,7 @@ export default async function ServiceDetailPage({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#1DA851] hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp Enquiry</span>
                   </a>
                 )}

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, CalendarCheck, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, CalendarCheck, Phone } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Logo } from "./Logo";
 import {
   businessConfig,
@@ -200,7 +201,7 @@ export function Header() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2.5 text-sm font-semibold text-white"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp</span>
                 </a>
               ) : (
@@ -209,7 +210,7 @@ export function Header() {
                   onClick={() => setDrawerPathname(null)}
                   className="flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2.5 text-sm font-semibold text-[#0B1F3A]"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   <span>Enquire</span>
                 </Link>
               )}

@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarCheck,
-  MessageCircle,
   Award,
   Calendar,
   MapPin,
   Building2,
   Droplets,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { businessConfig, getWhatsAppHref } from "@/config/business";
 import { buildPageMetadata } from "@/lib/seo";
 import { homeFaqs } from "@/data/faq";
@@ -102,7 +102,7 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-sm sm:text-base font-bold text-[#0B1F3A] shadow-sm transition hover:bg-[#1DA851] hover:text-white"
                   >
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    <WhatsAppIcon className="h-5 w-5" />
                     <span>WhatsApp Us</span>
                   </a>
                 ) : (
@@ -110,7 +110,7 @@ export default function HomePage() {
                     href="#quick-enquiry"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-sm sm:text-base font-bold text-[#0B1F3A] shadow-sm transition hover:bg-[#1DA851] hover:text-white"
                   >
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    <WhatsAppIcon className="h-5 w-5" />
                     <span>WhatsApp Us</span>
                   </a>
                 )}

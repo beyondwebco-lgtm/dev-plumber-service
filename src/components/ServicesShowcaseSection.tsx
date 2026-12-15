@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ArrowRight, MessageCircle } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { servicesData } from "@/data/services";
 import { businessConfig, getWhatsAppHref } from "@/config/business";
 
@@ -103,7 +104,7 @@ export function ServicesShowcaseSection() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#1DA851] hover:text-white"
                       >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <WhatsAppIcon className="h-4 w-4" />
                         <span>Enquire Now</span>
                       </a>
                     ) : (

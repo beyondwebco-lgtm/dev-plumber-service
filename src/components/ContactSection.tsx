@@ -1,11 +1,11 @@
 import {
   MapPin,
   Phone,
-  MessageCircle,
   Navigation,
   Building2,
   Clock,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
   businessConfig,
   getMapsEmbedUrl,
@@ -143,7 +143,7 @@ export function ContactSection({
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#1DA851] hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp Enquiry</span>
                   </a>
                 ) : (
@@ -151,7 +151,7 @@ export function ContactSection({
                     href="#contact-enquiry-form"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#1DA851] hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp Enquiry Form</span>
                   </a>
                 )}

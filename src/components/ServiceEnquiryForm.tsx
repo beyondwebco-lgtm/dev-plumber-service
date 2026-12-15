@@ -2,13 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  Send,
   CheckCircle2,
   Copy,
   Check,
   AlertCircle,
   ExternalLink,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { quickEnquiryServiceOptions } from "@/data/services";
 import { locationNames } from "@/data/locations";
 import {
@@ -343,7 +343,7 @@ export function ServiceEnquiryForm({
               type="submit"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-bold text-[#0B1F3A] shadow-sm transition hover:bg-[#1DA851] hover:text-white cursor-pointer"
             >
-              <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <span>Send Enquiry on WhatsApp</span>
             </button>
           </div>

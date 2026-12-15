@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
+import { Phone, CalendarCheck } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
   businessConfig,
   getTelHref,
@@ -53,7 +54,7 @@ export function FloatingContact() {
             title="WhatsApp Us"
             className="flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition hover:bg-[#1DA851] hover:scale-105"
           >
-            <MessageCircle className="h-6 w-6" aria-hidden="true" />
+            <WhatsAppIcon className="h-6 w-6" />
           </a>
         ) : (
           <Link
@@ -62,7 +63,7 @@ export function FloatingContact() {
             title="Quick WhatsApp Enquiry"
             className="flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-[#0B1F3A] shadow-lg ring-2 ring-white transition hover:bg-[#1DA851] hover:text-white hover:scale-105"
           >
-            <MessageCircle className="h-6 w-6" aria-hidden="true" />
+            <WhatsAppIcon className="h-6 w-6" />
           </Link>
         )}
       </div>
@@ -99,10 +100,7 @@ export function FloatingContact() {
               rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold text-[#0B1F3A] active:bg-slate-100"
             >
-              <MessageCircle
-                className="h-4 w-4 text-[#1DA851]"
-                aria-hidden="true"
-              />
+              <WhatsAppIcon className="h-4 w-4 text-[#1DA851]" />
               <span>WhatsApp</span>
             </a>
           ) : (
@@ -110,10 +108,7 @@ export function FloatingContact() {
               href={bookingHref}
               className="flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold text-[#0B1F3A] active:bg-slate-100"
             >
-              <MessageCircle
-                className="h-4 w-4 text-[#1DA851]"
-                aria-hidden="true"
-              />
+              <WhatsAppIcon className="h-4 w-4 text-[#1DA851]" />
               <span>WhatsApp</span>
             </Link>
           )}
