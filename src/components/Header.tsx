@@ -129,8 +129,8 @@ export function Header() {
             drawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <Logo variant="dark" />
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+            <Logo variant="dark" compact />
             <button
               type="button"
               onClick={() => setDrawerPathname(null)}

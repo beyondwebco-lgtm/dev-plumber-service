@@ -67,6 +67,7 @@ export function getLocalBusinessJsonLd() {
     description:
       "Professional plumbing, bathroom renovation, water meter work, and tile grouting services in Miyapur and surrounding areas of Hyderabad. Established in 2012.",
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/images/logo.webp"),
     image: absoluteUrl("/images/hero-plumber.webp"),
     foundingDate: String(businessConfig.establishedYear),
     address: {
