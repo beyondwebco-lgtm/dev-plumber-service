@@ -29,6 +29,11 @@ export interface BusinessConfig {
     full: string;
     footerShort: string;
   };
+  geo: {
+    latitude: number;
+    longitude: number;
+    dms: string;
+  };
   /**
    * Configure the official business phone number (e.g. "+919XXXXXXXXX")
    * and display format before publishing. Left blank until confirmed by the owner.
@@ -73,6 +78,11 @@ export const businessConfig: BusinessConfig = {
     full: "Miyapur, Kalapuram Basti, Hyderabad, Telangana – 500049",
     footerShort: "Miyapur, Kalapuram Basti, Hyderabad – 500049",
   },
+  geo: {
+    latitude: 17.499278,
+    longitude: 78.36475,
+    dms: "17°29'57.4\"N 78°21'53.1\"E",
+  },
   phone: "+919949335076",
   phoneDisplay: "+91 99493 35076",
   whatsappNumber: "919949335076",
@@ -114,15 +124,13 @@ export function getWhatsAppHref(message?: string): string | null {
 }
 
 export function getMapsSearchUrl(): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    businessConfig.address.full
-  )}`;
+  const { latitude, longitude } = businessConfig.geo;
+  return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
 }
 
 export function getMapsEmbedUrl(): string {
-  return `https://www.google.com/maps?q=${encodeURIComponent(
-    businessConfig.address.full
-  )}&output=embed`;
+  const { latitude, longitude } = businessConfig.geo;
+  return `https://www.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`;
 }
 
 export function formatWhatsAppEnquiryMessage(payload: {

@@ -168,15 +168,28 @@ export function ContactSection({
               </a>
             </div>
 
-            {/* Google Map Search Embed using provided address */}
+            {/* Google Map Embed using exact business geo coordinates */}
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               <iframe
                 title={`Google Map location for ${businessConfig.companyName}`}
                 src={mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0"
+                className="h-72 sm:h-80 w-full border-0"
               />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#F4F7FB] px-4 py-2.5 text-xs text-[#4B5563]">
+                <span className="font-medium text-[#0B1F3A]">
+                  Pin: {businessConfig.geo.dms}
+                </span>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1463DF] hover:underline"
+                >
+                  Open in Google Maps &rarr;
+                </a>
+              </div>
             </div>
           </div>
 

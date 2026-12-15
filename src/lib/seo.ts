@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { businessConfig } from "@/config/business";
+import { businessConfig, getMapsSearchUrl } from "@/config/business";
 
 export function absoluteUrl(path = "/"): string {
   const base = businessConfig.siteUrl.replace(/\/+$/, "");
@@ -70,6 +70,12 @@ export function getLocalBusinessJsonLd() {
     logo: absoluteUrl("/images/logo.webp"),
     image: absoluteUrl("/images/hero-plumber.webp"),
     foundingDate: String(businessConfig.establishedYear),
+    hasMap: getMapsSearchUrl(),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: businessConfig.geo.latitude,
+      longitude: businessConfig.geo.longitude,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: `${businessConfig.address.street}, ${businessConfig.address.locality}`,
