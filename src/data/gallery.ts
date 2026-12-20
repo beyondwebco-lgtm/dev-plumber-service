@@ -22,8 +22,22 @@ export interface BeforeAfterPair {
   isRepresentative: boolean;
 }
 
+export type GallerySectionId =
+  | "crack-repair-mesh"
+  | "reinforced-base-coat"
+  | "reflective-terrace-finish"
+  | "interior-wet-areas-tanks";
+
+export interface GallerySectionMeta {
+  id: GallerySectionId;
+  stageLabel: string;
+  title: string;
+  description: string;
+}
+
 export interface GalleryItem {
   id: string;
+  section: GallerySectionId;
   title: string;
   category: Exclude<GalleryCategory, "All Projects">;
   image: string;
@@ -33,6 +47,37 @@ export interface GalleryItem {
   description: string;
   isRepresentative: boolean;
 }
+
+export const projectSections: GallerySectionMeta[] = [
+  {
+    id: "crack-repair-mesh",
+    stageLabel: "Section 01 — Surface Preparation & Crack Treatment",
+    title: "Concrete Crack Sealing & Junction Detailing",
+    description:
+      "Routing concrete cracks, filling structural fissures, embedding alkali-resistant fiberglass mesh strips, and sealing high-stress plinth corners and parapet edges before coating.",
+  },
+  {
+    id: "reinforced-base-coat",
+    stageLabel: "Section 02 — Fiberglass Mesh & Base Membrane",
+    title: "Reinforced Grey Base Coat & Full-Roof Mesh Systems",
+    description:
+      "Full-slab polymer-modified base coat application embedded with overlapping fiberglass mesh sheets and detailed smoothly around rooftop AC units, rainwater outlets, and antenna mounts.",
+  },
+  {
+    id: "reflective-terrace-finish",
+    stageLabel: "Section 03 — Reflective Topcoat & Finished Decks",
+    title: "Finished Terrace, Parapet Curb & Balcony Waterproofing",
+    description:
+      "High-build reflective white and grey elastomeric topcoats featuring continuous curved wall-to-floor upstands, parapet beam sealing, and sloped waterproof balcony screeds.",
+  },
+  {
+    id: "interior-wet-areas-tanks",
+    stageLabel: "Section 04 — Bathrooms, Walls & Water Storage",
+    title: "Bathroom Tile Joint Sealing, Wall Seepage & Water Tanks",
+    description:
+      "Non-porous epoxy tile joint grouting, sunken bathroom membranes, breathable damp-wall barriers, chemical injection grouting, and interior water tank linings.",
+  },
+];
 
 export const galleryCategories: GalleryCategory[] = [
   "All Projects",
@@ -140,8 +185,209 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
 ];
 
 export const galleryItems: GalleryItem[] = [
+  // Section 01: Concrete Crack Sealing & Junction Detailing
+  {
+    id: "proj-crack-grinding",
+    section: "crack-repair-mesh",
+    title: "Terrace Concrete Crack V-Groove Prep",
+    category: "Crack Sealing",
+    image: "/images/projects/project-crack-grinding.webp",
+    width: 900,
+    height: 675,
+    alt: "Technician cutting V-grooves along concrete terrace cracks prior to waterproof sealing",
+    description:
+      "Mechanical crack routing on concrete roof slab prior to priming and flexible crack sealing.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-crack-mesh-rolling",
+    section: "crack-repair-mesh",
+    title: "Crack Sealing & Fiberglass Mesh Rolling",
+    category: "Crack Sealing",
+    image: "/images/projects/project-crack-mesh-rolling.webp",
+    width: 540,
+    height: 960,
+    alt: "Waterproofing technician embedding fiberglass mesh and rolling primer over filled concrete roof cracks",
+    description:
+      "Rolling protective waterproofing over sealed roof slab cracks reinforced with alkali-resistant fiberglass mesh to prevent re-cracking.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-crack-sealing-mesh-pair",
+    section: "crack-repair-mesh",
+    title: "Branching Roof Crack Filling & Strip Mesh",
+    category: "Crack Sealing",
+    image: "/images/projects/project-crack-sealing-mesh-pair.webp",
+    width: 960,
+    height: 540,
+    alt: "Two waterproofing workers sealing branching terrace cracks and bonding fiberglass mesh along parapet borders",
+    description:
+      "Multi-crack elastomeric filling followed by continuous fiberglass strip mesh along perimeter parapet joints.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-plinth-corner-sealing",
+    section: "crack-repair-mesh",
+    title: "Equipment Plinth & Curb Junction Sealing",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-plinth-corner-sealing.webp",
+    width: 960,
+    height: 540,
+    alt: "Technicians brushing waterproof coating around concrete equipment plinth corners on mesh-reinforced roof deck",
+    description:
+      "Focused brush application sealing masonry corners and slab junctions around rooftop AC plinths where water collects.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-villa-parapet-inspection",
+    section: "crack-repair-mesh",
+    title: "Villa Parapet Edge & Exterior Slab Inspection",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-villa-parapet-inspection.webp",
+    width: 960,
+    height: 540,
+    alt: "Waterproofing specialist inspecting upper roof parapet edge and facade slab joint of a white modern villa",
+    description:
+      "On-site structural assessment along the upper villa parapet and exterior slab overhang to locate edge seepage paths.",
+    isRepresentative: false,
+  },
+
+  // Section 02: Reinforced Grey Base Coat & Full-Roof Mesh Systems
+  {
+    id: "proj-roof-mesh-tank-stage",
+    section: "reinforced-base-coat",
+    title: "Progressive Roof Mesh & Base Coat Sealing",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-roof-mesh-tank-stage.webp",
+    width: 960,
+    height: 540,
+    alt: "Roof deck showing prepared cracked concrete near water tank alongside freshly laid mesh-reinforced grey base coat",
+    description:
+      "In-progress roof waterproofing showing bare prepared slab transitioning into mesh-reinforced grey base membrane around dish and tank bases.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-roof-mesh-basecoat-1",
+    section: "reinforced-base-coat",
+    title: "Full-Roof Overlapping Fiberglass Mesh Coat",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-roof-mesh-basecoat-1.webp",
+    width: 540,
+    height: 960,
+    alt: "Full concrete roof deck stabilized with overlapping fiberglass mesh sheets embedded in grey base coat",
+    description:
+      "Continuous overlapping fiberglass mesh bonded into grey waterproofing base layer right up to the parapet curb.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-roof-mesh-basecoat-wide",
+    section: "reinforced-base-coat",
+    title: "Continuous Slab & PVC Pipe Edge Waterproofing",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-roof-mesh-basecoat-wide.webp",
+    width: 960,
+    height: 540,
+    alt: "Wide roof surface covered in grey mesh-reinforced waterproof base coat extending neatly up to perimeter pipes",
+    description:
+      "Broad roof surface reinforced across the entire deck and dressed neatly around perimeter plumbing pipes before topcoating.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-roof-mesh-utility-mounts",
+    section: "reinforced-base-coat",
+    title: "Base Membrane Around AC & Antenna Mounts",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-roof-mesh-utility-mounts.webp",
+    width: 960,
+    height: 540,
+    alt: "Mesh-reinforced grey waterproof roof base coat sealed around rooftop AC outdoor unit and satellite dish tripod",
+    description:
+      "Uniform mesh-reinforced base coat carefully detailed around rooftop AC stands, satellite dish anchor legs, and white parapet curbs.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-grey-roof-work",
+    section: "reinforced-base-coat",
+    title: "Grey Elastomeric Roof Coating Application",
+    category: "Roof Waterproofing",
+    image: "/images/projects/project-grey-roof-coating-work.webp",
+    width: 405,
+    height: 900,
+    alt: "Technician applying grey waterproof coating across residential roof deck",
+    description:
+      "Uniform roller application of grey waterproof roof barrier across prepared concrete deck.",
+    isRepresentative: false,
+  },
+
+  // Section 03: Finished Terrace, Parapet Curb & Balcony Waterproofing
+  {
+    id: "proj-white-topcoat-roller",
+    section: "reflective-terrace-finish",
+    title: "Long-Roller White Waterproof Topcoat Application",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-white-topcoat-roller.webp",
+    width: 960,
+    height: 540,
+    alt: "Technician rolling bright white reflective waterproof topcoat over cured grey mesh-reinforced roof base coat",
+    description:
+      "Applying thick white UV-reflective elastomeric topcoat over the cured fiberglass mesh base layer for weather protection.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-parapet-curb-topcoat",
+    section: "reflective-terrace-finish",
+    title: "Parapet Coping & Curb Band Waterproof Finishing",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-parapet-curb-topcoat.webp",
+    width: 540,
+    height: 960,
+    alt: "Close-up of concrete roof parapet beam coated in bright white elastomeric waterproofing over edge mesh",
+    description:
+      "Heavy white waterproof coating rolled directly across parapet top coping and vertical wall bands to block side wall seepage.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-villa-terrace-white-1",
+    section: "reflective-terrace-finish",
+    title: "Completed Villa Terrace White Barrier Finish",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-villa-terrace-white-1.webp",
+    width: 960,
+    height: 540,
+    alt: "Finished bright white waterproof coating across residential villa terrace floor, railings, and AC brackets",
+    description:
+      "Seamless reflective white villa terrace waterproofing sealing floor slabs, railing posts, and wall-mounted AC brackets.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-villa-terrace-upstand",
+    section: "reflective-terrace-finish",
+    title: "Terrace Membrane & Door Threshold Upstands",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-villa-terrace-upstand.webp",
+    width: 960,
+    height: 540,
+    alt: "Completed white villa terrace waterproofing with continuous curved upstands along walls and doorway threshold",
+    description:
+      "Full-terrace waterproof membrane featuring smooth curved wall-to-floor upstands and sealed doorway sills.",
+    isRepresentative: false,
+  },
+  {
+    id: "proj-villa-terrace-white-2",
+    section: "reflective-terrace-finish",
+    title: "Seamless Corner-to-Corner Terrace Waterproof Deck",
+    category: "Terrace Waterproofing",
+    image: "/images/projects/project-villa-terrace-white-2.webp",
+    width: 960,
+    height: 540,
+    alt: "Clean finished white terrace waterproof coating covering deck, parapet corners, and perimeter walls",
+    description:
+      "Uniform multi-coat waterproof barrier shielding open terrace decks and corner parapet junctions from heavy monsoon rain.",
+    isRepresentative: false,
+  },
   {
     id: "proj-terrace-team",
+    section: "reflective-terrace-finish",
     title: "Terrace Elastomeric Waterproof Coating",
     category: "Terrace Waterproofing",
     image: "/images/projects/project-terrace-coating-team.webp",
@@ -154,6 +400,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "proj-terrace-finish",
+    section: "reflective-terrace-finish",
     title: "Completed White Waterproof Terrace Finish",
     category: "Terrace Waterproofing",
     image: "/images/projects/project-terrace-waterproof-finish.webp",
@@ -165,19 +412,8 @@ export const galleryItems: GalleryItem[] = [
     isRepresentative: false,
   },
   {
-    id: "proj-grey-roof-work",
-    title: "Grey Elastomeric Roof Coating Application",
-    category: "Roof Waterproofing",
-    image: "/images/projects/project-grey-roof-coating-work.webp",
-    width: 405,
-    height: 900,
-    alt: "Technician applying grey waterproof coating across residential roof deck",
-    description:
-      "Uniform roller application of grey waterproof roof barrier across prepared concrete deck.",
-    isRepresentative: false,
-  },
-  {
     id: "proj-grey-walkway",
+    section: "reflective-terrace-finish",
     title: "Seamless Grey Waterproof Roof Walkway",
     category: "Roof Waterproofing",
     image: "/images/projects/project-grey-terrace-walkway.webp",
@@ -190,6 +426,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "proj-grey-finish",
+    section: "reflective-terrace-finish",
     title: "Protected Roof Deck & Parapet Corners",
     category: "Terrace Waterproofing",
     image: "/images/projects/project-grey-terrace-pipes-finish.webp",
@@ -202,6 +439,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "proj-balcony-screed",
+    section: "reflective-terrace-finish",
     title: "Balcony Waterproof Screed & Coving",
     category: "Balcony Waterproofing",
     image: "/images/projects/project-balcony-waterproofing.webp",
@@ -212,20 +450,11 @@ export const galleryItems: GalleryItem[] = [
       "Sloped waterproof balcony bed with reinforced perimeter coving to block rainwater seepage.",
     isRepresentative: false,
   },
-  {
-    id: "proj-crack-grinding",
-    title: "Terrace Concrete Crack V-Groove Prep",
-    category: "Crack Sealing",
-    image: "/images/projects/project-crack-grinding.webp",
-    width: 900,
-    height: 675,
-    alt: "Technician cutting V-grooves along concrete terrace cracks prior to waterproof sealing",
-    description:
-      "Mechanical crack routing on concrete roof slab prior to priming and flexible crack sealing.",
-    isRepresentative: false,
-  },
+
+  // Section 04: Bathroom Tile Joint Sealing, Wall Seepage & Water Tanks
   {
     id: "proj-dark-grouting",
+    section: "interior-wet-areas-tanks",
     title: "Bathroom Floor Tile Joint Waterproofing",
     category: "Bathroom Waterproofing",
     image: "/images/projects/project-dark-tile-grouting.webp",
@@ -238,6 +467,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "proj-grey-grouting",
+    section: "interior-wet-areas-tanks",
     title: "Matte Grey Floor Tile Joint Sealing",
     category: "Bathroom Waterproofing",
     image: "/images/projects/project-grouting-grey.webp",
@@ -250,6 +480,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "proj-beige-grouting",
+    section: "interior-wet-areas-tanks",
     title: "Wet-Zone Tile Joint & Perimeter Sealing",
     category: "Bathroom Waterproofing",
     image: "/images/projects/project-grouting-beige.webp",
@@ -262,6 +493,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "illus-bathroom-membrane",
+    section: "interior-wet-areas-tanks",
     title: "Sunken Bathroom Waterproof Membrane",
     category: "Bathroom Waterproofing",
     image: "/images/service-bathroom-wp.webp",
@@ -274,6 +506,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "illus-chemical-grouting",
+    section: "interior-wet-areas-tanks",
     title: "Pressurized Chemical Injection Grouting",
     category: "Chemical Grouting",
     image: "/images/service-chemical-grouting.webp",
@@ -286,6 +519,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "illus-wall-seepage",
+    section: "interior-wet-areas-tanks",
     title: "Interior Wall Seepage Barrier Coating",
     category: "Wall Seepage Treatment",
     image: "/images/service-wall-seepage.webp",
@@ -298,6 +532,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "illus-water-tank",
+    section: "interior-wet-areas-tanks",
     title: "Concrete Water Tank Waterproof Lining",
     category: "Water Tank Waterproofing",
     image: "/images/service-water-tank.webp",
